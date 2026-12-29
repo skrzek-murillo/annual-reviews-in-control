@@ -1,0 +1,477 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,amsmath,booktabs,array,tabularx,caption,xcolor,enumitem}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage{xurl}\urlstyle{same}
+\hypersetup{pdftitle={Supplementary material: Supervising the revision of machining process plans}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thesection}{S\arabic{section}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\captionsetup{font=small,labelfont=bf}
+\setlist{noitemsep,topsep=3pt}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}\setlength{\emergencystretch}{3em}
+\newcommand{\ev}[1]{\textsf{#1}}
+\begin{document}
+{\sffamily\small\bfseries SUPPLEMENTARY MATERIAL\par}
+{\Large\bfseries\raggedright Supervising the revision of machining process plans: A review and tutorial from discrete-event control to agent-assisted CAM\par}
+\smallskip
+{\small Murillo Skrzek, Leonardo C. Hernandes, Jo\~ao P. J. Prioli and Anderson L. Szejka\par}
+\medskip\hrule
+
+\section{Literature search}
+The first search (21 December 2026) was restricted to publisher sites. Its topics were:
+\begin{enumerate}
+\item multi-agent machining process planning, CAM, knowledge graphs, CAD drawings and machining routes;
+\item manufacturing ontologies, STEP-NC, cutting tool selection and machining sequencing;
+\item CAM toolpath generation, optimisation, STEP-NC and dynamic feedback;
+\item supervisory control, humans in the loop and physical verification in machining;
+\item tacit knowledge transfer and the departure of engineers;
+\item structured 2.5-axis CAD-to-CNC integration, programming and verification.
+\end{enumerate}
+The second search (28 December 2026) used a general web search engine. Its topics were:
+\begin{enumerate}
+\item supervisory control of discrete-event systems, observability, diagnosability and synthesis;
+\item runtime assurance and shielding;
+\item language model agents for CAM toolpath generation, and self-correcting NC code;
+\item supervisory control combined with language models or other learning methods;
+\item reconfigurable process planning, function blocks, dynamic and interim features;
+\item engineering change, digital twins in process planning, and reinforcement learning for planning;
+\item formal verification of plans and NC simulation, and on-machine measurement;
+\item reviews of process planning and feature recognition.
+\end{enumerate}
+The exact expressions of these two searches were not kept, so only their topics can be given.
+
+The third search (28 December 2026) used the works endpoint of OpenAlex with 36 expressions, listed in \path{supplementary/search_expressions.csv}. The filters were open access, journal article, and publication from 2004 (22 expressions) or from 2005 in engineering (14 expressions). The first 12 results of each expression were screened by title. A study was read if its title suggested a decision about a plan or a path that depends on the state of the part, a check or a failure. It was added if the main text could be opened and the criteria in the main article were met. This added 13 published studies. The restriction to open access favours some publishers, which is a limitation of the set.
+
+Title searches completed the set. Search engines do not return a stable number of hits, so no flow diagram is given. Scopus and Web of Science were not used.
+
+\subsection*{Formal verification of NC programs}
+A fourth search (28 December 2026) asked whether a proved property of the machined part had been missed. It ran 15 expressions on titles and abstracts in OpenAlex, from 2004 and with no restriction on access or type (\path{supplementary/formal_verification_search.py}). The first 25 results of each gave 149 records and 144 distinct titles, listed in \path{supplementary/formal_verification_search.csv} and screened by title. Two concern the verification of NC programs or of their path from design to machine: Lee (2026), already in the set, and Jablonski et al. (2025). Three web searches with similar terms added Lee's second preprint on collisions (arXiv 2605.10437) and Sottile and Tekriwal (2024) on a verified interpreter for additive toolpaths. They also returned an unreviewed research sketch in a public code repository, which states that it contains no completed proof and is not cited.
+
+Jablonski et al. (2025) was read in full. The framework protects a design and its program against unauthorised changes. Voxel models of the workspace appear there as earlier work that the authors consider too coarse, and the stock takes part in no decision. The geometric check compares the traversed path with an ideal curve by Hausdorff, Fr\'echet or Procrustes measures and is proposed without test results. Differential dynamic logic is discussed with its limits, and the formal analysis reported concerns the security of the architecture. Lee's second preprint was read in its web version, and Sottile and Tekriwal (2024) through its abstract only. None of the three proposes or revises a plan, so none was coded.
+
+\subsection*{Rules for the codes}
+The definitions of S, A, D, V, C and F are given in Section~2 of the main article. The form of the two researchers added these rules.
+\begin{itemize}
+\item S is explicit if the decision uses the changing geometry of the workpiece. It is partial if the state is that of a cell, of tasks, of completed features without geometry, of a finished part or of a material boundary.
+\item A is explicit if the method identifies the operation, feature or dependency behind an error, a change or a conflict. It is partial if only the authors discuss the cause, if the cause enters as an input, or if a violation is located only within the proposal under test.
+\item D is explicit if a stated condition can stop a proposal. It is partial if the condition acts during the cut, if it only ranks, labels or screens candidates as a group, or if it filters elements inside a path generator.
+\item V is explicit if the geometry obtained is compared with the target. It is partial if paths, programs, forces, clearances or roughness are compared instead, or if a finished part is shown without a comparison. It is not reported if only cost, order of operations, logical states or expert opinion is compared.
+\item C is explicit if a refused operation, plan, program or recommendation has a stated next step and end. Limits, penalties or feedback without a stated outcome, repairs without a refusal and candidates dropped inside a search are partial.
+\item F has no partial code.
+\end{itemize}
+
+\subsection*{Readings by two researchers}
+Researcher~1 and Researcher~2 are not authors of the article. Each received the same form, with the title and link of the 30 studies, the definitions and the rules above. The form contained no code, passage or justification. It asked the readers to read the full text, not to use artificial intelligence to read, summarise or classify the studies, and not to show their answers to each other. Both forms record that the full text of every study was read, and every explicit or partial code has a location and a justification. The versions read are the published ones, or copies of them, and the arXiv version for the six preprints.
+
+The codes are in \path{supplementary/reading_researcher1.csv} and \path{supplementary/reading_researcher2.csv}. The locations and justifications, in Portuguese and as received, are side by side in \path{supplementary/reading_evidence_pt.csv}. The forms agree on 168 of 180 codes and never oppose explicit to not reported. Among the 135 codes for which both forms give a justification, 24 pairs of texts share six or more consecutive words. The agreement is therefore not used as evidence that the readings are independent, nor that the codes are right.
+
+\subsection*{Decisions and check by an author}
+One of the authors, Murillo Skrzek (M.S.), decided the 12 codes on which the researchers differ (Table~\ref{tab:differences}). No choice between the two codes changes the number of studies with S and V (six), with F (four), with S, V and C (two), with all five functions (one) or with S, V and F (none explicit, one with partial codes). The script \path{supplementary/build_corpus_table.py} checks this.
+
+\begin{table}[!htb]\centering\small
+\caption{Codes on which the two researchers differ, with the decision of M.S. R1 and R2 are the codes of Researcher~1 and Researcher~2. n, not reported. p, partial. y, explicit. The reasons are shortened and translated.}\label{tab:differences}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.2\linewidth}ccccY@{}}\toprule
+Study & Code & R1 & R2 & Final & Reason \\ \midrule
+Nassehi et al. (2006) & S & n & p & p & Contours and depths of the designed pockets are used. They are not updated after a cut \\
+Azab and ElMaraghy (2007) & S & n & p & n & The provisional sequence is a planned order, without executed tasks or geometry \\
+Wang et al. (2013) & S & n & p & p & Features of the finished part trigger the regeneration. Removal is not represented \\
+Bergag{\aa}rd and Fabian (2013) & C & p & y & p & Restarts have limits, but the outcome of a refused restart is not stated \\
+Liu and Li (2019) & V & p & n & n & New paths are shown, without a comparison of paths or with a target \\
+ & C & p & y & p & Repair after an interruption, without a refused proposal \\
+Lee et al. (2019) & D & n & p & p & A limit of 1~\textmu m selects the order of a curve inside the path generator \\
+Dharmawardhana et al. (2021) & A & n & p & p & The authors trace changes of the example to limits of the machine. The controller does not \\
+Olarte Martinez et al. (2026) & A & p & n & p & The authors discuss causes in general. The method does not find them \\
+ & C & n & p & p & Tools are dropped inside the search. No step follows a refused list \\
+Zhou et al. (2026) & A & y & p & p & The authors link defects to an object or a path by inspecting cases \\
+Wang et al. (2026) & A & p & n & n & Precedences and masks are preventive. No departure is traced \\ \bottomrule
+\end{tabularx}
+\end{table}
+
+On 24 further codes the researchers agree with each other and differ from the preliminary codes described below. M.S., who saw the codes of the researchers and the preliminary ones, confirmed the researchers in all of them (Table~\ref{tab:confirmed}). One matters for a combination: S in Zhang and Wang (2026). The blank is scanned before milling, the allowance is removed in one pass, and no decision between cuts uses an updated geometry. The preliminary code was explicit and would give seven studies with S and V instead of six. None of the 24 adds a study to S+V+F.
+
+\begin{table}[!htb]\centering\small
+\caption{Codes confirmed by M.S. that differ from the preliminary ones. Each entry gives the preliminary code and then the code of the article.}\label{tab:confirmed}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}Xl>{\raggedright\arraybackslash}X@{}}\toprule
+Study & Change & Study & Change \\ \midrule
+\input{generated/confirmed_rows}
+\end{tabularx}
+\end{table}
+
+M.S. also checked S, V and F against the full texts in 11 studies: the four with F and the seven with S and V in the preliminary codes. The form showed the preliminary code and the places where the models had found evidence, so this is a check and not a blind reading. The statement that no study joins S, V and F rests on it. The 33 codes equal those of the two researchers. All 69 decisions, with a location and a reason in Portuguese, are in \path{supplementary/author_check_pt.csv}, and the resulting codes in \path{supplementary/review_codes.csv}.
+
+\subsection*{Preliminary coding by language models}
+The rules above were settled in a preliminary coding, which is not the source of the codes in the article. It is reported because it shaped the rules and provides a comparison.
+
+The first model was Claude (Anthropic). Its codes are in \path{supplementary/review_corpus.csv}, with the section, a short passage and the reason for each in \path{supplementary/review_coding_notes.csv}. The passages were extracted automatically, and for the longest texts the reading did not always cover the final pages. The second was ChatGPT (OpenAI), which received a blank form, the first rules and the papers and, according to the author who ran it, no access to the first codes (\path{supplementary/second_coder_form.csv}).
+
+These two codings differ on 73 codes. The second marks attribution as explicit in 19 studies and the first in six. For rejection the figures are 17 and six. The first definitions did not say whether a cause named by the authors counts as attribution, or whether a penalty in training or a candidate dropped inside a search counts as a rule for rejection. The first model reconciled the differences with the stricter rules. It reopened the papers for 57 of them, and the other 16 rest on the passages recorded. The reconciled code equals the first in 25 cases, the second in 36 and neither in 12 (\path{supplementary/coding_resolution.csv} and \path{supplementary/review_reconciled.csv}).
+
+\subsection*{Excluded study}
+Liu, Li and Shen (2015), \emph{Dynamic feature modelling for closed-loop machining process control of complex parts}, doi \href{https://doi.org/10.1080/0951192X.2014.900870}{10.1080/0951192X.2014.900870}, was in the preliminary set and was coded there from its abstract. The authors could not obtain the main text, and the study was removed after the second model had coded it. Its preliminary codes are in \path{supplementary/excluded_studies.csv}. The first model had S and V explicit in it, and it had no code F. No other study was removed.
+
+\subsection*{Agreement}
+Table~\ref{tab:agreement} compares the codes of the article with the two readings and with the preliminary codes. The final codes are not independent of the readings, from which they were chosen. The errors of the models may be correlated, and agreement with them is not evidence that a code is right.
+
+\begin{table}[!htb]\centering\small
+\caption{Agreement on the 30 studies, in per cent of the codes and as Cohen's $\kappa$. Final, codes of the article. R1 and R2, the two researchers. Rec., preliminary codes reconciled from the two models. 1st and 2nd, the two models.}\label{tab:agreement}
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrrrr@{}}\toprule
+& & \multicolumn{2}{c}{R1, R2} & \multicolumn{2}{c}{Final, R1} & \multicolumn{2}{c}{Final, R2} & \multicolumn{2}{c}{Final, Rec.} & \multicolumn{2}{c}{1st, 2nd} \\ \cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}\cmidrule(l){11-12}
+Code & Codes & \% & $\kappa$ & \% & $\kappa$ & \% & $\kappa$ & \% & $\kappa$ & \% & $\kappa$ \\ \midrule
+\input{generated/agreement_rows}
+\end{tabular*}
+\end{table}
+
+Table~\ref{tab:binary} repeats the comparison with two classes, explicit against partial or not reported. The two researchers then differ on three codes: A in Zhou et al. (2026) and C in Bergag{\aa}rd and Fabian (2013) and in Liu and Li (2019). No study has S, V and F explicit, even if each code is taken from the most favourable of the two readings and all preliminary codes. With partial evidence the codes of the article count only Lee (2026), where V refers to a clearance. If six studies with S and V and four with F were distributed at random among 30, the chance of no overlap would be 39\%. The empty column describes the set and is not evidence about the field.
+
+\begin{table}[!htb]\centering\small
+\caption{Agreement when codes are only explicit or not. Matches and Cohen's $\kappa$. Columns as in Table~\ref{tab:agreement}. The six codes of a study are related, so the aggregated row is descriptive.}\label{tab:binary}
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrrrr@{}}\toprule
+& & \multicolumn{2}{c}{R1, R2} & \multicolumn{2}{c}{Final, R1} & \multicolumn{2}{c}{Final, R2} & \multicolumn{2}{c}{Final, Rec.} & \multicolumn{2}{c}{1st, 2nd} \\ \cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}\cmidrule(l){11-12}
+Code & Codes & $=$ & $\kappa$ & $=$ & $\kappa$ & $=$ & $\kappa$ & $=$ & $\kappa$ & $=$ & $\kappa$ \\ \midrule
+\input{generated/agreement_binary_rows}
+\end{tabular*}
+\end{table}
+
+\path{supplementary/coder_agreement.py} reproduces both tables, checks that every explicit or partial code of the two researchers has a location and a justification, and counts the pairs of texts with shared wording.
+
+\section{Supervisor model}
+The script \path{supplementary/supervisor/supervisor_model.py} needs only the Python standard library. It accepts the budget $B$ as an argument and writes the event attributes, the state counts, the synthesis result and an observability test. Table~\ref{tab:model} gives the full counts for $B=3$.
+
+\begin{table}[!htb]\centering\small
+\caption{Model size for $B=3$. The legal behaviour is the composition of plant and specification under full observation.}\label{tab:model}
+\begin{tabularx}{\linewidth}{@{}Yrrrrr@{}}\toprule
+Case & Plant states & Plant transitions & Legal states & Supervisor states & Estimates \\ \midrule
+Screen, results hidden & 75 & 180 & 140 & 140 & 70 \\
+Screen, no comparison & 54 & 135 & 103 & 103 & 61 \\
+Exact comparison & 75 & 180 & 140 & 140 & 176 \\
+Tolerant comparison & 79 & 194 & 152 & 152 & 152 \\
+Comparison with \ev{unclear} & 87 & 222 & 171 & 171 & 219 \\
+Exact comparison, no referral & 60 & 141 & 92 & 89 & 106 \\ \bottomrule
+\end{tabularx}
+\end{table}
+
+The supervisor synthesised under full observation is not observable in any case. The shortest conflict is \ev{propose}, \ev{pass}, \ev{execute}, \ev{finish} against \ev{propose}, \ev{pass}, \ev{execute}, \ev{short}. The first permits \ev{release} and the second does not, but both look the same. The safe policy in the main article resolves the conflict by withholding \ev{release} until a comparison result arrives. This policy is safe, but it is not claimed to be maximal among all supervisors under partial observation.
+
+\subsection*{Two admitted runs behind Proposition 1}
+The function \texttt{hidden\_branches} constructs two runs from the initial state $U$. Both pass E1 and E2. The observed events \ev{propose}, \ev{pass}, \ev{execute} are the same, the stock is $F$ in one and $L$ in the other, and E3 allows release only in the first. The comparison returns \ev{match} and \ev{loss}.
+
+\subsection*{Hidden failures and the budget}
+E4 can count the failures that the supervisor observes, as in the main article, or all failures that occur. The two readings differ only when the results of the comparison are hidden, because the counter then advances without being seen. Table~\ref{tab:hidden} gives both. No case releases a stock and all are nonblocking.
+
+\begin{table}[!htb]\centering\small
+\caption{Estimates and closed-loop states (estimates / states) without observed comparison results, and with exact comparison for reference.}\label{tab:hidden}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
+Case & $B=1$ & $B=2$ & $B=3$ & $B=5$ \\ \midrule
+Results hidden, observed failures counted & 26 / 63 & 48 / 118 & 70 / 173 & 114 / 283 \\
+Results hidden, all failures counted & 30 / 73 & 99 / 332 & 260 / 1140 & 1074 / 6594 \\
+No comparison available & 23 / 48 & 42 / 88 & 61 / 128 & 99 / 208 \\
+Exact comparison & 60 / 101 & 118 / 194 & 176 / 287 & 292 / 473 \\ \bottomrule
+\end{tabular*}
+\end{table}
+
+\subsection*{Termination}
+The function \texttt{termination} explores the closed loop under the safe policy, without \ev{change} and \ev{supply}. With E1 to E4 alone it finds the cycle \ev{compare}, \ev{match}. With \ev{unclear} available, that result can also repeat without limit. With E5 and a budget $K=2$, 4, 6 and 8 the longest sequence has 11, 21, 31 and 41 events, and every sequence that cannot be continued ends in release or referral. The results are the same for exact and guarded comparison and for $B=1$, 2, 3 and 5.
+
+\subsection*{Repeated and withdrawn results}
+After \ev{propose}, \ev{pass}, \ev{execute}, \ev{finish}, \ev{compare}, \ev{match}, \ev{compare}, \ev{unclear}, the policy based on state estimates still permits \ev{release}, while the stricter policy of Proposition 2 does not. Both are safe. The stock component of the estimate is still $F$, while the evidence has changed to \ev{unclear} and the failure count has increased. After a \ev{change}, the state returns to the start and neither permits release before a new cut and comparison.
+
+The one-cut model makes four simplifications. The incoming stock is undamaged. A change can occur between, but not during, screening, cutting and comparison, and returns to the blank. A proposal concerns one requirement. New information from the engineer restarts the plan from the blank. The route model removes the first and refines the second.
+
+\subsection*{Route model}
+\path{supplementary/supervisor/route_model.py} follows a route of $n$ cuts. The hidden state is the index of the first stock with a loss and whether the last surface is finished. The program has passed the screen, so all runs share that record. The supervisor keeps the set of states consistent with its observations and enables an event only if it is legal in all of them. Table~\ref{tab:routefull} gives every case for two cuts, with a sound and with an uncertain incoming stock. \ev{refer} is always enabled, so no case blocks. The script also computes the least number of comparisons that identify the first loss in the worst case, by exhaustive search over strategies, for $n=1$ to 64. It equals $\lceil\log_2(n+1)\rceil$ in all cases. After a change of cut 2, the supervisor may execute cut 2 again without comparing $S_1$ a second time, as the propagation rule of the main article states. The model assumes exact comparisons.
+
+E5 counts \ev{compare}, \ev{restart} and \ev{replace} here, because the last two also lead back to an earlier stock. If only \ev{compare} is counted, the search finds a cycle at once: \ev{replace} on an untouched blank, or \ev{restart} from $S_1$ and \ev{execute} of cut 2 once $S_1$ is known to be sound. With the three events counted, no cycle is left without one of them, for one to three cuts, both kinds of incoming stock and both uses of E2. For a budget $K$ a run has at most $(n+1)(K+1)$ controllable events, the last one included. The search reaches this bound for $K=2$, 4, 6 and 8 when E2 is relaxed. The model takes a program that has passed the screen. A revised program is a new proposal, which also counts under E5.
+
+\begin{table}[!htb]\centering\small
+\caption{Route of two cuts. Estimates, number of state estimates reached. To release, least number of comparisons on a run without failure. To find, largest number of further comparisons that identify the first loss.}\label{tab:routefull}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lllrlccc@{}}\toprule
+Incoming & E2 & Compared & Estimates & Cuts allowed & Release & To release & To find \\ \midrule
+\input{generated/route_rows}
+\end{tabular*}
+\end{table}
+
+\section{Four Fusion routes}
+\subsection*{Operations}
+\begin{table}[!htb]\centering\small
+\caption{Operations recorded in the tool reports.}\label{tab:operations}
+\setlength{\tabcolsep}{3pt}
+\input{generated/operation_table}
+\end{table}
+
+T1 is an 80~mm face mill, T2 a 10~mm flat end mill, T3 a 40~mm face mill and T4 a 10~mm drill. The passes labelled 3D adaptive leave 0.50~mm. All other passes report an allowance of zero, except facing in S4, for which no value is reported. The difference between the sum of the operations and each route total is between 30 and 59~s. Within rounding, it equals 15~s for each distinct tool. In the project copies, the circular operation of S3 selects the faces of bores 02 and 05 only.
+
+The estimates must not be used to rank the routes. The stocks in Table~\ref{tab:stocks} differ by up to 202~cm$^3$, so the routes stop at different stages of completion.
+
+\subsection*{Independent replay}
+The trials of 28 December 2026 used Fusion 2707.1.38 on copies of the four projects. The tool reports came from version 2705.1.30, and the cutting and rapid distances of all 14 operations agree with them. In the copy of S4, the flat operation was already invalid and was regenerated, with the same distances as in the report. Cutter positions were exported and replayed on a height map (\path{supplementary/fusion_trials/scripts/zmap.py}). Arcs are linearised to 0.002~mm. Holders, fixtures, forces and dynamics are ignored.
+
+\begin{table}[!htb]\centering\small
+\caption{Final simulated stocks (cm$^3$). The nominal part has 7419.77~cm$^3$. The last column is the material that rapid moves sweep through in the replay.}\label{tab:stocks}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}\toprule
+& \multicolumn{3}{c}{Exported mesh} & \multicolumn{3}{c}{Replay, excess} & \\ \cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Route & Stock & Excess & In the bores & 0.1 mm pitch & 0.125 mm pitch & In the bores & Rapid \\ \midrule
+S1 & 7627.13 & 207.34 & 15.66 & 153.92 & 153.73 & 13.12 & 0.0 \\
+S2 & 7720.76 & 300.97 & 158.30 & 257.97 & 257.82 & 157.46 & 5.2 \\
+S3 & 7522.42 & 102.63 & 7.71 & 72.78 & 72.57 & 4.83 & 347.0 \\
+S4 & 7724.30 & 304.51 & 157.13 & 296.22 & 296.22 & 156.29 & 267.6 \\ \bottomrule
+\end{tabular*}
+\end{table}
+
+A pitch of 0.2~mm aligns the grid with walls at multiples of 0.5~mm and is unsuitable for absolute volumes. Compared on one grid, the mesh and the replay differ next to vertical walls: 95 to 99\% of the volume difference lies within about 0.6~mm of a wall. Elsewhere the median difference is below $10^{-5}$~mm. In S3 the replay also finds missing material (Table~\ref{tab:s3loss}). At a pitch of 0.1~mm, 97\% of it appears in the spiral pass. The check was repeated against a nominal mesh refined to a tolerance of 0.0005~mm. The largest vertical differences belong to seven isolated grid columns on nearly vertical walls. In these columns the cut lies at most 0.0019~mm from the refined surface. Local grids of 0.02 and 0.005~mm change the height of these peaks between 0.05 and 31~mm, so the vertical value does not converge and is not a depth. The volume and the shortest distance from the sampled cut points to the refined mesh are stable. That distance equals the penetration along the normal except near edges. A shallow loss remains, close to the tolerance of 0.01~mm programmed for the spiral. The refined mesh lowers the volume by about 8\% and does not remove it.
+
+\begin{table}[!htb]\centering\small
+\caption{Material missing in S3 after the complete route, from the replay (\texttt{T10\_perda\_S3.csv}).}\label{tab:s3loss}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrr@{}}\toprule
+& \multicolumn{2}{c}{Missing volume (mm$^3$)} & Largest vertical & Largest sampled \\ \cmidrule(lr){2-3}
+Pitch (mm) & Original mesh & Refined mesh & difference (mm) & distance (mm) \\ \midrule
+0.100 & 4.658 & 4.260 & 4.28 & 0.0099 \\
+0.125 & 5.040 & 4.670 & 14.63 & 0.0102 \\
+0.200 & 4.966 & 4.614 & 10.78 & 0.0096 \\ \bottomrule
+\end{tabular*}
+\end{table}
+
+\subsection*{Images of the routes}
+Figure 5 of the article contains captures of the Fusion viewport with the native toolpaths over the nominal part. The camera is defined in the setup frame and is identical for the four project copies. The flat operation of S4 was regenerated first. Figure 6 is a rendering, not a capture. Its shape comes from the stock meshes exported by Fusion, and its colours and red marks come from the replay (\path{imagens_estoque.py} and \path{figuras_rotas.py} in \path{supplementary/fusion_trials/scripts}). A red mark is drawn at the visible surface nearest to the end of a rapid move that removes more than 1~mm$^3$. The counts are 0, 3, 18 and 23, as in Table~\ref{tab:collisions}. The marks do not show where Fusion located its collisions, because its interface returns only a total.
+
+\subsection*{Collisions in the Fusion simulation}
+Copies of the routes were also run in the simulation of Fusion itself (Table~\ref{tab:collisions}). Its interface returns a total number of collisions without their type. The total can include rapid moves through material and contact of the shank or holder. No holder is defined for any tool. The replay counts at a pitch of 0.25~mm the rapid moves that remove material.
+
+\begin{table}[!htb]\centering\small
+\caption{Collisions reported by Fusion and rapid moves through material in the replay.}\label{tab:collisions}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrr@{}}\toprule
+Route & Operations simulated & Fusion collisions & Replay, all & Replay, above 1 mm$^3$ \\ \midrule
+S1 & all 2 & 0 & 0 & 0 \\
+S2 & first 2 & 3 & 3 & 3 \\
+S2 & all 3 & 4 & 3 & 3 \\
+S3 & first 4 & 18 & 18 & 18 \\
+S3 & all 5 & 21 & 18 & 18 \\
+S4 & first 3 & 55 & 55 & 20 \\
+S4 & all 4 & 58 & 58 & 23 \\
+S1, corrected & all 3 & 0 & 0 & 0 \\
+S2, corrected & all 5 & 1 & 0 & 0 \\
+S3, corrected & all 7 & 0 & 0 & 0 \\
+S4, corrected & all 7 & 0 & 0 & 0 \\ \bottomrule
+\end{tabular*}
+\end{table}
+
+The additional collisions appear with the last operation, the contour in S2 and the adaptive pass in S3. Converting the rapid moves of S3 to high feed left its count at 21, so that test did not separate the types of collision. S4 was simulated with its flat operation regenerated.
+
+The runs were then repeated on copies with the collision check complete, except for S1 as programmed (Table~\ref{tab:collop}). The problem list of Fusion gave the count for its first operation. The counts of the others were inferred from the marks on the simulation bar, whose position is proportional to the distance travelled. In S4, the split between the flat pass and drilling also uses the run without drilling. The type, a rapid move in the stock, was read only in the first visible lines of each list. The type of the remaining collisions, including the three additional ones of S3, is therefore not confirmed by Fusion. In the replay, these three marks coincide with rapid moves between 0 and 0.1~mm from the material.
+
+\begin{table}[!htb]\centering\small
+\caption{Collisions by operation. Fusion, partly read from the list and partly inferred from marks. Replay, rapid moves through material.}\label{tab:collop}
+\begin{tabular*}{.8\linewidth}{@{\extracolsep{\fill}}llrr@{}}\toprule
+Route & Operation & Fusion & Replay \\ \midrule
+S2 & Drilling & 3 & 3 \\
+ & Contour & 1 & 0 \\ \addlinespace
+S3 & Flat & 15 & 15 \\
+ & Drilling & 3 & 3 \\
+ & Final adaptive & 3 & 0 \\ \addlinespace
+S4 & Contour & 45 & 45 \\
+ & Flat & 10 & 10 \\
+ & Drilling & 3 & 3 \\ \addlinespace
+S2, corrected & Contour & 1 & 0 \\ \bottomrule
+\end{tabular*}
+\end{table}
+
+The collision of the corrected S2 is a rapid move in the stock. Its mark lies at the first rapid descent of the contour. There the 10~mm cutter passes a residue 0.15~mm high. The lateral clearance in a local replay is $+0.010$~mm at a pitch of 0.02~mm and $-0.005$~mm at 0.01~mm, with a removed volume of zero and 0.0006~mm$^3$. The identification of the move is inferred from the mark.
+
+\subsection*{Bore-volume correction}
+Roughing and circular passes were added to copies of the four routes until the replay left less than 0.01~cm$^3$ in the five bores together. S3 keeps its original circular pass. The times use the rule of the tool reports: cutting time, rapid moves at 5000~mm/min and 15~s for each distinct tool. The corrected routes meet this criterion and are not optimised. The criterion says nothing about the rest of the part or about clearance. At a pitch of 0.1~mm the replay finds no rapid moves through material in them, but the simulation of Fusion reports one collision in S2 and none in the others (Table~\ref{tab:collisions}).
+
+\begin{table}[!htb]\centering\small
+\caption{Routes after bore-volume correction. Excess in cm$^3$ from the replay.}\label{tab:repaired}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
+Route & Time as programmed (s) & Time after correction (s) & Excess & In the bores \\ \midrule
+S1 & 5145 & 8060 & 140.80 & 0.009 \\
+S2 & 5684 & 11981 & 96.32 & 0.009 \\
+S3 & 10395 & 16329 & 67.96 & 0.009 \\
+S4 & 4368 & 12254 & 68.11 & 0.009 \\ \bottomrule
+\end{tabular*}
+\end{table}
+
+\subsection*{Bore sections}
+Table~\ref{tab:radii} is generated by \path{supplementary/s3/section_radii.py}. The equivalent radius is that of a circle with the area of the section. An inscribed regular polygon with $n$ sides has the fraction $(n/2\pi)\sin(2\pi/n)$ of the area of its circle, which gives deficits of 6.45\% for $n=10$ and 1.35\% for $n=22$.
+
+\begin{table}[!htb]\centering\small
+\caption{Sections 17~mm above the base. Lengths in millimetres. S2 and S4 have no opening in bores 02 and 05.}\label{tab:radii}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrr@{}}\toprule
+Route & Bore & Nominal radius & Area (mm$^2$) & Equivalent radius & Gap & Occupied (\%) \\ \midrule
+\input{generated/radii_rows}
+\end{tabular*}
+\end{table}
+
+For bores 01, 03 and 04, the area between the outlines of S1 and S3 is $3.6\times10^{-6}$, $4.0\times10^{-6}$ and $7.4\times10^{-6}$~mm$^2$. For bores 02 and 05 it is 61.1~mm$^2$. In the replay, the occupied share at the same height is 11.89\% and 5.52\% in the unfinished small and large bores and 0.01\% in bores 02 and 05 of S3. At the base, S1, S2 and S4 leave every bore closed. In S3, 67.28\% of the small bores and 22.41\% of the large ones remain covered.
+
+
+\subsection*{Bores of S3 by operation}
+Table~\ref{tab:byop} gives the bores after each operation. Each bore was replayed in a local window at three pitches and with arcs linearised to 0.0005, 0.002 and 0.02~mm, and measured at 0.25, 1, 5, 17, 34 and 40~mm above the base (\path{supplementary/fusion_trials/scripts/s3_furos.py}). From 1 to 40~mm the occupied share varies by less than 0.01 points. The states after operations 3 and 4 exist only in the replay. The mesh of the CAM system is available only for the final stock and at one export resolution, so the effect of the export tolerance on the mesh was not tested. An export of the intermediate stocks at two resolutions remains to be done.
+
+The largest gap is taken over 180 angular sectors and includes the effect of the grid pitch. Small negative values, down to $-0.05$~mm at a pitch of 0.1~mm and $-0.01$~mm at 0.025~mm, are within one half of the pitch and are not interpreted as lost material.
+
+\begin{table}[!htb]\centering\small
+\caption{Bores of S3 after operations 3, 4 and 5. The first column gives the arc tolerance of the replay. Occupied, share of the nominal section still filled. The gaps refer to the final stock from 1 to 40~mm above the base. Lengths in millimetres.}\label{tab:byop}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrlrrrrrr@{}}\toprule
+& & & \multicolumn{3}{c}{Occupied, 1 to 40 mm (\%)} & At 0.25 mm & \multicolumn{2}{c}{Radial gap} \\ \cmidrule(lr){4-6}\cmidrule(lr){7-7}\cmidrule(l){8-9}
+Source & Pitch & Bores & Op. 3 & Op. 4 & Op. 5 & Op. 5 & Mean & Largest \\ \midrule
+\input{generated/bore_operation_rows}
+\end{tabular*}
+\end{table}
+
+\subsection*{Propagation of a tool revision}
+Each of the 16 subsets of T1--T4 is treated as revised and applied to the 14 operations, giving 224 decisions. A procedural calculation and a rule module agree with a comparison of complete input histories in all cases. This verifies the implementations.
+
+\begin{table}[!htb]\centering\small
+\caption{Operations to be reviewed after tool revisions.}\label{tab:revision}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}\toprule
+Change & Trials & On affected routes & Direct use & Later only & Review \\ \midrule
+One tool & 4 & 39 & 14 & 14 & 28 \\
+Two tools & 6 & 77 & 42 & 23 & 65 \\
+Three tools & 4 & 56 & 42 & 10 & 52 \\
+Four tools & 1 & 14 & 14 & 0 & 14 \\
+None & 1 & 0 & 0 & 0 & 0 \\ \midrule
+All & 16 & 186 & 112 & 47 & 159 \\ \bottomrule
+\end{tabular*}
+\end{table}
+
+\subsection*{Validity flags in Fusion}
+Cutter diameters were reduced by 10\% in all 28 non-empty combinations of the tools of each route. Before regeneration, this gave 102 readings of operations: 58 that use a revised cutter, all invalid; 27 that come after such an operation, all valid; and 17 that come before, all valid. Mapped onto the 224 decisions, this gives the 112 direct uses and none of the 47 later operations. The two counts must not be added, because the 224 decisions repeat the same readings. Four controls that changed only the tool description invalidated nothing. The script \path{record_counts.py} recomputes these numbers and those of the plate from the stored records. On some tools the shoulder diameter stayed fixed. In seven further trials one operation was edited and regenerated (Table~\ref{tab:flags}). The incoming stock changed by more than 2.5~cm$^3$ in nine of the 14 pairs, and one of these nine was invalidated.
+
+\begin{table}[!htb]\centering\small
+\caption{Later operations after one revised operation. The change of the incoming stock was computed with a pitch of 0.2~mm, so values below 0.05~cm$^3$ should not be interpreted.}\label{tab:flags}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrlrll@{}}\toprule
+Route & Revised & Later & Strategy & Stock change (cm$^3$) & After edit & After regeneration \\ \midrule
+S1 & 1 & 2 & Adaptive & 15.058 & valid & invalid \\
+S2 & 1 & 2 & Drilling & 15.058 & valid & valid \\
+S2 & 1 & 3 & Contour & 15.058 & valid & valid \\
+S2 & 2 & 3 & Contour & 3.706 & valid & valid \\
+S3 & 1 & 2 & Morph spiral & 2.670 & valid & valid \\
+S3 & 1 & 3 & Drilling & 0.046 & valid & valid \\
+S3 & 1 & 4 & Circular & 0.046 & valid & valid \\
+S3 & 1 & 5 & Adaptive & 0.046 & valid & invalid \\
+S4 & 1 & 2 & Contour & 6.433 & valid & valid \\
+S4 & 1 & 3 & Flat & 4.766 & valid & valid \\
+S4 & 1 & 4 & Drilling & 0.000 & valid & valid \\
+S4 & 2 & 3 & Flat & 73.577 & valid & valid \\
+S4 & 2 & 4 & Drilling & 3.950 & valid & valid \\
+S4 & 3 & 4 & Drilling & 0.025 & valid & valid \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\subsection*{Programming observations}
+One programmer prepared all four routes three times under each of three workflows. Only the means were retained: 39 active minutes for interactive CAM, 13 for scripted use of the programming interface and 3 for the scripted workflow with planning agents. Mean errors were 5, 1 and 1. Individual times, the order of the runs and the accepted geometry of each run are not available. The observations therefore cannot support a claim about productivity, and the main article does not use them.
+
+\section{Constructed plate}
+The plate measures $160\times100\times30$~mm. Hole centres lie at $X=-50$, 0 and 50~mm, with diameters of 12, 20 and 32~mm. The row at $Y=22$~mm is through (B01--B03). The row at $Y=-22$~mm has blind depths of 12, 18 and 24~mm (B04--B06). On the ideal solids, a match requires excess and missing volumes of at most $10^{-3}$~mm$^3$. Table~\ref{tab:limits} gives the limits used for the replay.
+
+\begin{table}[!htb]\centering\small
+\caption{Constructed plans, six for each type.}\label{tab:plate}
+\begin{tabularx}{\linewidth}{@{}YrrY@{}}\toprule
+Plan & Initial matches & Caught by screen & Revision \\ \midrule
+Nominal axial envelope & 6 & 0 & None \\
+Depth short by 2~mm & 0 & 6 & Restore depth \\
+Depth increased by 2~mm & 3 & 3 & Protect the blind floors \\
+Diameter reduced by 2~mm & 0 & 6 & Restore diameter \\
+Diameter increased by 2~mm & 0 & 6 & Restore diameter \\
+Centre offset by 1~mm & 0 & 6 & Restore axis \\
+Narrow pass to depth, nominal pass 2~mm short & 0 & 6 & Extend the nominal pass \\
+Outer orbit alone & 0 & 6 & Add inner orbits \\
+Overlapping orbits & 6 & 0 & None \\
+Oversized pass, then nominal pass & 0 & 0 & After comparison, omit the first pass and restart \\ \midrule
+Total & 15 & 39 & Six further revisions after comparison \\ \bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[!htb]\centering\small
+\caption{Solid comparisons for 60 final matches, screenings and batch times over three rounds. The reasoner time is included in the batch time.}\label{tab:workload}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}\toprule
+Method & Revised early & Screened & Compared & 1 (s) & 2 (s) & 3 (s) \\ \midrule
+Comparison only & 0 & 0 & 105 & 6.70 & 9.35 & 10.47 \\
+Procedural screen & 39 & 105 & 66 & 4.47 & 4.90 & 7.26 \\
+Rule module and guards & 39 & 105 & 66 & 8.17 & 9.48 & 10.45 \\
+\quad of which reasoner & & & & 3.76 & 4.11 & 4.21 \\ \bottomrule
+\end{tabular*}
+\end{table}
+
+Every proposal is screened before it is compared, revised proposals included, as E1 requires. Per screening, the reasoner costs 0.56, 0.44 and 0.40 of a solid comparison in the three rounds. Equation~(5) of the main article gives a limit of 0.371 for $p=0.75$, $s=39/45$ and no false rejection. The measured batches agree: with the reasoner they take as long as the comparison alone, or longer. The times depend on the computer and exclude toolpath generation, which would raise the price of a comparison. The final operation lists were the same for all methods. \path{supplementary/screening/screening_model.py} checks the arithmetic.
+
+\subsection*{A rule added in retrospect}
+The screen asks whether some operation fulfils the requirement. The six plans with an oversized first cut satisfy it. We added the rule that no concentric axial cut of positive depth may exceed the nominal diameter of an isolated cylindrical hole (\path{supplementary/transfer/preservation_rule.py}). The number of early revisions rises from 39 to 45 and the number of comparisons falls from 66 to 60, with 60 final matches and none of the 15 sound plans flagged. The rule was chosen after the faults were known and was tested on the same plans. It says nothing about performance on other faults.
+
+\subsection*{Four supervised runs of hole B05}
+\path{supplementary/fusion_trials/scripts/two_cut_route.py} replays two exported programs, \texttt{B05\_direct} and \texttt{B05\_prior}, on the assumed blank and on a blank with an imposed 22~mm counterbore 6~mm deep. It measures every stored stock and lets the route model act on the measurements. Each program is proposed and screened before its first cut, a revised program included. The script stops if the screen rejects it, or if the supervisor attempts an event that is not legal in every consistent state. What is known of a stored stock is kept after a restart. Table~\ref{tab:runlog} gives the measured losses and the events of the policy that compares the last stock first. The analytic losses are 395.84~mm$^3$ for the counterbore and 1187.52~mm$^3$ for the 22~mm cut. At a pitch of 0.025~mm the replay gives 395.81 and 1187.44~mm$^3$. The limit is 0.3\% of the hole volume, 17.0~mm$^3$. Fusion was not run on the damaged stock. The planner is a fixed rule and not an agent. The older script \path{two_histories.py} treats runs A and C alone.
+
+\begin{table}[!htb]\centering\small
+\caption{Loss in each stored stock (mm$^3$, pitch 0.05~mm) and events of the policy that compares the last stock first, after the first \ev{propose}, \ev{pass}.}\label{tab:runlog}
+\begin{tabularx}{\linewidth}{@{}lrrrY@{}}\toprule
+Run & $S_0$ & $S_1$ & $S_2$ & Events \\ \midrule
+A & 0 & 0 & & execute, compare $S_1$: match, release \\
+B & 0 & 1188.81 & 1188.81 & execute, execute, compare $S_2$: loss, compare $S_1$: loss, compare $S_0$: clear, restart from $S_0$ without cut 1, propose, pass, execute, compare $S_1$: match, release \\
+C & 396.27 & 396.27 & & execute, compare $S_1$: loss, compare $S_0$: loss, replace the blank, execute, compare $S_1$: match, release \\
+D & 396.27 & 1188.81 & 1188.81 & execute, execute, compare $S_2$: loss, compare $S_1$: loss, compare $S_0$: loss, replace the blank, then as in B \\ \bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection*{Native Fusion operations}
+The 60 plans were also programmed as 72 Fusion operations, namely axial plunges with flat cutters and circular milling with a 4~mm cutter. In the main series, the replay with a pitch of 0.05~mm (\path{supplementary/fusion_trials/scripts/placa_sim.py}) gives the same classification as the ideal solids in all 60 cases. The largest error is 0.022\% of the hole volume among the 15 correct plans and at least 0.81\% among the 45 faulty ones. Fusion marked all 72 operations as valid, without errors or warnings.
+
+In a first run, the 4~mm cutter had inherited a shoulder of 10~mm from its template. The six plans with overlapping orbits then left 75.0\%, 51.0\% and 34.0\% of the holes of 12, 20 and 32~mm uncut. All 72 operations were valid and none had an error, but six carried a warning, one in each of these six plans. In the Portuguese interface it read: \emph{Alguns passos foram descartados. Reduza o tamanho da ferramenta ou diminua a quantidade de passos laterais} (some passes were discarded; reduce the tool size or the number of side passes). The warning did not give the amount of material left or name the shoulder as the cause. The screen accepted the plans. The run is kept in the files marked \path{ressalto10}. Only the main series, with a corrected shoulder, enters the comparison above. Table~\ref{tab:records} separates the two runs.
+
+\begin{table}[!htb]\centering\small
+\caption{Records of the 72 native plate operations and result of the 60 plans.}\label{tab:records}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.27\linewidth}rrrY@{}}\toprule
+Run & Valid & Warning & Error & Geometry in the replay \\ \midrule
+Main series & 72 & 0 & 0 & 45 plans contain constructed faults, all found by the replay \\
+First run, 10~mm shoulder & 72 & 6 & 0 & The six plans with a warning are the six that differ from the ideal solid \\ \bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection*{Acceptance limits and grid pitch}
+Three limits are used in the plate study (Table~\ref{tab:limits}). In each case the quantity is the larger of the excess and the missing volume of one hole. None is a manufacturing tolerance.
+
+\begin{table}[!htb]\centering\small
+\caption{Limits that classify a hole as matching.}\label{tab:limits}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.23\linewidth}>{\raggedright\arraybackslash}p{.17\linewidth}>{\raggedright\arraybackslash}p{.19\linewidth}Y@{}}\toprule
+Use & Limit & Reference & Justification \\ \midrule
+Ideal solids, 60 plans & $\le 0.001$~mm$^3$, double precision & Target solid of the hole & Exact sweeps, so only rounding error of the solid model remains \\ \addlinespace
+Replay, 60 plans (\path{consolida.py}) & $<0.1\%$ of the hole volume & Target height map on the same grid & Above the grid error of sound plans, below the smallest fault \\ \addlinespace
+Four runs of B05 (\path{two_cut_route.py}) & $\le 0.3\%$ of the hole volume, 17.0~mm$^3$ & Target height map on the same grid & Inside the same gap; the losses are 7.0\% and 21.0\% \\ \bottomrule
+\end{tabularx}
+\end{table}
+
+The file \path{placa_nativa_0.05.csv} stores percentages rounded to three decimals, and \path{consolida.py} reads them. The script \path{plate_robustness.py} repeats the classification from unrounded volumes at four pitches (Table~\ref{tab:robust}). Both relative limits agree with the ideal solid in all 60 cases. The absolute limit of the ideal solids fails for six sound plans, which shows why a height map needs a limit of its own. The test repeats the same constructed plans. It measures numerical stability and allows no inference about accuracy in production.
+
+\begin{table}[!htb]\centering\small
+\caption{Classification of the 60 plans at four pitches. Errors in per cent of the hole volume. The last three columns count agreements with the ideal solid.}\label{tab:robust}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrr@{}}\toprule
+Pitch (mm) & Largest error, 15 sound & Smallest error, 45 faulty & $<0.1\%$ & $\le 0.3\%$ & $\le 0.001$~mm$^3$ \\ \midrule
+0.125 & 0.055 & 0.809 & 60 & 60 & 54 \\
+0.100 & 0.053 & 0.807 & 60 & 60 & 54 \\
+0.050 & 0.022 & 0.807 & 60 & 60 & 54 \\
+0.025 & 0.036 & 0.807 & 60 & 60 & 54 \\ \bottomrule
+\end{tabular*}
+\end{table}
+
+\subsection*{Origin of the grid}
+\path{plate_origin.py} moves the origin of the grid by $i/m$ and $j/m$ of the pitch in X and Y, with $i$ and $j$ from 0 to $m-1$ (Table~\ref{tab:origin}). The origin of Table~\ref{tab:robust} is $i=j=0$. The only shift that changes a class is $i=j=9$ with $m=16$ at 0.125~mm, or 0.0703~mm in both axes. There the excess of \texttt{B01\_filled} rises from 1.875 to 4.688~mm$^3$ and that of \texttt{B04\_filled} from 0.750 to 1.875~mm$^3$, 0.138\% of the hole in both cases. These are false rejections with respect to the ideal solid. The rows overlap and are not independent samples, since all of them evaluate the same 60 plans. The dense search was exploratory. The results do not give a bound on the error of the comparison.
+
+\begin{table}[!htb]\centering\small
+\caption{Classification of the 60 plans for different origins of the grid. Errors in per cent of the hole volume. A plan is unclear if its class at 0.1\% depends on the origin.}\label{tab:origin}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrrr@{}}\toprule
+& & Largest error, & Smallest error, & \multicolumn{2}{c}{Agreement with the ideal solid} & Plans \\ \cmidrule(lr){5-6}
+Pitch (mm) & Origins & 15 sound & 45 faulty & $<0.1\%$ & $\le 0.3\%$ & unclear \\ \midrule
+0.125 & 16 & 0.055 & 0.806 & 960 of 960 & 960 of 960 & 0 \\
+0.100 & 16 & 0.088 & 0.806 & 960 of 960 & 960 of 960 & 0 \\
+0.050 & 16 & 0.062 & 0.806 & 960 of 960 & 960 of 960 & 0 \\
+0.025 & 16 & 0.043 & 0.807 & 960 of 960 & 960 of 960 & 0 \\ \addlinespace
+0.125 & 256 & 0.138 & 0.805 & 15\,358 of 15\,360 & 15\,360 of 15\,360 & 2 \\ \bottomrule
+\end{tabular*}
+\end{table}
+\end{document}

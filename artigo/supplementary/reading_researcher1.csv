@@ -1,0 +1,31 @@
+key,study,S,A,D,V,C,F,reader,version_read_pt,remarks_pt
+nassehi2006,Nassehi et al. (2006),n,y,p,p,p,n,Researcher 1,Editora (cópia no Academia.edu),A análise usa a geometria de projeto. A inspeção por agentes é uma possibilidade futura.
+azab2007,Azab and ElMaraghy (2007),n,y,p,n,p,n,Researcher 1,Editora (PDF),O plano muda entre iterações de projeto. Não se acompanha a execução das tarefas.
+maq2008,Ma et al. (2008),p,y,y,p,y,n,Researcher 1,Editora (cópia da Universidade de Alberta),"Em S, contei a representação intermediária como parcial porque a decisão demonstrada trata do projeto."
+wangchange2013,Wang et al. (2013),n,y,y,p,p,n,Researcher 1,Editora (PDF),"As mudanças das geometrias de guia decorrem de revisões do projeto, sem observação da peça em usinagem."
+bergagard2013,Bergagård and Fabian (2013),p,p,y,n,p,y,Researcher 1,"Editora (MDPI, HTML)","Em C, distingui a recuperação de uma falha física do tratamento de uma alternativa de reinício recusada."
+danjou2017,Danjou et al. (2017),p,p,y,p,p,n,Researcher 1,Editora (PDF),O estado em S corresponde a registros de processos anteriores. A máquina é substituída por um simulador no teste.
+liuli2019,Liu and Li (2019),y,p,p,p,p,n,Researcher 1,Editora (PDF),"Em V, o contraste dos percursos é visual. Não há teste dimensional da peça."
+leewc2019,Lee et al. (2019),y,p,n,y,p,n,Researcher 1,"Editora (MDPI, HTML)","Em D, o limite de 1 µm ajusta a ordem da curva com base em distâncias já calculadas."
+wu2021,Wu et al. (2021),p,p,p,n,p,n,Researcher 1,Editora (PDF),"As tolerâncias da seção 7.3 são verificadas por índices de precisão e ordem das operações, sem medir a peça."
+dahl2021,Dahl et al. (2021),p,y,y,n,y,y,Researcher 1,"Editora (MDPI, HTML)",F se refere ao plano encontrado no horizonte verificado. A seção 6.2 admite repetições sem fim na ausência de contadores.
+dharmawardhana2021,Dharmawardhana et al. (2021),p,n,n,p,p,n,Researcher 1,"Editora (MDPI, HTML)","Em D, o limite de uma ferramenta foi imposto ao preparar o ensaio. Não se descreve uma verificação pelo controlador."
+xin2022,Xin et al. (2022),y,p,y,y,p,n,Researcher 1,"Editora (MDPI, HTML)","Em V, o comparador consta do método. O estudo de caso compara imagens de desgaste simulado e real."
+zhao2022,Zhao et al. (2022),p,p,p,p,p,n,Researcher 1,Editora (PDF no PMC),"Em V, tratei a comparação entre estratégias como parcial por faltar uma referência geométrica explícita."
+denkena2023,Denkena et al. (2023),y,p,p,p,p,n,Researcher 1,"Editora (Springer, HTML)","Em S, considerei a remoção simulada a cada passo, além da fronteira estática entre os materiais."
+gllm2025,Abdelaal et al. (2025),p,p,y,p,y,n,Researcher 1,arXiv v1,
+vinetti2025,Vinetti and Fabian (2025),p,y,y,n,p,y,Researcher 1,IEEE (PDF no repositório Chalmers),"Em A, considerei o rastreamento da dependência que leva ao bloqueio. Em C, a exclusão ocorre dentro da síntese."
+caas2025,Zhang et al. (2025),p,p,p,p,p,n,Researcher 1,Editora (PDF),
+heide2025,Heide et al. (2025),y,p,p,y,p,n,Researcher 1,"Editora (MDPI, PDF)","Em V, considerei a avaliação do desvio geométrico previsto por simulação. A Fig. 13 não documenta inspeção final independente."
+khanmap2026,Khan et al. (2026a),p,p,y,n,y,n,Researcher 1,arXiv v2 (PDF),"Considerei cada vínculo uma recomendação. Em V, medem-se acertos dos vínculos frente à anotação humana, sem geração de uma peça."
+arch_kg4cut2026,Olarte Martinez et al. (2026),p,p,p,n,n,n,Researcher 1,"Edição publicada (Polimi, PDF)",O HermiT verifica a consistência da ontologia. Não há prova formal sobre a decisão final de usinagem.
+lee2026,Lee (2026),y,p,y,p,y,y,Researcher 1,arXiv v3 (PDF),A prova se limita ao modelo discreto. Não há garantia de convergência da regeneração nem validação experimental completa (seção 6.1).
+hoang2026,Hoang et al. (2026),p,y,y,y,y,n,Researcher 1,"Edição publicada (Journal of Manufacturing Systems, PDF)",O desgaste é inferido pela deriva. A eficácia das compensações finais foi verificada por simulação.
+cncgen2026,Zhou et al. (2026),y,y,p,y,p,n,Researcher 1,arXiv v1 (HTML),"Em A, considerei a autoria da mudança geométrica. As causas das falhas finais são discutidas pelos autores em C.6. Os critérios rígidos de A.2 servem à construção da base."
+millbill2026,Savrasov et al. (2026),y,y,y,y,y,n,Researcher 1,arXiv v2 (PDF),A garantia geométrica de alguns percursos de desbaste não constitui prova formal de uma propriedade do programa.
+verifycam2026,Hong and Lee (2026),y,p,y,y,y,n,Researcher 1,arXiv v1 (PDF),"Em D, usei a validação prévia dos argumentos. Os testes de qualidade sobre a prévia já dependem da simulação."
+campean2026,Campean and Pop (2026),p,p,n,y,p,n,Researcher 1,"Editora (MDPI, HTML)","Em D, a intervenção manual pontual não configura condição declarada de retenção. A verificação antes da execução consta como trabalho futuro."
+dai2026,Dai et al. (2026),p,p,p,n,p,n,Researcher 1,"Editora (MDPI, HTML)","Em V, o caso compara a ordem dos passos com a documentação de processo. Em C, o descarte ocorre na construção da base."
+langula2026,Langula and Brosius (2026),y,y,p,p,p,n,Researcher 1,"Editora (MDPI, HTML)","Em C, a regra termina a busca local de posições de fixação. A definição matemática do espaço viável não é prova formal sobre a decisão."
+wangrz2026,Wang et al. (2026),p,p,p,n,p,n,Researcher 1,"Editora (MDPI, HTML)","A taxa de 100% de satisfação das restrições é um resultado experimental. A avaliação mede conformidade lógica, custo e tempo."
+zhangwx2026,Zhang and Wang (2026),p,p,p,y,p,n,Researcher 1,"Editora (MDPI, HTML)",

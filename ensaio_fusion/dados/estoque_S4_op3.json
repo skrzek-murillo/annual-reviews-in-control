@@ -1,0 +1,11 @@
+[
+ {
+  "route": "S4",
+  "revised_op": 3,
+  "later_op": 4,
+  "strategy": "drill",
+  "input_stock_change_cm3": 0.025,
+  "flag_after_edit": true,
+  "flag_after_regeneration": true
+ }
+]

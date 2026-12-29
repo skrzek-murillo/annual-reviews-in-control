@@ -1,0 +1,61 @@
+route,assumed_valid,skip,regenerate,reported_pairs,semantic_candidates,additional_review,review_at_minus92
+S1,00,,S1.1 S1.2,5,5,check finishing,check finishing
+S1,01,S1.2,S1.1,5,5,check finishing,check finishing
+S1,10,S1.1,S1.2,5,5,check finishing,check finishing
+S1,11,S1.1 S1.2,,5,5,check finishing,check finishing
+S2,000,,S2.1 S2.2 S2.3,5,0,request coverage,inspect path
+S2,001,S2.3,S2.1 S2.2,5,0,request coverage,inspect path
+S2,010,S2.2,S2.1 S2.3,5,0,request coverage,inspect path
+S2,011,S2.2 S2.3,S2.1,5,0,request coverage,inspect path
+S2,100,S2.1,S2.2 S2.3,5,0,request coverage,inspect path
+S2,101,S2.1 S2.3,S2.2,5,0,request coverage,inspect path
+S2,110,S2.1 S2.2,S2.3,5,0,request coverage,inspect path
+S2,111,S2.1 S2.2 S2.3,,5,0,request coverage,inspect path
+S3,00000,,S3.1 S3.2 S3.3 S3.4 S3.5,5,5,inspect path,inspect path
+S3,00001,S3.5,S3.1 S3.2 S3.3 S3.4,5,5,inspect path,inspect path
+S3,00010,S3.4,S3.1 S3.2 S3.3 S3.5,5,5,inspect path,inspect path
+S3,00011,S3.4 S3.5,S3.1 S3.2 S3.3,5,5,inspect path,inspect path
+S3,00100,S3.3,S3.1 S3.2 S3.4 S3.5,5,5,inspect path,inspect path
+S3,00101,S3.3 S3.5,S3.1 S3.2 S3.4,5,5,inspect path,inspect path
+S3,00110,S3.3 S3.4,S3.1 S3.2 S3.5,5,5,inspect path,inspect path
+S3,00111,S3.3 S3.4 S3.5,S3.1 S3.2,5,5,inspect path,inspect path
+S3,01000,S3.2,S3.1 S3.3 S3.4 S3.5,5,5,inspect path,inspect path
+S3,01001,S3.2 S3.5,S3.1 S3.3 S3.4,5,5,inspect path,inspect path
+S3,01010,S3.2 S3.4,S3.1 S3.3 S3.5,5,5,inspect path,inspect path
+S3,01011,S3.2 S3.4 S3.5,S3.1 S3.3,5,5,inspect path,inspect path
+S3,01100,S3.2 S3.3,S3.1 S3.4 S3.5,5,5,inspect path,inspect path
+S3,01101,S3.2 S3.3 S3.5,S3.1 S3.4,5,5,inspect path,inspect path
+S3,01110,S3.2 S3.3 S3.4,S3.1 S3.5,5,5,inspect path,inspect path
+S3,01111,S3.2 S3.3 S3.4 S3.5,S3.1,5,5,inspect path,inspect path
+S3,10000,S3.1,S3.2 S3.3 S3.4 S3.5,5,5,inspect path,inspect path
+S3,10001,S3.1 S3.5,S3.2 S3.3 S3.4,5,5,inspect path,inspect path
+S3,10010,S3.1 S3.4,S3.2 S3.3 S3.5,5,5,inspect path,inspect path
+S3,10011,S3.1 S3.4 S3.5,S3.2 S3.3,5,5,inspect path,inspect path
+S3,10100,S3.1 S3.3,S3.2 S3.4 S3.5,5,5,inspect path,inspect path
+S3,10101,S3.1 S3.3 S3.5,S3.2 S3.4,5,5,inspect path,inspect path
+S3,10110,S3.1 S3.3 S3.4,S3.2 S3.5,5,5,inspect path,inspect path
+S3,10111,S3.1 S3.3 S3.4 S3.5,S3.2,5,5,inspect path,inspect path
+S3,11000,S3.1 S3.2,S3.3 S3.4 S3.5,5,5,inspect path,inspect path
+S3,11001,S3.1 S3.2 S3.5,S3.3 S3.4,5,5,inspect path,inspect path
+S3,11010,S3.1 S3.2 S3.4,S3.3 S3.5,5,5,inspect path,inspect path
+S3,11011,S3.1 S3.2 S3.4 S3.5,S3.3,5,5,inspect path,inspect path
+S3,11100,S3.1 S3.2 S3.3,S3.4 S3.5,5,5,inspect path,inspect path
+S3,11101,S3.1 S3.2 S3.3 S3.5,S3.4,5,5,inspect path,inspect path
+S3,11110,S3.1 S3.2 S3.3 S3.4,S3.5,5,5,inspect path,inspect path
+S3,11111,S3.1 S3.2 S3.3 S3.4 S3.5,,5,5,inspect path,inspect path
+S4,0000,,S4.1 S4.2 S4.3 S4.4,5,0,request coverage,inspect path
+S4,0001,S4.4,S4.1 S4.2 S4.3,5,0,request coverage,inspect path
+S4,0010,S4.3,S4.1 S4.2 S4.4,5,0,request coverage,inspect path
+S4,0011,S4.3 S4.4,S4.1 S4.2,5,0,request coverage,inspect path
+S4,0100,S4.2,S4.1 S4.3 S4.4,5,0,request coverage,inspect path
+S4,0101,S4.2 S4.4,S4.1 S4.3,5,0,request coverage,inspect path
+S4,0110,S4.2 S4.3,S4.1 S4.4,5,0,request coverage,inspect path
+S4,0111,S4.2 S4.3 S4.4,S4.1,5,0,request coverage,inspect path
+S4,1000,S4.1,S4.2 S4.3 S4.4,5,0,request coverage,inspect path
+S4,1001,S4.1 S4.4,S4.2 S4.3,5,0,request coverage,inspect path
+S4,1010,S4.1 S4.3,S4.2 S4.4,5,0,request coverage,inspect path
+S4,1011,S4.1 S4.3 S4.4,S4.2,5,0,request coverage,inspect path
+S4,1100,S4.1 S4.2,S4.3 S4.4,5,0,request coverage,inspect path
+S4,1101,S4.1 S4.2 S4.4,S4.3,5,0,request coverage,inspect path
+S4,1110,S4.1 S4.2 S4.3,S4.4,5,0,request coverage,inspect path
+S4,1111,S4.1 S4.2 S4.3 S4.4,,5,0,request coverage,inspect path

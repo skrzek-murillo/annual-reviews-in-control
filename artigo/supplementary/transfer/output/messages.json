@@ -1,0 +1,880 @@
+[
+  {
+    "case": "B01_direct",
+    "round": 0,
+    "referral": false,
+    "proposals": {}
+  },
+  {
+    "case": "B01_short",
+    "round": 0,
+    "referral": true,
+    "proposals": {
+      "strategy": [],
+      "tooling": [],
+      "parameter": [
+        [
+          "depth",
+          0,
+          30.0
+        ]
+      ]
+    }
+  },
+  {
+    "case": "B01_deep",
+    "round": 0,
+    "referral": false,
+    "proposals": {}
+  },
+  {
+    "case": "B01_undersize",
+    "round": 0,
+    "referral": true,
+    "proposals": {
+      "strategy": [],
+      "tooling": [
+        [
+          "diameter",
+          0,
+          12.0
+        ]
+      ],
+      "parameter": []
+    }
+  },
+  {
+    "case": "B01_oversize",
+    "round": 0,
+    "referral": true,
+    "proposals": {
+      "strategy": [],
+      "tooling": [
+        [
+          "diameter",
+          0,
+          12.0
+        ]
+      ],
+      "parameter": []
+    }
+  },
+  {
+    "case": "B01_offset",
+    "round": 0,
+    "referral": true,
+    "proposals": {
+      "strategy": [
+        [
+          "dx",
+          0,
+          0.0
+        ]
+      ],
+      "tooling": [],
+      "parameter": []
+    }
+  },
+  {
+    "case": "B01_split",
+    "round": 0,
+    "referral": true,
+    "proposals": {
+      "strategy": [],
+      "tooling": [],
+      "parameter": [
+        [
+          "depth",
+          1,
+          30.0
+        ]
+      ]
+    }
+  },
+  {
+    "case": "B01_rim",
+    "round": 0,
+    "referral": true,
+    "proposals": {
+      "strategy": [
+        [
+          "rings",
+          0,
+          [
+            4.0,
+            1.0,
+            0.0
+          ]
+        ]
+      ],
+      "tooling": [],
+      "parameter": []
+    }
+  },
+  {
+    "case": "B01_filled",
+    "round": 0,
+    "referral": false,
+    "proposals": {}
+  },
+  {
+    "case": "B01_prior",
+    "round": 0,
+    "referral": false,
+    "proposals": {}
+  },
+  {
+    "case": "B01_prior",
+    "round": 1,
+    "referral": true,
+    "proposals": {
+      "strategy": [
+        [
+          "suppress",
+          0,
+          true
+        ]
+      ],
+      "tooling": [],
+      "parameter": []
+    }
+  },
+  {
+    "case": "B02_direct",
+    "round": 0,
+    "referral": false,
+    "proposals": {}
+  },
+  {
+    "case": "B02_short",
+    "round": 0,
+    "referral": true,
+    "proposals": {
+      "strategy": [],
+      "tooling": [],
+      "parameter": [
+        [
+          "depth",
+          0,
+          30.0
+        ]
+      ]
+    }
+  },
+  {
+    "case": "B02_deep",
+    "round": 0,
+    "referral": false,
+    "proposals": {}
+  },
+  {
+    "case": "B02_undersize",
+    "round": 0,
+    "referral": true,
+    "proposals": {
+      "strategy": [],
+      "tooling": [
+        [
+          "diameter",
+          0,
+          20.0
+        ]
+      ],
+      "parameter": []
+    }
+  },
+  {
+    "case": "B02_oversize",
+    "round": 0,
+    "referral": true,
+    "proposals": {
+      "strategy": [],
+      "tooling": [
+        [
+          "diameter",
+          0,
+          20.0
+        ]
+      ],
+      "parameter": []
+    }
+  },
+  {
+    "case": "B02_offset",
+    "round": 0,
+    "referral": true,
+    "proposals": {
+      "strategy": [
+        [
+          "dx",
+          0,
+          0.0
+        ]
+      ],
+      "tooling": [],
+      "parameter": []
+    }
+  },
+  {
+    "case": "B02_split",
+    "round": 0,
+    "referral": true,
+    "proposals": {
+      "strategy": [],
+      "tooling": [],
+      "parameter": [
+        [
+          "depth",
+          1,
+          30.0
+        ]
+      ]
+    }
+  },
+  {
+    "case": "B02_rim",
+    "round": 0,
+    "referral": true,
+    "proposals": {
+      "strategy": [
+        [
+          "rings",
+          0,
+          [
+            8.0,
+            5.0,
+            2.0,
+            0.0
+          ]
+        ]
+      ],
+      "tooling": [],
+      "parameter": []
+    }
+  },
+  {
+    "case": "B02_filled",
+    "round": 0,
+    "referral": false,
+    "proposals": {}
+  },
+  {
+    "case": "B02_prior",
+    "round": 0,
+    "referral": false,
+    "proposals": {}
+  },
+  {
+    "case": "B02_prior",
+    "round": 1,
+    "referral": true,
+    "proposals": {
+      "strategy": [
+        [
+          "suppress",
+          0,
+          true
+        ]
+      ],
+      "tooling": [],
+      "parameter": []
+    }
+  },
+  {
+    "case": "B03_direct",
+    "round": 0,
+    "referral": false,
+    "proposals": {}
+  },
+  {
+    "case": "B03_short",
+    "round": 0,
+    "referral": true,
+    "proposals": {
+      "strategy": [],
+      "tooling": [],
+      "parameter": [
+        [
+          "depth",
+          0,
+          30.0
+        ]
+      ]
+    }
+  },
+  {
+    "case": "B03_deep",
+    "round": 0,
+    "referral": false,
+    "proposals": {}
+  },
+  {
+    "case": "B03_undersize",
+    "round": 0,
+    "referral": true,
+    "proposals": {
+      "strategy": [],
+      "tooling": [
+        [
+          "diameter",
+          0,
+          32.0
+        ]
+      ],
+      "parameter": []
+    }
+  },
+  {
+    "case": "B03_oversize",
+    "round": 0,
+    "referral": true,
+    "proposals": {
+      "strategy": [],
+      "tooling": [
+        [
+          "diameter",
+          0,
+          32.0
+        ]
+      ],
+      "parameter": []
+    }
+  },
+  {
+    "case": "B03_offset",
+    "round": 0,
+    "referral": true,
+    "proposals": {
+      "strategy": [
+        [
+          "dx",
+          0,
+          0.0
+        ]
+      ],
+      "tooling": [],
+      "parameter": []
+    }
+  },
+  {
+    "case": "B03_split",
+    "round": 0,
+    "referral": true,
+    "proposals": {
+      "strategy": [],
+      "tooling": [],
+      "parameter": [
+        [
+          "depth",
+          1,
+          30.0
+        ]
+      ]
+    }
+  },
+  {
+    "case": "B03_rim",
+    "round": 0,
+    "referral": true,
+    "proposals": {
+      "strategy": [
+        [
+          "rings",
+          0,
+          [
+            14.0,
+            11.0,
+            8.0,
+            5.0,
+            2.0,
+            0.0
+          ]
+        ]
+      ],
+      "tooling": [],
+      "parameter": []
+    }
+  },
+  {
+    "case": "B03_filled",
+    "round": 0,
+    "referral": false,
+    "proposals": {}
+  },
+  {
+    "case": "B03_prior",
+    "round": 0,
+    "referral": false,
+    "proposals": {}
+  },
+  {
+    "case": "B03_prior",
+    "round": 1,
+    "referral": true,
+    "proposals": {
+      "strategy": [
+        [
+          "suppress",
+          0,
+          true
+        ]
+      ],
+      "tooling": [],
+      "parameter": []
+    }
+  },
+  {
+    "case": "B04_direct",
+    "round": 0,
+    "referral": false,
+    "proposals": {}
+  },
+  {
+    "case": "B04_short",
+    "round": 0,
+    "referral": true,
+    "proposals": {
+      "strategy": [],
+      "tooling": [],
+      "parameter": [
+        [
+          "depth",
+          0,
+          12.0
+        ]
+      ]
+    }
+  },
+  {
+    "case": "B04_deep",
+    "round": 0,
+    "referral": true,
+    "proposals": {
+      "strategy": [],
+      "tooling": [],
+      "parameter": [
+        [
+          "depth",
+          0,
+          12.0
+        ]
+      ]
+    }
+  },
+  {
+    "case": "B04_undersize",
+    "round": 0,
+    "referral": true,
+    "proposals": {
+      "strategy": [],
+      "tooling": [
+        [
+          "diameter",
+          0,
+          12.0
+        ]
+      ],
+      "parameter": []
+    }
+  },
+  {
+    "case": "B04_oversize",
+    "round": 0,
+    "referral": true,
+    "proposals": {
+      "strategy": [],
+      "tooling": [
+        [
+          "diameter",
+          0,
+          12.0
+        ]
+      ],
+      "parameter": []
+    }
+  },
+  {
+    "case": "B04_offset",
+    "round": 0,
+    "referral": true,
+    "proposals": {
+      "strategy": [
+        [
+          "dx",
+          0,
+          0.0
+        ]
+      ],
+      "tooling": [],
+      "parameter": []
+    }
+  },
+  {
+    "case": "B04_split",
+    "round": 0,
+    "referral": true,
+    "proposals": {
+      "strategy": [],
+      "tooling": [],
+      "parameter": [
+        [
+          "depth",
+          1,
+          12.0
+        ]
+      ]
+    }
+  },
+  {
+    "case": "B04_rim",
+    "round": 0,
+    "referral": true,
+    "proposals": {
+      "strategy": [
+        [
+          "rings",
+          0,
+          [
+            4.0,
+            1.0,
+            0.0
+          ]
+        ]
+      ],
+      "tooling": [],
+      "parameter": []
+    }
+  },
+  {
+    "case": "B04_filled",
+    "round": 0,
+    "referral": false,
+    "proposals": {}
+  },
+  {
+    "case": "B04_prior",
+    "round": 0,
+    "referral": false,
+    "proposals": {}
+  },
+  {
+    "case": "B04_prior",
+    "round": 1,
+    "referral": true,
+    "proposals": {
+      "strategy": [
+        [
+          "suppress",
+          0,
+          true
+        ]
+      ],
+      "tooling": [],
+      "parameter": []
+    }
+  },
+  {
+    "case": "B05_direct",
+    "round": 0,
+    "referral": false,
+    "proposals": {}
+  },
+  {
+    "case": "B05_short",
+    "round": 0,
+    "referral": true,
+    "proposals": {
+      "strategy": [],
+      "tooling": [],
+      "parameter": [
+        [
+          "depth",
+          0,
+          18.0
+        ]
+      ]
+    }
+  },
+  {
+    "case": "B05_deep",
+    "round": 0,
+    "referral": true,
+    "proposals": {
+      "strategy": [],
+      "tooling": [],
+      "parameter": [
+        [
+          "depth",
+          0,
+          18.0
+        ]
+      ]
+    }
+  },
+  {
+    "case": "B05_undersize",
+    "round": 0,
+    "referral": true,
+    "proposals": {
+      "strategy": [],
+      "tooling": [
+        [
+          "diameter",
+          0,
+          20.0
+        ]
+      ],
+      "parameter": []
+    }
+  },
+  {
+    "case": "B05_oversize",
+    "round": 0,
+    "referral": true,
+    "proposals": {
+      "strategy": [],
+      "tooling": [
+        [
+          "diameter",
+          0,
+          20.0
+        ]
+      ],
+      "parameter": []
+    }
+  },
+  {
+    "case": "B05_offset",
+    "round": 0,
+    "referral": true,
+    "proposals": {
+      "strategy": [
+        [
+          "dx",
+          0,
+          0.0
+        ]
+      ],
+      "tooling": [],
+      "parameter": []
+    }
+  },
+  {
+    "case": "B05_split",
+    "round": 0,
+    "referral": true,
+    "proposals": {
+      "strategy": [],
+      "tooling": [],
+      "parameter": [
+        [
+          "depth",
+          1,
+          18.0
+        ]
+      ]
+    }
+  },
+  {
+    "case": "B05_rim",
+    "round": 0,
+    "referral": true,
+    "proposals": {
+      "strategy": [
+        [
+          "rings",
+          0,
+          [
+            8.0,
+            5.0,
+            2.0,
+            0.0
+          ]
+        ]
+      ],
+      "tooling": [],
+      "parameter": []
+    }
+  },
+  {
+    "case": "B05_filled",
+    "round": 0,
+    "referral": false,
+    "proposals": {}
+  },
+  {
+    "case": "B05_prior",
+    "round": 0,
+    "referral": false,
+    "proposals": {}
+  },
+  {
+    "case": "B05_prior",
+    "round": 1,
+    "referral": true,
+    "proposals": {
+      "strategy": [
+        [
+          "suppress",
+          0,
+          true
+        ]
+      ],
+      "tooling": [],
+      "parameter": []
+    }
+  },
+  {
+    "case": "B06_direct",
+    "round": 0,
+    "referral": false,
+    "proposals": {}
+  },
+  {
+    "case": "B06_short",
+    "round": 0,
+    "referral": true,
+    "proposals": {
+      "strategy": [],
+      "tooling": [],
+      "parameter": [
+        [
+          "depth",
+          0,
+          24.0
+        ]
+      ]
+    }
+  },
+  {
+    "case": "B06_deep",
+    "round": 0,
+    "referral": true,
+    "proposals": {
+      "strategy": [],
+      "tooling": [],
+      "parameter": [
+        [
+          "depth",
+          0,
+          24.0
+        ]
+      ]
+    }
+  },
+  {
+    "case": "B06_undersize",
+    "round": 0,
+    "referral": true,
+    "proposals": {
+      "strategy": [],
+      "tooling": [
+        [
+          "diameter",
+          0,
+          32.0
+        ]
+      ],
+      "parameter": []
+    }
+  },
+  {
+    "case": "B06_oversize",
+    "round": 0,
+    "referral": true,
+    "proposals": {
+      "strategy": [],
+      "tooling": [
+        [
+          "diameter",
+          0,
+          32.0
+        ]
+      ],
+      "parameter": []
+    }
+  },
+  {
+    "case": "B06_offset",
+    "round": 0,
+    "referral": true,
+    "proposals": {
+      "strategy": [
+        [
+          "dx",
+          0,
+          0.0
+        ]
+      ],
+      "tooling": [],
+      "parameter": []
+    }
+  },
+  {
+    "case": "B06_split",
+    "round": 0,
+    "referral": true,
+    "proposals": {
+      "strategy": [],
+      "tooling": [],
+      "parameter": [
+        [
+          "depth",
+          1,
+          24.0
+        ]
+      ]
+    }
+  },
+  {
+    "case": "B06_rim",
+    "round": 0,
+    "referral": true,
+    "proposals": {
+      "strategy": [
+        [
+          "rings",
+          0,
+          [
+            14.0,
+            11.0,
+            8.0,
+            5.0,
+            2.0,
+            0.0
+          ]
+        ]
+      ],
+      "tooling": [],
+      "parameter": []
+    }
+  },
+  {
+    "case": "B06_filled",
+    "round": 0,
+    "referral": false,
+    "proposals": {}
+  },
+  {
+    "case": "B06_prior",
+    "round": 0,
+    "referral": false,
+    "proposals": {}
+  },
+  {
+    "case": "B06_prior",
+    "round": 1,
+    "referral": true,
+    "proposals": {
+      "strategy": [
+        [
+          "suppress",
+          0,
+          true
+        ]
+      ],
+      "tooling": [],
+      "parameter": []
+    }
+  }
+]

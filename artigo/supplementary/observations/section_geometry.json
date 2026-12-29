@@ -1,0 +1,61 @@
+{
+  "units": "mm",
+  "frame": "XY at envelope centre, Z from lower face, H01-H05 by increasing X",
+  "envelope": [
+    385,
+    224,
+    126
+  ],
+  "faces": 110,
+  "checks": [
+    {
+      "height_mm": 0.5,
+      "closed_bores": 5
+    },
+    {
+      "height_mm": 17.0,
+      "closed_bores": 5
+    },
+    {
+      "height_mm": 34.0,
+      "closed_bores": 5
+    }
+  ],
+  "bores": [
+    {
+      "bore": "Bore_01",
+      "x": -129.5,
+      "y": -77.0,
+      "diameter": 17.5,
+      "height": 67.2
+    },
+    {
+      "bore": "Bore_02",
+      "x": -105.0,
+      "y": 0.0,
+      "diameter": 38.5,
+      "height": 68.6
+    },
+    {
+      "bore": "Bore_03",
+      "x": -45.5,
+      "y": -77.0,
+      "diameter": 17.5,
+      "height": 42.7
+    },
+    {
+      "bore": "Bore_04",
+      "x": 24.5,
+      "y": -42.0,
+      "diameter": 17.5,
+      "height": 42.7
+    },
+    {
+      "bore": "Bore_05",
+      "x": 105.0,
+      "y": 0.0,
+      "diameter": 38.5,
+      "height": 44.1
+    }
+  ]
+}

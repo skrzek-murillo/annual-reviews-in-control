@@ -1,0 +1,21 @@
+route,bore,candidate_steps,action,common_test,unverified
+S1,Bore_01,S1.2,check finishing,Joined,actual toolpath and final stock
+S1,Bore_02,S1.2,check finishing,Joined,actual toolpath and final stock
+S1,Bore_03,S1.2,check finishing,Joined,actual toolpath and final stock
+S1,Bore_04,S1.2,check finishing,Joined,actual toolpath and final stock
+S1,Bore_05,S1.2,check finishing,Joined,actual toolpath and final stock
+S2,Bore_01,,request coverage,Joined,actual toolpath and final stock
+S2,Bore_02,,request coverage,Joined,actual toolpath and final stock
+S2,Bore_03,,request coverage,Joined,actual toolpath and final stock
+S2,Bore_04,,request coverage,Joined,actual toolpath and final stock
+S2,Bore_05,,request coverage,Joined,actual toolpath and final stock
+S3,Bore_01,S3.4 S3.5,inspect path,Joined,actual toolpath and final stock
+S3,Bore_02,S3.4 S3.5,inspect path,Joined,actual toolpath and final stock
+S3,Bore_03,S3.4 S3.5,inspect path,Joined,actual toolpath and final stock
+S3,Bore_04,S3.4 S3.5,inspect path,Joined,actual toolpath and final stock
+S3,Bore_05,S3.4 S3.5,inspect path,Joined,actual toolpath and final stock
+S4,Bore_01,,request coverage,Joined,actual toolpath and final stock
+S4,Bore_02,,request coverage,Joined,actual toolpath and final stock
+S4,Bore_03,,request coverage,Joined,actual toolpath and final stock
+S4,Bore_04,,request coverage,Joined,actual toolpath and final stock
+S4,Bore_05,,request coverage,Joined,actual toolpath and final stock

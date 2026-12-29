@@ -1,0 +1,4 @@
+reference,comparison,mean_active_minutes_saved,mean_active_minutes_percent_reduction,mean_errors_saved,mean_errors_percent_reduction,reported_rework_events_saved,reported_rework_events_percent_reduction
+A,B,26,66.7,4,80.0,4,80.0
+B,C,10,76.9,0,0.0,0,0.0
+A,C,36,92.3,4,80.0,4,80.0

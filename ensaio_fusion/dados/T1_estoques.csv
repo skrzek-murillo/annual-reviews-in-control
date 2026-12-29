@@ -1,0 +1,5 @@
+route,excess_original_cm3,excess_replay_cm3,excess_replay_pitch0125,overstatement_pct,band_original,band_replay,fusion_minus_replay_cm3,share_near_walls_pct,rapid_through_stock_cm3,rapid_ops
+S1,207.34,153.92,153.73,34.7,10.28,8.71,52.89,98.7,0.0,
+S2,300.97,257.97,257.82,16.7,96.64,96.14,42.54,99.0,5.2,drill
+S3,102.63,72.78,72.57,41.0,5.18,3.38,26.41,97.3,347.0,flat;drill
+S4,304.51,296.22,296.22,2.8,96.64,96.14,7.82,95.3,267.6,contour_new;flat;drill

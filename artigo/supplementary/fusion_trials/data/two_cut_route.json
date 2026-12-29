@@ -1,0 +1,202 @@
+{
+ "pitch_mm": 0.05,
+ "limit_mm3": 16.96,
+ "runs": [
+  {
+   "incoming": "blank",
+   "program": "nominal",
+   "record_without_comparison": "propose, pass, execute",
+   "loss_mm3": [
+    0.0,
+    0.0
+   ],
+   "excess_mm3": [
+    5654.21,
+    0.0
+   ],
+   "step": {
+    "comparisons": 2,
+    "cuts": 1,
+    "first_loss": null,
+    "log": [
+     "propose",
+     "pass",
+     "compare S0: clear",
+     "execute nominal",
+     "compare S1: match",
+     "release"
+    ]
+   },
+   "final": {
+    "comparisons": 1,
+    "cuts": 1,
+    "first_loss": null,
+    "log": [
+     "propose",
+     "pass",
+     "execute nominal",
+     "compare S1: match",
+     "release"
+    ]
+   }
+  },
+  {
+   "incoming": "blank",
+   "program": "oversized+nominal",
+   "record_without_comparison": "propose, pass, execute, execute",
+   "loss_mm3": [
+    0.0,
+    1188.81,
+    1188.81
+   ],
+   "excess_mm3": [
+    5654.21,
+    0.0,
+    0.0
+   ],
+   "step": {
+    "comparisons": 3,
+    "cuts": 2,
+    "first_loss": "S1",
+    "log": [
+     "propose",
+     "pass",
+     "compare S0: clear",
+     "execute oversized",
+     "compare S1: loss",
+     "restart from S0, drop oversized",
+     "propose",
+     "pass",
+     "execute nominal",
+     "compare S1: match",
+     "release"
+    ]
+   },
+   "final": {
+    "comparisons": 4,
+    "cuts": 3,
+    "first_loss": "S1",
+    "log": [
+     "propose",
+     "pass",
+     "execute oversized",
+     "execute nominal",
+     "compare S2: loss",
+     "compare S1: loss",
+     "compare S0: clear",
+     "restart from S0, drop oversized",
+     "propose",
+     "pass",
+     "execute nominal",
+     "compare S1: match",
+     "release"
+    ]
+   }
+  },
+  {
+   "incoming": "damaged",
+   "program": "nominal",
+   "record_without_comparison": "propose, pass, execute",
+   "loss_mm3": [
+    396.27,
+    396.27
+   ],
+   "excess_mm3": [
+    3769.47,
+    0.0
+   ],
+   "step": {
+    "comparisons": 3,
+    "cuts": 1,
+    "first_loss": "S0",
+    "log": [
+     "propose",
+     "pass",
+     "compare S0: loss",
+     "replace blank",
+     "compare S0: clear",
+     "execute nominal",
+     "compare S1: match",
+     "release"
+    ]
+   },
+   "final": {
+    "comparisons": 3,
+    "cuts": 2,
+    "first_loss": "S0",
+    "log": [
+     "propose",
+     "pass",
+     "execute nominal",
+     "compare S1: loss",
+     "compare S0: loss",
+     "replace blank",
+     "execute nominal",
+     "compare S1: match",
+     "release"
+    ]
+   }
+  },
+  {
+   "incoming": "damaged",
+   "program": "oversized+nominal",
+   "record_without_comparison": "propose, pass, execute, execute",
+   "loss_mm3": [
+    396.27,
+    1188.81,
+    1188.81
+   ],
+   "excess_mm3": [
+    3769.47,
+    0.0,
+    0.0
+   ],
+   "step": {
+    "comparisons": 4,
+    "cuts": 2,
+    "first_loss": "S0",
+    "log": [
+     "propose",
+     "pass",
+     "compare S0: loss",
+     "replace blank",
+     "compare S0: clear",
+     "execute oversized",
+     "compare S1: loss",
+     "restart from S0, drop oversized",
+     "propose",
+     "pass",
+     "execute nominal",
+     "compare S1: match",
+     "release"
+    ]
+   },
+   "final": {
+    "comparisons": 7,
+    "cuts": 5,
+    "first_loss": "S0",
+    "log": [
+     "propose",
+     "pass",
+     "execute oversized",
+     "execute nominal",
+     "compare S2: loss",
+     "compare S1: loss",
+     "compare S0: loss",
+     "replace blank",
+     "execute oversized",
+     "execute nominal",
+     "compare S2: loss",
+     "compare S1: loss",
+     "compare S0: clear",
+     "restart from S0, drop oversized",
+     "propose",
+     "pass",
+     "execute nominal",
+     "compare S1: match",
+     "release"
+    ]
+   }
+  }
+ ]
+}

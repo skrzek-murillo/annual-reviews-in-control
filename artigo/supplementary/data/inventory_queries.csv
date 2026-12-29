@@ -1,0 +1,109 @@
+state,T1,T2,T3,T4,queried,changes_pass_set,gained_if_confirmed
+3,available,available,available,unconfirmed,T4,True,S2 S4
+6,available,available,absent,unconfirmed,T4,False,
+7,available,available,unconfirmed,available,T3,True,S1 S2 S3 S4
+8,available,available,unconfirmed,absent,T3,True,S1 S3
+9,available,available,unconfirmed,unconfirmed,T3,True,S1 S3
+9,available,available,unconfirmed,unconfirmed,T4,False,
+12,available,absent,available,unconfirmed,T4,False,
+15,available,absent,absent,unconfirmed,T4,False,
+16,available,absent,unconfirmed,available,T3,False,
+17,available,absent,unconfirmed,absent,T3,False,
+18,available,absent,unconfirmed,unconfirmed,T3,False,
+18,available,absent,unconfirmed,unconfirmed,T4,False,
+19,available,unconfirmed,available,available,T2,True,S1 S2 S3 S4
+20,available,unconfirmed,available,absent,T2,True,S1 S3
+21,available,unconfirmed,available,unconfirmed,T2,True,S1 S3
+21,available,unconfirmed,available,unconfirmed,T4,False,
+22,available,unconfirmed,absent,available,T2,False,
+23,available,unconfirmed,absent,absent,T2,False,
+24,available,unconfirmed,absent,unconfirmed,T2,False,
+24,available,unconfirmed,absent,unconfirmed,T4,False,
+25,available,unconfirmed,unconfirmed,available,T2,False,
+25,available,unconfirmed,unconfirmed,available,T3,False,
+26,available,unconfirmed,unconfirmed,absent,T2,False,
+26,available,unconfirmed,unconfirmed,absent,T3,False,
+27,available,unconfirmed,unconfirmed,unconfirmed,T2,False,
+27,available,unconfirmed,unconfirmed,unconfirmed,T3,False,
+27,available,unconfirmed,unconfirmed,unconfirmed,T4,False,
+30,absent,available,available,unconfirmed,T4,True,S2
+33,absent,available,absent,unconfirmed,T4,False,
+34,absent,available,unconfirmed,available,T3,True,S1 S2 S3
+35,absent,available,unconfirmed,absent,T3,True,S1 S3
+36,absent,available,unconfirmed,unconfirmed,T3,True,S1 S3
+36,absent,available,unconfirmed,unconfirmed,T4,False,
+39,absent,absent,available,unconfirmed,T4,False,
+42,absent,absent,absent,unconfirmed,T4,False,
+43,absent,absent,unconfirmed,available,T3,False,
+44,absent,absent,unconfirmed,absent,T3,False,
+45,absent,absent,unconfirmed,unconfirmed,T3,False,
+45,absent,absent,unconfirmed,unconfirmed,T4,False,
+46,absent,unconfirmed,available,available,T2,True,S1 S2 S3
+47,absent,unconfirmed,available,absent,T2,True,S1 S3
+48,absent,unconfirmed,available,unconfirmed,T2,True,S1 S3
+48,absent,unconfirmed,available,unconfirmed,T4,False,
+49,absent,unconfirmed,absent,available,T2,False,
+50,absent,unconfirmed,absent,absent,T2,False,
+51,absent,unconfirmed,absent,unconfirmed,T2,False,
+51,absent,unconfirmed,absent,unconfirmed,T4,False,
+52,absent,unconfirmed,unconfirmed,available,T2,False,
+52,absent,unconfirmed,unconfirmed,available,T3,False,
+53,absent,unconfirmed,unconfirmed,absent,T2,False,
+53,absent,unconfirmed,unconfirmed,absent,T3,False,
+54,absent,unconfirmed,unconfirmed,unconfirmed,T2,False,
+54,absent,unconfirmed,unconfirmed,unconfirmed,T3,False,
+54,absent,unconfirmed,unconfirmed,unconfirmed,T4,False,
+55,unconfirmed,available,available,available,T1,True,S4
+56,unconfirmed,available,available,absent,T1,False,
+57,unconfirmed,available,available,unconfirmed,T1,False,
+57,unconfirmed,available,available,unconfirmed,T4,True,S2
+58,unconfirmed,available,absent,available,T1,False,
+59,unconfirmed,available,absent,absent,T1,False,
+60,unconfirmed,available,absent,unconfirmed,T1,False,
+60,unconfirmed,available,absent,unconfirmed,T4,False,
+61,unconfirmed,available,unconfirmed,available,T1,False,
+61,unconfirmed,available,unconfirmed,available,T3,True,S1 S2 S3
+62,unconfirmed,available,unconfirmed,absent,T1,False,
+62,unconfirmed,available,unconfirmed,absent,T3,True,S1 S3
+63,unconfirmed,available,unconfirmed,unconfirmed,T1,False,
+63,unconfirmed,available,unconfirmed,unconfirmed,T3,True,S1 S3
+63,unconfirmed,available,unconfirmed,unconfirmed,T4,False,
+64,unconfirmed,absent,available,available,T1,False,
+65,unconfirmed,absent,available,absent,T1,False,
+66,unconfirmed,absent,available,unconfirmed,T1,False,
+66,unconfirmed,absent,available,unconfirmed,T4,False,
+67,unconfirmed,absent,absent,available,T1,False,
+68,unconfirmed,absent,absent,absent,T1,False,
+69,unconfirmed,absent,absent,unconfirmed,T1,False,
+69,unconfirmed,absent,absent,unconfirmed,T4,False,
+70,unconfirmed,absent,unconfirmed,available,T1,False,
+70,unconfirmed,absent,unconfirmed,available,T3,False,
+71,unconfirmed,absent,unconfirmed,absent,T1,False,
+71,unconfirmed,absent,unconfirmed,absent,T3,False,
+72,unconfirmed,absent,unconfirmed,unconfirmed,T1,False,
+72,unconfirmed,absent,unconfirmed,unconfirmed,T3,False,
+72,unconfirmed,absent,unconfirmed,unconfirmed,T4,False,
+73,unconfirmed,unconfirmed,available,available,T1,False,
+73,unconfirmed,unconfirmed,available,available,T2,True,S1 S2 S3
+74,unconfirmed,unconfirmed,available,absent,T1,False,
+74,unconfirmed,unconfirmed,available,absent,T2,True,S1 S3
+75,unconfirmed,unconfirmed,available,unconfirmed,T1,False,
+75,unconfirmed,unconfirmed,available,unconfirmed,T2,True,S1 S3
+75,unconfirmed,unconfirmed,available,unconfirmed,T4,False,
+76,unconfirmed,unconfirmed,absent,available,T1,False,
+76,unconfirmed,unconfirmed,absent,available,T2,False,
+77,unconfirmed,unconfirmed,absent,absent,T1,False,
+77,unconfirmed,unconfirmed,absent,absent,T2,False,
+78,unconfirmed,unconfirmed,absent,unconfirmed,T1,False,
+78,unconfirmed,unconfirmed,absent,unconfirmed,T2,False,
+78,unconfirmed,unconfirmed,absent,unconfirmed,T4,False,
+79,unconfirmed,unconfirmed,unconfirmed,available,T1,False,
+79,unconfirmed,unconfirmed,unconfirmed,available,T2,False,
+79,unconfirmed,unconfirmed,unconfirmed,available,T3,False,
+80,unconfirmed,unconfirmed,unconfirmed,absent,T1,False,
+80,unconfirmed,unconfirmed,unconfirmed,absent,T2,False,
+80,unconfirmed,unconfirmed,unconfirmed,absent,T3,False,
+81,unconfirmed,unconfirmed,unconfirmed,unconfirmed,T1,False,
+81,unconfirmed,unconfirmed,unconfirmed,unconfirmed,T2,False,
+81,unconfirmed,unconfirmed,unconfirmed,unconfirmed,T3,False,
+81,unconfirmed,unconfirmed,unconfirmed,unconfirmed,T4,False,

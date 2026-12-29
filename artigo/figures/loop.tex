@@ -1,0 +1,38 @@
+\begin{tikzpicture}[fig,x=1mm,y=1mm,every node/.style={inner sep=0pt},
+ t/.style={align=center,font=\sffamily\scriptsize,anchor=north},
+ h/.style={font=\sffamily\footnotesize\bfseries,anchor=base},
+ sec/.style={font=\sffamily\scriptsize,text=fSec,anchor=base east},
+ bad/.style={circle,fill=fDeep,text=white,minimum size=4.6mm,font=\sffamily\scriptsize\bfseries},
+ rl/.style={draw=fLine,line width=.4pt}]
+\greyset
+% property F covers the five functions
+\draw[draw=fLine,line width=.6pt,densely dashed,rounded corners=1mm,fill=fGrey!45](23.2,7.2)rectangle(136.8,-79.5);
+\node[bad,fill=white,draw=fDeep,text=fDeep,line width=.7pt]at(28.3,3.6){F};
+\node[anchor=west,font=\sffamily\scriptsize]at(32.2,3.6){\textbf{Formal property:} a property of the decision or program is proved or synthesised};
+% \vcard{name}{x}{icon}{letter}{section}{title}{question}{result label}{results}{concepts}, 32 x 45
+\newcommand{\vcard}[9]{\node[card,draw=fDeep,line width=.8pt,minimum width=32mm,minimum height=45mm](#1)at(#2,-22.5){};
+ \node[bad]at(#2-12.6,-3.4){#4};\node[sec]at(#2+14.6,-4.2){Sec.~\ref*{#5}};\pic at(#2,-8.4){#3};
+ \node[h]at(#2,-17.6){#6};\draw[rl](#2-14.5,-19.6)--(#2+14.5,-19.6);
+ \node[t]at(#2,-20.9){#7};\node[t,text=fSec]at(#2,-28.9){#8};
+ \fill[fGrey,rounded corners=.4mm](#2-15.2,-36.7)rectangle(#2+15.2,-44.2);\node[t,anchor=center]at(#2,-40.45){#9};}
+\vcard{d}{42}{shield}{D}{sec:withhold}{Withhold}{Does it meet the\\stated conditions?}{\emph{pass}, \emph{conflict}\\or \emph{missing}}{controllability,\\shielding}
+\vcard{v}{80}{verify}{V}{sec:verify}{Verify}{Does the geometry\\match the reference?}{\emph{match}, \emph{excess}, \emph{loss}\\or \emph{unclear}}{observability}
+\vcard{c}{118}{fork}{C}{sec:commit}{Commit or reject}{What happens to a\\rejected proposal?}{\ev{edit}, \ev{restart}\\or \ev{refer}}{nonblocking,\\reconfiguration}
+% \wcard{name}{x}{icon}{letter}{section}{title}{question}{evidence}{concept}, 52 x 24
+\newcommand{\wcard}[9]{\node[card,draw=fDeep,line width=.8pt,minimum width=52mm,minimum height=24mm](#1)at(#2,-65){};
+ \node[bad]at(#2-22.6,-56.4){#4};\node[sec]at(#2+24.6,-57.2){Sec.~\ref*{#5}};\pic at(#2-18.5,-64.4){#3};
+ \node[h,anchor=base west]at(#2-11.5,-57.4){#6};\draw[rl](#2-11.5,-59)--(#2+24.5,-59);
+ \node[t,align=left,anchor=north west]at(#2-11.5,-60.1){#7};\node[t,align=left,anchor=north west,text=fSec]at(#2-11.5,-67.6){#8};
+ \fill[fGrey,rounded corners=.4mm](#2-25.2,-71.9)rectangle(#2+25.2,-76.3);\node[t,anchor=center]at(#2,-74.1){#9\strut};}
+\wcard{a}{52}{attribute}{A}{sec:attribution}{Attribute}{Which operation, feature\\or dependency is the cause?}{recorded links or geometry}{diagnosis}
+\wcard{s}{108}{stock}{S}{sec:observe}{Observe stock}{What is the state of the\\intermediate workpiece?}{computed or measured}{state estimation}
+% external elements
+\node[card,fill=fGrey,minimum width=20mm,minimum height=45mm](p)at(10,-22.5){};\pic at(10,-8.4){plan};
+\node[t,font=\sffamily\footnotesize]at(10,-15){Planner\\proposes};\draw[rl](1.5,-25)--(18.5,-25);\node[t,text=fSec]at(10,-26.5){person,\\optimiser or\\software\\agent};
+\node[card,fill=fGrey,minimum width=20mm,minimum height=20mm](r)at(150,-10){};\pic at(150,-5.8){released};\node[t,font=\sffamily\footnotesize]at(150,-11.2){Released\\plan};
+\node[card,fill=fGrey,minimum width=20mm,minimum height=27mm](e)at(150,-37.5){};\begin{scope}\colorlet{fOrangeL}{fBlue}\pic at(150,-29.3){engineer};\end{scope};\node[t,font=\sffamily\footnotesize]at(150,-34.7){Engineer};
+\node[t,text=fSec]at(150,-39.3){missing data,\\unclear result,\\budget spent};
+\node[card,fill=fGrey,minimum width=20mm,minimum height=22mm](x)at(150,-66){};\pic at(150,-60.7){change};\node[t,font=\sffamily\footnotesize]at(150,-67.2){Change in\\part or tools};
+\draw[flow](p)--(d);\draw[flow](d)--(v);\draw[flow](v)--(c);\draw[flow](c.east|-r)--(r);\draw[flow](c.east|-e)--(e);
+\draw[back](c.south)--(118,-53);\draw[back](s)--(a);\draw[back,rounded corners=2.5mm](a.west)-|(p.south);\draw[back](x)--(s.east|-x);
+\end{tikzpicture}

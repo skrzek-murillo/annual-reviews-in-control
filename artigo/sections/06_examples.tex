@@ -1,0 +1,122 @@
+\section{Application}\label{sec:examples}
+
+The model is applied to an industrial part and to a test plate, both programmed in Autodesk Fusion. The first shows a screen that accepts operations which never treated the feature, and a repaired route that still cannot be released. The second runs the route model on trajectories exported from the CAM system. Table~\ref{tab:mapping} links the parts of the model to what was observed. On copies of the projects we exported the cutter positions and replayed them on a height map. This \emph{replay} uses ideal cutters and shares neither the mesh nor the simulation of the CAM system. The examples illustrate the model and do not estimate how often such events occur.
+
+\begin{table}[htbp]\centering\small
+\caption{The model and its counterpart in the two applications.}\label{tab:mapping}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.19\linewidth}YY@{}}\toprule
+Element of the model & Industrial part (Section~\ref{sec:s3}) & Test plate (Section~\ref{sec:b05}) \\ \midrule
+Requirement & Nominal section of a bore, then the whole part and its motion & One hole, inside and outside its boundary \\ \addlinespace[2pt]
+Screen, \ev{pass} & Depth, diameter and allowance from the tool reports, Eq.~\eqref{eq:section} & Section, radial coverage, centre and floor \\ \addlinespace[2pt]
+Hidden effect of the cut & \ev{finish} in two bores, \ev{short} in three & 45 constructed faults, and a damaged incoming stock \\ \addlinespace[2pt]
+\ev{compare} & Section of the exported stock and of the replay & Volumes of each stored stock in the replay \\ \addlinespace[2pt]
+Result used & \ev{excess}, \ev{unclear} & \ev{match}, \ev{loss}, \ev{unclear} \\ \addlinespace[2pt]
+Action & \ev{edit}, then release withheld & \ev{restart}, new blank or \ev{release} \\ \bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{An industrial part: a candidate that did not finish the bore}\label{sec:s3}
+
+\paragraph{Part, routes and screen}
+A prismatic part measuring $385\times224\times126$~mm was programmed by four alternative routes, S1 to S4 (Fig.~\ref{fig:routes}). It has five vertical through-bores, three of 17.5~mm (01, 03 and 04) and two of 38.5~mm (02 and 05). The planner asks which routes finish the bores. A simple screen looks for one operation that can finish a section 16 to 17~mm above the base. An operation $o$ with minimum height $Z_o$, cutter diameter $d_o$ and programmed allowance $r_o$ is a candidate for bore $h$ of diameter $b_h$ if
+\begin{equation}\label{eq:section}
+Z_o\le z,\quad r_o=0 \quad\text{and}\quad
+\begin{cases} d_o=b_h & \text{for direct axial sizing,}\\ d_o\le b_h & \text{for lateral milling.}\end{cases}
+\end{equation}
+All conditions must hold for the same operation. If depth and diameter are searched separately, all 20 route--bore pairs are accepted, because one operation can supply the depth and another the diameter. Joining them in one operation leaves ten pairs, the five bores of S1 and of S3. The condition on the allowance removes S1, whose passes leave 0.50~mm. Five candidates remain, all in S3: a circular milling operation with zero allowance, a 10~mm cutter and the required depth. On the reported data, S3 finishes every bore.
+
+\begin{figure}[!htb]\centering
+\includegraphics[width=.75\linewidth]{figures/route_toolpaths.pdf}
+\caption{Toolpaths of the four routes over the nominal part (Autodesk Fusion captures).}\label{fig:routes}
+\end{figure}
+
+\begin{figure}[!htb]\centering
+\includegraphics[width=.75\linewidth]{figures/route_stocks.pdf}
+\caption{Final simulated stock of the four routes, rendered from the exported meshes.}\label{fig:stocks}
+\end{figure}
+
+\paragraph{What the stock shows}
+The final stocks look alike at the scale of the part (Fig.~\ref{fig:stocks}), and the differences that matter lie inside the bores (Fig.~\ref{fig:s3}). In bores 02 and 05 the section of S3 is consistent with the nominal radius. In bores 01, 03 and 04 it is the same as that of S1, with an area between the two outlines below $10^{-5}$~mm$^2$. S1 has no finishing pass, so the zero-allowance operation of S3 left no trace there. The replay, cut by cut, confirms this: the circular operation leaves the three small bores exactly as the drill left them, and the later adaptive pass opens them to within 0.54~mm of the wall. In the two large bores both operations are needed to reach the wall (Supplement, bores of S3 by operation).
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{figures/s3_sections.pdf}
+\caption{Simulated stock of the bores 17~mm above the base.}\label{fig:s3}
+\end{figure}
+
+The cause is visible in the CAM project, where the circular operation selects only the faces of bores 02 and 05. A screen that read this selection would have rejected the other three candidates without any simulation. The case therefore shows an incomplete screen and not the limit of Proposition~\ref{prop:screen}. Its lesson is practical: the tool report does not contain the selection, so whoever screens from the report cannot know what is missing. A comparison of the stock exposes the omission without having foreseen it.
+
+\paragraph{The record of the supervisor}
+Take the nominal section as the requirement, one for each bore. For bores 01, 03 and 04 the events are \ev{propose}, \ev{pass}, \ev{execute}, with the hidden effect \ev{short}. For bores 02 and 05 the same events hide \ev{finish} at that section. Release is withheld for all five until the comparison. It then returns \ev{excess} for the three small bores, whose gap of 0.68~mm in the mesh is far above any limit considered. For the two large ones the answer depends on the accuracy. The mesh gives a radial gap of 0.13~mm, of which facets explain almost all, since the replay finds only 0.01\% of the section occupied. With $u=0.2$~mm and an illustrative limit of 0.25~mm, Eq.~\eqref{eq:guard} returns \ev{unclear}. The supervisor then asks for the finer comparison, which the replay supplies.
+
+The requirement must also cover the whole bore. At the base, bores 02 and 05 keep a central disc 0.5~mm thick, and none of the 20 route--bore pairs is open at the nominal diameter. A supervisor that compared only the section 17~mm above the base would release two bores that are not through. If the requirement is a through-bore, all five outcomes are \ev{short}. Outside the bores, the replay of S3 also finds a shallow loss of 4.3 to 4.7~mm$^3$, at most about 0.010~mm deep. Whether it is acceptable depends on $\tau^{-}$, for which we have no value from the drawing. We therefore do not claim that any bore or route is finished.
+
+\paragraph{Editing the routes and asking again}
+Excess material allows an \ev{edit} without a restart. We added roughing and circular passes to copies of the four routes until the replay left less than 0.01~cm$^3$ in the five bores together (Table~\ref{tab:routes}). The correction changes the ranking. S4 was the fastest route as programmed. After the correction, S1 is the fastest and S4 takes 2.8 times its original estimate. A time estimate has no meaning until the stock it refers to has been verified. The mesh also overstates the excess, by 2.8\% to 41\%, and most of all in S3, the route closest to completion.
+
+\begin{table}[htbp]\centering\small
+\caption{Four routes before and after correction (volumes in cm$^3$, times in minutes).}\label{tab:routes}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrr@{}}\toprule
+& \multicolumn{6}{c}{As programmed} & \multicolumn{3}{c}{After correction} \\ \cmidrule(lr){2-7}\cmidrule(l){8-10}
+ & Excess, & Excess, & In the & Nominal & & & & & \\
+Route & mesh & replay & bores & sections & Time & Coll. & Excess & Time & Coll. \\ \midrule
+S1 & 207.3 & 153.9 & 13.1 & 0 of 5 & 85.8 & 0 & 140.8 & 134.3 & 0 \\
+S2 & 301.0 & 258.0 & 157.5 & 0 of 5 & 94.7 & 4 & 96.3 & 199.7 & 1 \\
+S3 & 102.6 & 72.8 & 4.8 & 2 of 5 & 173.3 & 21 & 68.0 & 272.2 & 0 \\
+S4 & 304.5 & 296.2 & 156.3 & 0 of 5 & 72.8 & 58 & 68.1 & 204.2 & 0 \\ \bottomrule
+\end{tabular*}
+\end{table}
+
+The replay exposed a requirement that no comparison of final stocks can check. In S2, S3 and S4 as programmed, 3, 18 and 58 rapid moves pass through material. The simulation of the CAM system reports 4, 21 and 58 collisions. The four extra ones appear to be grazing rapid moves at the limit of resolution, an inference explained in the supplement. After the correction, the CAM simulation still reports one collision, in S2. There the lateral clearance in the replay changes from $+0.010$ to $-0.005$~mm when the grid is refined. The two methods disagree on a graze, so the honest answer is \ev{unclear}.
+
+The corrected S2 shows why the supervisor keeps separate records. Its bore volumes meet the criterion. The whole part is not confirmed, since 96.3~cm$^3$ of excess remain. The motion is \ev{unclear}. One of three records is favourable, and release is withheld.
+
+\subsection{A test plate: one hole supervised cut by cut}\label{sec:b05}
+
+\paragraph{Plate and plans}
+A $160\times100\times30$~mm plate with three through-holes and three blind holes was generated for this purpose. Ten plans were constructed for each hole and evaluated on a solid model. Fifteen of the 60 plans match the target and 45 contain a constructed fault. The same plans were programmed as 72 native Fusion operations, and their cutter positions were replayed with a pitch of 0.05~mm. All 60 classifications agree with the solid model. A hole matches if excess and missing volumes are below 0.1\% or, for the runs below, 0.3\% of the volume of the hole. These limits lie in the wide gap between sound and faulty plans. They are settings of a numerical test and not manufacturing tolerances.
+
+\paragraph{Same record, opposite decisions}
+Hole B05 has a diameter of 20~mm and a depth of 18~mm. We took two programs exported from Fusion: the nominal pass alone, and a 22~mm cut followed by the same nominal pass. Each was replayed on two incoming stocks: the blank that the program assumes, and a blank on which we imposed a 22~mm counterbore 6~mm deep. This gives runs A to D in Fig.~\ref{fig:b05}. The screen accepts all four, because the nominal pass has the right diameter, depth, centre and floor.
+
+\begin{figure}[!htb]\centering
+\includegraphics[width=\linewidth]{figures/b05_sequence.pdf}
+\caption{Four runs of hole B05 with trajectories exported from Fusion, in cross-section.}\label{fig:b05}
+\end{figure}
+
+Runs A and C are an instance of Proposition~\ref{prop:screen}. The trajectory, the tool and the screen result are the same, and so is the record of the supervisor. In A the stock ends in $F$ and in C it ends in $L$, with a loss of 396~mm$^3$ that was there before the pass. A supervisor that may not release C may not release A either, unless it compares a stock. Run B shows the same limit with the damage inside the program. After the 22~mm cut the loss is 1189~mm$^3$. The nominal pass, correct in every parameter, changes nothing, as Eq.~\eqref{eq:loss} requires.
+
+\paragraph{The route model in operation}
+We let the route model of Section~\ref{sec:route} supervise the four runs. It sees a stock only when it compares it. Every program is screened before its first cut, also after a revision, as E1 requires. The script checks every other action against E3, the rule for a restart and, where it is strict, E2, in all states consistent with the observations. What is known of a stored stock is kept, so none is compared twice without need. Two policies were run. The first compares each stock before it is cut (E2 strict). The second compares the last stock first and searches the stored stocks after a loss (E2 relaxed). The planner is reduced to a fixed reaction: replace the blank if $S_0$ has the loss, otherwise restart before the offending cut and drop it.
+
+\begin{table}[htbp]\centering\small
+\caption{Runs A to D of hole B05 under two comparison policies.}\label{tab:runs}
+\begin{tabularx}{\linewidth}{@{}lYYcccc@{}}\toprule
+& & & \multicolumn{2}{c}{Compare every stock} & \multicolumn{2}{c}{Compare the last first} \\ \cmidrule(lr){4-5}\cmidrule(l){6-7}
+Run & First loss & Recovery & Comparisons & Cuts & Comparisons & Cuts \\ \midrule
+A & none & none & 2 & 1 & 1 & 1 \\
+B & $S_1$, the 22~mm cut & Restart from $S_0$, drop cut 1 & 3 & 2 & 4 & 3 \\
+C & $S_0$, the blank & New blank & 3 & 1 & 3 & 2 \\
+D & $S_0$, then $S_1$ & New blank, then as in B & 4 & 2 & 7 & 5 \\ \bottomrule
+\end{tabularx}
+\end{table}
+
+Both policies release only finished holes and name the right cause in all runs (Table~\ref{tab:runs}). In B a rule that blames the last operation over the region would point to the nominal pass, which is innocent. In D the search first finds the blank, and the oversized cut appears only when the route is run again. The policy that compares the last stock first is cheaper for the sound run A. One fault in the program (B) is enough to make it dearer, with four comparisons against three, and two faults (D) cost seven against four. It never needs fewer virtual cuts. This is the control question behind the example: which observation to buy, and when. The example has two cuts and constructed damage. The comparisons were treated as exact, as Proposition~\ref{prop:first} assumes, because every loss lies far above the limit of the numerical test. The runs show that the model works on native data and do not measure performance.
+
+\paragraph{What a screen saves on the plate}
+Over all 60 plans, checks on section, radial coverage, centre and floor caught 39 of the 45 faulty plans before any comparison. The other six were the plans with an oversized first cut. The total fell from 105 to 66 comparisons for the same 60 final matches. This is Eq.~\eqref{eq:saving} with $p=0.75$ and $s=39/45$, a saving of 37.1\%. With the same screen and 10\% of faulty plans, the saving would be 7.9\%. The six remaining faults needed no comparison in principle, since a rule that forbids any axial cut wider than the hole catches them. With that rule, written after the faults were known, 60 comparisons suffice and the saving is 42.9\%. The rule would still accept run C.
+
+Following E1, all 45 revised plans were screened again, which gives 105 screenings. The price of a screening then decides whether it pays. By Eq.~\eqref{eq:breakeven} the limit is 0.371 of a comparison. An ordinary procedure costs far less, and the batch became faster in all three rounds. The same rules in an ontology with a reasoner gave identical decisions but cost 0.40 to 0.56 of these very cheap comparisons, and the saving in time disappeared (Supplement, Table~S19). The saving comes from the rules. An ontology may still be worth its price for traceability and reuse, or when a comparison includes path generation, and we did not measure either.
+
+\paragraph{When the grid changes the answer}
+The classification of the plate is stable at four pitches from 0.025 to 0.125~mm. We also moved the origin of the grid by fractions of the pitch. One of 256 origins at 0.125~mm raises the error of two sound plans from 0.055\% to 0.138\%, above the limit of 0.1\%. A supervisor with that grid alone would reject two correct plans, and one with the original grid would not know that its answer is fragile. If a class is accepted only when all tested origins agree, these two plans become \ev{unclear}, and the comparison at 0.025~mm settles both. No faulty plan was accepted at any origin. A test with 16 origins had missed the case, so agreement among a few origins does not prove the bound $u$.
+
+\subsection{What the flags and warnings of the CAM system show}\label{sec:native}
+
+\paragraph{Validity is not geometry}
+Fusion reported all 72 plate operations as valid, without an error or a warning, although 45 of the 60 plans produce the wrong hole. The flag concerns the path and not the part. An earlier, exploratory run adds a second signal. There the 4~mm cutter had inherited the definition of a 10~mm shoulder, and six plans left between 34\% and 75\% of the hole uncut. The paths were valid, but Fusion warned in all six that passes had been discarded. The screen would have accepted these plans, because it does not read the shoulder. A warning deserves an event of its own that requests a comparison. A policy based on warnings alone would have flagged the six exploratory cases and none of the 45 faults of the main series.
+
+\paragraph{Validity after a change}
+We reduced cutter diameters by 10\% in every combination of the tools of each industrial route, 28 trials in all, and read the flags before regenerating any path. The system invalidated all 58 operations that use a revised cutter and left valid the 27 that come later in the route. In seven further trials, one operation was edited and regenerated, which gives 14 pairs of a revised and a later operation. The stock entering the later operation changed by more than 2.5~cm$^3$ in nine pairs, and only one of these nine was flagged. The flags follow the inputs that an operation declares. The dependence carried by the workpiece remains for the supervisor to track, with the rule of Section~\ref{sec:route}. A changed stock does not prove that the later path is wrong. It shows that the earlier evidence no longer applies.
+
+\subsection{What the application does and does not establish}
+The industrial case uses one part and one set of routes, and its screen was formulated with knowledge of the reports. The plate uses constructed faults, and the damaged blank was never run in the CAM system. The flags and warnings were read in one version of one CAM system. The replay ignores holders, fixtures, forces and machine dynamics. Neither case includes a live trial of agents or a physical cut. Those tests belong to the agenda below.

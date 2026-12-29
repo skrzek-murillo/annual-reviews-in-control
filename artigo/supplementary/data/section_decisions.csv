@@ -1,0 +1,87 @@
+source,z_mm,route,bore,separate_tests,joined,operations,action
+report,-110,S1,Bore_01,1,1,S1.2,check finishing
+report,-110,S1,Bore_02,1,1,S1.2,check finishing
+report,-110,S1,Bore_03,1,1,S1.2,check finishing
+report,-110,S1,Bore_04,1,1,S1.2,check finishing
+report,-110,S1,Bore_05,1,1,S1.2,check finishing
+report,-110,S2,Bore_01,1,0,,request coverage
+report,-110,S2,Bore_02,1,0,,request coverage
+report,-110,S2,Bore_03,1,0,,request coverage
+report,-110,S2,Bore_04,1,0,,request coverage
+report,-110,S2,Bore_05,1,0,,request coverage
+report,-110,S3,Bore_01,1,1,S3.4 S3.5,inspect path
+report,-110,S3,Bore_02,1,1,S3.4 S3.5,inspect path
+report,-110,S3,Bore_03,1,1,S3.4 S3.5,inspect path
+report,-110,S3,Bore_04,1,1,S3.4 S3.5,inspect path
+report,-110,S3,Bore_05,1,1,S3.4 S3.5,inspect path
+report,-110,S4,Bore_01,1,0,,request coverage
+report,-110,S4,Bore_02,1,0,,request coverage
+report,-110,S4,Bore_03,1,0,,request coverage
+report,-110,S4,Bore_04,1,0,,request coverage
+report,-110,S4,Bore_05,1,0,,request coverage
+edge,-92.0,S1,Bore_01,1,1,S1.2,check finishing
+edge,-92.0,S1,Bore_02,1,1,S1.2,check finishing
+edge,-92.0,S1,Bore_03,1,1,S1.2,check finishing
+edge,-92.0,S1,Bore_04,1,1,S1.2,check finishing
+edge,-92.0,S1,Bore_05,1,1,S1.2,check finishing
+edge,-92.0,S2,Bore_01,1,1,S2.3,inspect path
+edge,-92.0,S2,Bore_02,1,1,S2.3,inspect path
+edge,-92.0,S2,Bore_03,1,1,S2.3,inspect path
+edge,-92.0,S2,Bore_04,1,1,S2.3,inspect path
+edge,-92.0,S2,Bore_05,1,1,S2.3,inspect path
+edge,-92.0,S3,Bore_01,1,1,S3.2 S3.4 S3.5,inspect path
+edge,-92.0,S3,Bore_02,1,1,S3.2 S3.4 S3.5,inspect path
+edge,-92.0,S3,Bore_03,1,1,S3.2 S3.4 S3.5,inspect path
+edge,-92.0,S3,Bore_04,1,1,S3.2 S3.4 S3.5,inspect path
+edge,-92.0,S3,Bore_05,1,1,S3.2 S3.4 S3.5,inspect path
+edge,-92.0,S4,Bore_01,1,1,S4.2,inspect path
+edge,-92.0,S4,Bore_02,1,1,S4.2,inspect path
+edge,-92.0,S4,Bore_03,1,1,S4.2,inspect path
+edge,-92.0,S4,Bore_04,1,1,S4.2,inspect path
+edge,-92.0,S4,Bore_05,1,1,S4.2,inspect path
+below_edge,-92.001,S1,Bore_01,1,1,S1.2,check finishing
+below_edge,-92.001,S1,Bore_02,1,1,S1.2,check finishing
+below_edge,-92.001,S1,Bore_03,1,1,S1.2,check finishing
+below_edge,-92.001,S1,Bore_04,1,1,S1.2,check finishing
+below_edge,-92.001,S1,Bore_05,1,1,S1.2,check finishing
+below_edge,-92.001,S2,Bore_01,1,0,,request coverage
+below_edge,-92.001,S2,Bore_02,1,0,,request coverage
+below_edge,-92.001,S2,Bore_03,1,0,,request coverage
+below_edge,-92.001,S2,Bore_04,1,0,,request coverage
+below_edge,-92.001,S2,Bore_05,1,0,,request coverage
+below_edge,-92.001,S3,Bore_01,1,1,S3.4 S3.5,inspect path
+below_edge,-92.001,S3,Bore_02,1,1,S3.4 S3.5,inspect path
+below_edge,-92.001,S3,Bore_03,1,1,S3.4 S3.5,inspect path
+below_edge,-92.001,S3,Bore_04,1,1,S3.4 S3.5,inspect path
+below_edge,-92.001,S3,Bore_05,1,1,S3.4 S3.5,inspect path
+below_edge,-92.001,S4,Bore_01,1,0,,request coverage
+below_edge,-92.001,S4,Bore_02,1,0,,request coverage
+below_edge,-92.001,S4,Bore_03,1,0,,request coverage
+below_edge,-92.001,S4,Bore_04,1,0,,request coverage
+below_edge,-92.001,S4,Bore_05,1,0,,request coverage
+bottom,-125.0,S1,Bore_01,1,1,S1.2,check finishing
+bottom,-125.0,S1,Bore_02,1,1,S1.2,check finishing
+bottom,-125.0,S1,Bore_03,1,1,S1.2,check finishing
+bottom,-125.0,S1,Bore_04,1,1,S1.2,check finishing
+bottom,-125.0,S1,Bore_05,1,1,S1.2,check finishing
+bottom,-125.0,S2,Bore_01,1,0,,request coverage
+bottom,-125.0,S2,Bore_02,1,0,,request coverage
+bottom,-125.0,S2,Bore_03,1,0,,request coverage
+bottom,-125.0,S2,Bore_04,1,0,,request coverage
+bottom,-125.0,S2,Bore_05,1,0,,request coverage
+bottom,-125.0,S3,Bore_01,1,1,S3.4 S3.5,inspect path
+bottom,-125.0,S3,Bore_02,1,1,S3.4 S3.5,inspect path
+bottom,-125.0,S3,Bore_03,1,1,S3.4 S3.5,inspect path
+bottom,-125.0,S3,Bore_04,1,1,S3.4 S3.5,inspect path
+bottom,-125.0,S3,Bore_05,1,1,S3.4 S3.5,inspect path
+bottom,-125.0,S4,Bore_01,1,0,,request coverage
+bottom,-125.0,S4,Bore_02,1,0,,request coverage
+bottom,-125.0,S4,Bore_03,1,0,,request coverage
+bottom,-125.0,S4,Bore_04,1,0,,request coverage
+bottom,-125.0,S4,Bore_05,1,0,,request coverage
+at_plane,-110,S4,Bore_01,1,1,S4.2,inspect path
+above_plane,-110,S4,Bore_01,1,0,,request coverage
+missing_depth,-110,S4,Bore_01,1,0,,request data
+missing_allowance,-110,S1,Bore_01,1,1,S1.2,request data
+match_axial,-110,S4,Bore_01,1,1,S4.4,inspect path
+missing_diameter,-110,S2,Bore_01,1,0,,request data

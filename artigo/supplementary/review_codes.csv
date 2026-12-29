@@ -1,0 +1,31 @@
+key,study,decision,trigger,S,A,D,V,C,F,status
+nassehi2006,Nassehi et al. (2006),Agents plan features in STEP-NC,Interacting features,p,y,p,p,p,n,published
+azab2007,Azab and ElMaraghy (2007),Insert and remove features in a master plan,Feature change,n,y,p,n,p,n,published
+maq2008,Ma et al. (2008),Propagate a change between feature models,Changed variable,p,y,y,p,y,n,published
+wangchange2013,Wang et al. (2013),Regenerate paths by feature agents,Design or process change,p,y,y,p,p,n,published
+bergagard2013,Bergag{\aa}rd and Fabian (2013),Compute states from which a cell can restart,Resource or operation error,p,p,y,n,p,y,published
+danjou2017,Danjou et al. (2017),Return validated parameters to CAM,Shop-floor record,p,p,y,p,p,n,published
+liuli2019,Liu and Li (2019),Adapt features to machining resources,Resource change,y,p,p,n,p,n,published
+leewc2019,Lee et al. (2019),Compensate the finishing path,Probed semi-finished surface,y,p,p,y,p,n,published
+wu2021,Wu et al. (2021),Sequence operations and select resources,Resource change,p,p,p,n,p,n,published
+dahl2021,Dahl et al. (2021),Replan operations of an assembly station,Failed operation or resource,p,y,y,n,y,y,published
+dharmawardhana2021,Dharmawardhana et al. (2021),Regenerate paths at the controller,Parameter change,p,p,n,p,p,n,published
+xin2022,Xin et al. (2022),Adjust a route to workshop conditions,Mismatch with measured data,y,p,y,y,p,n,published
+zhao2022,Zhao et al. (2022),Choose the layer position to limit distortion,Each new blank,p,p,p,p,p,n,published
+denkena2023,Denkena et al. (2023),Adapt feed at a material transition,Scanned material boundary,y,p,p,p,p,n,published
+gllm2025,Abdelaal et al. (2025),Generate NC code from text,Failed check,p,p,y,p,y,n,preprint
+vinetti2025,Vinetti and Fabian (2025),Retain all valid assembly sequences,Precedence limits,p,y,y,n,p,y,published
+caas2025,Zhang et al. (2025),Regenerate paths inside an optimiser,Parameter change,p,p,p,p,p,n,published
+heide2025,Heide et al. (2025),Halt or slow the cut,Force or predicted form error,y,p,p,y,p,n,published
+khanmap2026,Khan et al. (2026a),Link drawing notes to features,Ambiguous match,p,p,y,n,y,n,preprint
+arch_kg4cut2026,Olarte Martinez et al. (2026),Retrieve cutters and parameters,Query,p,p,p,n,p,n,published
+lee2026,Lee (2026),Prove rapid and linear moves collision-free,Proof failure,y,p,y,p,y,y,preprint
+hoang2026,Hoang et al. (2026),Recommend path compensation,Measured deviation,p,y,y,y,y,n,published
+cncgen2026,Zhou et al. (2026),Generate operations and paths,Each new stock state,y,p,p,y,p,n,preprint
+millbill2026,Savrasov et al. (2026),Plan operations with simulated feedback,Residual or gouge,y,y,y,y,y,n,preprint
+verifycam2026,Hong and Lee (2026),Commit one operation at a time,Failed check,y,p,y,y,y,n,preprint
+campean2026,Campean and Pop (2026),Rewrite an NC program with a language model,Not reported,p,p,n,y,p,n,published
+dai2026,Dai et al. (2026),Generate a route for shaft parts,Not reported,p,p,p,n,p,n,published
+langula2026,Langula and Brosius (2026),"Search sequences, tool axes and fixtures",Each new workpiece state,y,y,p,p,p,n,published
+wangrz2026,Wang et al. (2026),Select operations by masked learning,Constraint violation,p,n,p,n,p,n,published
+zhangwx2026,Zhang and Wang (2026),Build a path from a scanned blank,Measured blank,p,p,p,y,p,n,published

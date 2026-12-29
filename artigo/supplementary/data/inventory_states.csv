@@ -1,0 +1,325 @@
+state,T1,T2,T3,T4,route,required,result,optimistic_pass,strict_pass
+1,available,available,available,available,S1,T2 T3,pass,True,True
+1,available,available,available,available,S2,T2 T3 T4,pass,True,True
+1,available,available,available,available,S3,T2 T3,pass,True,True
+1,available,available,available,available,S4,T1 T2 T3 T4,pass,True,True
+2,available,available,available,absent,S1,T2 T3,pass,True,True
+2,available,available,available,absent,S2,T2 T3 T4,fail,False,False
+2,available,available,available,absent,S3,T2 T3,pass,True,True
+2,available,available,available,absent,S4,T1 T2 T3 T4,fail,False,False
+3,available,available,available,unconfirmed,S1,T2 T3,pass,True,True
+3,available,available,available,unconfirmed,S2,T2 T3 T4,defer,True,False
+3,available,available,available,unconfirmed,S3,T2 T3,pass,True,True
+3,available,available,available,unconfirmed,S4,T1 T2 T3 T4,defer,True,False
+4,available,available,absent,available,S1,T2 T3,fail,False,False
+4,available,available,absent,available,S2,T2 T3 T4,fail,False,False
+4,available,available,absent,available,S3,T2 T3,fail,False,False
+4,available,available,absent,available,S4,T1 T2 T3 T4,fail,False,False
+5,available,available,absent,absent,S1,T2 T3,fail,False,False
+5,available,available,absent,absent,S2,T2 T3 T4,fail,False,False
+5,available,available,absent,absent,S3,T2 T3,fail,False,False
+5,available,available,absent,absent,S4,T1 T2 T3 T4,fail,False,False
+6,available,available,absent,unconfirmed,S1,T2 T3,fail,False,False
+6,available,available,absent,unconfirmed,S2,T2 T3 T4,fail,False,False
+6,available,available,absent,unconfirmed,S3,T2 T3,fail,False,False
+6,available,available,absent,unconfirmed,S4,T1 T2 T3 T4,fail,False,False
+7,available,available,unconfirmed,available,S1,T2 T3,defer,True,False
+7,available,available,unconfirmed,available,S2,T2 T3 T4,defer,True,False
+7,available,available,unconfirmed,available,S3,T2 T3,defer,True,False
+7,available,available,unconfirmed,available,S4,T1 T2 T3 T4,defer,True,False
+8,available,available,unconfirmed,absent,S1,T2 T3,defer,True,False
+8,available,available,unconfirmed,absent,S2,T2 T3 T4,fail,False,False
+8,available,available,unconfirmed,absent,S3,T2 T3,defer,True,False
+8,available,available,unconfirmed,absent,S4,T1 T2 T3 T4,fail,False,False
+9,available,available,unconfirmed,unconfirmed,S1,T2 T3,defer,True,False
+9,available,available,unconfirmed,unconfirmed,S2,T2 T3 T4,defer,True,False
+9,available,available,unconfirmed,unconfirmed,S3,T2 T3,defer,True,False
+9,available,available,unconfirmed,unconfirmed,S4,T1 T2 T3 T4,defer,True,False
+10,available,absent,available,available,S1,T2 T3,fail,False,False
+10,available,absent,available,available,S2,T2 T3 T4,fail,False,False
+10,available,absent,available,available,S3,T2 T3,fail,False,False
+10,available,absent,available,available,S4,T1 T2 T3 T4,fail,False,False
+11,available,absent,available,absent,S1,T2 T3,fail,False,False
+11,available,absent,available,absent,S2,T2 T3 T4,fail,False,False
+11,available,absent,available,absent,S3,T2 T3,fail,False,False
+11,available,absent,available,absent,S4,T1 T2 T3 T4,fail,False,False
+12,available,absent,available,unconfirmed,S1,T2 T3,fail,False,False
+12,available,absent,available,unconfirmed,S2,T2 T3 T4,fail,False,False
+12,available,absent,available,unconfirmed,S3,T2 T3,fail,False,False
+12,available,absent,available,unconfirmed,S4,T1 T2 T3 T4,fail,False,False
+13,available,absent,absent,available,S1,T2 T3,fail,False,False
+13,available,absent,absent,available,S2,T2 T3 T4,fail,False,False
+13,available,absent,absent,available,S3,T2 T3,fail,False,False
+13,available,absent,absent,available,S4,T1 T2 T3 T4,fail,False,False
+14,available,absent,absent,absent,S1,T2 T3,fail,False,False
+14,available,absent,absent,absent,S2,T2 T3 T4,fail,False,False
+14,available,absent,absent,absent,S3,T2 T3,fail,False,False
+14,available,absent,absent,absent,S4,T1 T2 T3 T4,fail,False,False
+15,available,absent,absent,unconfirmed,S1,T2 T3,fail,False,False
+15,available,absent,absent,unconfirmed,S2,T2 T3 T4,fail,False,False
+15,available,absent,absent,unconfirmed,S3,T2 T3,fail,False,False
+15,available,absent,absent,unconfirmed,S4,T1 T2 T3 T4,fail,False,False
+16,available,absent,unconfirmed,available,S1,T2 T3,fail,False,False
+16,available,absent,unconfirmed,available,S2,T2 T3 T4,fail,False,False
+16,available,absent,unconfirmed,available,S3,T2 T3,fail,False,False
+16,available,absent,unconfirmed,available,S4,T1 T2 T3 T4,fail,False,False
+17,available,absent,unconfirmed,absent,S1,T2 T3,fail,False,False
+17,available,absent,unconfirmed,absent,S2,T2 T3 T4,fail,False,False
+17,available,absent,unconfirmed,absent,S3,T2 T3,fail,False,False
+17,available,absent,unconfirmed,absent,S4,T1 T2 T3 T4,fail,False,False
+18,available,absent,unconfirmed,unconfirmed,S1,T2 T3,fail,False,False
+18,available,absent,unconfirmed,unconfirmed,S2,T2 T3 T4,fail,False,False
+18,available,absent,unconfirmed,unconfirmed,S3,T2 T3,fail,False,False
+18,available,absent,unconfirmed,unconfirmed,S4,T1 T2 T3 T4,fail,False,False
+19,available,unconfirmed,available,available,S1,T2 T3,defer,True,False
+19,available,unconfirmed,available,available,S2,T2 T3 T4,defer,True,False
+19,available,unconfirmed,available,available,S3,T2 T3,defer,True,False
+19,available,unconfirmed,available,available,S4,T1 T2 T3 T4,defer,True,False
+20,available,unconfirmed,available,absent,S1,T2 T3,defer,True,False
+20,available,unconfirmed,available,absent,S2,T2 T3 T4,fail,False,False
+20,available,unconfirmed,available,absent,S3,T2 T3,defer,True,False
+20,available,unconfirmed,available,absent,S4,T1 T2 T3 T4,fail,False,False
+21,available,unconfirmed,available,unconfirmed,S1,T2 T3,defer,True,False
+21,available,unconfirmed,available,unconfirmed,S2,T2 T3 T4,defer,True,False
+21,available,unconfirmed,available,unconfirmed,S3,T2 T3,defer,True,False
+21,available,unconfirmed,available,unconfirmed,S4,T1 T2 T3 T4,defer,True,False
+22,available,unconfirmed,absent,available,S1,T2 T3,fail,False,False
+22,available,unconfirmed,absent,available,S2,T2 T3 T4,fail,False,False
+22,available,unconfirmed,absent,available,S3,T2 T3,fail,False,False
+22,available,unconfirmed,absent,available,S4,T1 T2 T3 T4,fail,False,False
+23,available,unconfirmed,absent,absent,S1,T2 T3,fail,False,False
+23,available,unconfirmed,absent,absent,S2,T2 T3 T4,fail,False,False
+23,available,unconfirmed,absent,absent,S3,T2 T3,fail,False,False
+23,available,unconfirmed,absent,absent,S4,T1 T2 T3 T4,fail,False,False
+24,available,unconfirmed,absent,unconfirmed,S1,T2 T3,fail,False,False
+24,available,unconfirmed,absent,unconfirmed,S2,T2 T3 T4,fail,False,False
+24,available,unconfirmed,absent,unconfirmed,S3,T2 T3,fail,False,False
+24,available,unconfirmed,absent,unconfirmed,S4,T1 T2 T3 T4,fail,False,False
+25,available,unconfirmed,unconfirmed,available,S1,T2 T3,defer,True,False
+25,available,unconfirmed,unconfirmed,available,S2,T2 T3 T4,defer,True,False
+25,available,unconfirmed,unconfirmed,available,S3,T2 T3,defer,True,False
+25,available,unconfirmed,unconfirmed,available,S4,T1 T2 T3 T4,defer,True,False
+26,available,unconfirmed,unconfirmed,absent,S1,T2 T3,defer,True,False
+26,available,unconfirmed,unconfirmed,absent,S2,T2 T3 T4,fail,False,False
+26,available,unconfirmed,unconfirmed,absent,S3,T2 T3,defer,True,False
+26,available,unconfirmed,unconfirmed,absent,S4,T1 T2 T3 T4,fail,False,False
+27,available,unconfirmed,unconfirmed,unconfirmed,S1,T2 T3,defer,True,False
+27,available,unconfirmed,unconfirmed,unconfirmed,S2,T2 T3 T4,defer,True,False
+27,available,unconfirmed,unconfirmed,unconfirmed,S3,T2 T3,defer,True,False
+27,available,unconfirmed,unconfirmed,unconfirmed,S4,T1 T2 T3 T4,defer,True,False
+28,absent,available,available,available,S1,T2 T3,pass,True,True
+28,absent,available,available,available,S2,T2 T3 T4,pass,True,True
+28,absent,available,available,available,S3,T2 T3,pass,True,True
+28,absent,available,available,available,S4,T1 T2 T3 T4,fail,False,False
+29,absent,available,available,absent,S1,T2 T3,pass,True,True
+29,absent,available,available,absent,S2,T2 T3 T4,fail,False,False
+29,absent,available,available,absent,S3,T2 T3,pass,True,True
+29,absent,available,available,absent,S4,T1 T2 T3 T4,fail,False,False
+30,absent,available,available,unconfirmed,S1,T2 T3,pass,True,True
+30,absent,available,available,unconfirmed,S2,T2 T3 T4,defer,True,False
+30,absent,available,available,unconfirmed,S3,T2 T3,pass,True,True
+30,absent,available,available,unconfirmed,S4,T1 T2 T3 T4,fail,False,False
+31,absent,available,absent,available,S1,T2 T3,fail,False,False
+31,absent,available,absent,available,S2,T2 T3 T4,fail,False,False
+31,absent,available,absent,available,S3,T2 T3,fail,False,False
+31,absent,available,absent,available,S4,T1 T2 T3 T4,fail,False,False
+32,absent,available,absent,absent,S1,T2 T3,fail,False,False
+32,absent,available,absent,absent,S2,T2 T3 T4,fail,False,False
+32,absent,available,absent,absent,S3,T2 T3,fail,False,False
+32,absent,available,absent,absent,S4,T1 T2 T3 T4,fail,False,False
+33,absent,available,absent,unconfirmed,S1,T2 T3,fail,False,False
+33,absent,available,absent,unconfirmed,S2,T2 T3 T4,fail,False,False
+33,absent,available,absent,unconfirmed,S3,T2 T3,fail,False,False
+33,absent,available,absent,unconfirmed,S4,T1 T2 T3 T4,fail,False,False
+34,absent,available,unconfirmed,available,S1,T2 T3,defer,True,False
+34,absent,available,unconfirmed,available,S2,T2 T3 T4,defer,True,False
+34,absent,available,unconfirmed,available,S3,T2 T3,defer,True,False
+34,absent,available,unconfirmed,available,S4,T1 T2 T3 T4,fail,False,False
+35,absent,available,unconfirmed,absent,S1,T2 T3,defer,True,False
+35,absent,available,unconfirmed,absent,S2,T2 T3 T4,fail,False,False
+35,absent,available,unconfirmed,absent,S3,T2 T3,defer,True,False
+35,absent,available,unconfirmed,absent,S4,T1 T2 T3 T4,fail,False,False
+36,absent,available,unconfirmed,unconfirmed,S1,T2 T3,defer,True,False
+36,absent,available,unconfirmed,unconfirmed,S2,T2 T3 T4,defer,True,False
+36,absent,available,unconfirmed,unconfirmed,S3,T2 T3,defer,True,False
+36,absent,available,unconfirmed,unconfirmed,S4,T1 T2 T3 T4,fail,False,False
+37,absent,absent,available,available,S1,T2 T3,fail,False,False
+37,absent,absent,available,available,S2,T2 T3 T4,fail,False,False
+37,absent,absent,available,available,S3,T2 T3,fail,False,False
+37,absent,absent,available,available,S4,T1 T2 T3 T4,fail,False,False
+38,absent,absent,available,absent,S1,T2 T3,fail,False,False
+38,absent,absent,available,absent,S2,T2 T3 T4,fail,False,False
+38,absent,absent,available,absent,S3,T2 T3,fail,False,False
+38,absent,absent,available,absent,S4,T1 T2 T3 T4,fail,False,False
+39,absent,absent,available,unconfirmed,S1,T2 T3,fail,False,False
+39,absent,absent,available,unconfirmed,S2,T2 T3 T4,fail,False,False
+39,absent,absent,available,unconfirmed,S3,T2 T3,fail,False,False
+39,absent,absent,available,unconfirmed,S4,T1 T2 T3 T4,fail,False,False
+40,absent,absent,absent,available,S1,T2 T3,fail,False,False
+40,absent,absent,absent,available,S2,T2 T3 T4,fail,False,False
+40,absent,absent,absent,available,S3,T2 T3,fail,False,False
+40,absent,absent,absent,available,S4,T1 T2 T3 T4,fail,False,False
+41,absent,absent,absent,absent,S1,T2 T3,fail,False,False
+41,absent,absent,absent,absent,S2,T2 T3 T4,fail,False,False
+41,absent,absent,absent,absent,S3,T2 T3,fail,False,False
+41,absent,absent,absent,absent,S4,T1 T2 T3 T4,fail,False,False
+42,absent,absent,absent,unconfirmed,S1,T2 T3,fail,False,False
+42,absent,absent,absent,unconfirmed,S2,T2 T3 T4,fail,False,False
+42,absent,absent,absent,unconfirmed,S3,T2 T3,fail,False,False
+42,absent,absent,absent,unconfirmed,S4,T1 T2 T3 T4,fail,False,False
+43,absent,absent,unconfirmed,available,S1,T2 T3,fail,False,False
+43,absent,absent,unconfirmed,available,S2,T2 T3 T4,fail,False,False
+43,absent,absent,unconfirmed,available,S3,T2 T3,fail,False,False
+43,absent,absent,unconfirmed,available,S4,T1 T2 T3 T4,fail,False,False
+44,absent,absent,unconfirmed,absent,S1,T2 T3,fail,False,False
+44,absent,absent,unconfirmed,absent,S2,T2 T3 T4,fail,False,False
+44,absent,absent,unconfirmed,absent,S3,T2 T3,fail,False,False
+44,absent,absent,unconfirmed,absent,S4,T1 T2 T3 T4,fail,False,False
+45,absent,absent,unconfirmed,unconfirmed,S1,T2 T3,fail,False,False
+45,absent,absent,unconfirmed,unconfirmed,S2,T2 T3 T4,fail,False,False
+45,absent,absent,unconfirmed,unconfirmed,S3,T2 T3,fail,False,False
+45,absent,absent,unconfirmed,unconfirmed,S4,T1 T2 T3 T4,fail,False,False
+46,absent,unconfirmed,available,available,S1,T2 T3,defer,True,False
+46,absent,unconfirmed,available,available,S2,T2 T3 T4,defer,True,False
+46,absent,unconfirmed,available,available,S3,T2 T3,defer,True,False
+46,absent,unconfirmed,available,available,S4,T1 T2 T3 T4,fail,False,False
+47,absent,unconfirmed,available,absent,S1,T2 T3,defer,True,False
+47,absent,unconfirmed,available,absent,S2,T2 T3 T4,fail,False,False
+47,absent,unconfirmed,available,absent,S3,T2 T3,defer,True,False
+47,absent,unconfirmed,available,absent,S4,T1 T2 T3 T4,fail,False,False
+48,absent,unconfirmed,available,unconfirmed,S1,T2 T3,defer,True,False
+48,absent,unconfirmed,available,unconfirmed,S2,T2 T3 T4,defer,True,False
+48,absent,unconfirmed,available,unconfirmed,S3,T2 T3,defer,True,False
+48,absent,unconfirmed,available,unconfirmed,S4,T1 T2 T3 T4,fail,False,False
+49,absent,unconfirmed,absent,available,S1,T2 T3,fail,False,False
+49,absent,unconfirmed,absent,available,S2,T2 T3 T4,fail,False,False
+49,absent,unconfirmed,absent,available,S3,T2 T3,fail,False,False
+49,absent,unconfirmed,absent,available,S4,T1 T2 T3 T4,fail,False,False
+50,absent,unconfirmed,absent,absent,S1,T2 T3,fail,False,False
+50,absent,unconfirmed,absent,absent,S2,T2 T3 T4,fail,False,False
+50,absent,unconfirmed,absent,absent,S3,T2 T3,fail,False,False
+50,absent,unconfirmed,absent,absent,S4,T1 T2 T3 T4,fail,False,False
+51,absent,unconfirmed,absent,unconfirmed,S1,T2 T3,fail,False,False
+51,absent,unconfirmed,absent,unconfirmed,S2,T2 T3 T4,fail,False,False
+51,absent,unconfirmed,absent,unconfirmed,S3,T2 T3,fail,False,False
+51,absent,unconfirmed,absent,unconfirmed,S4,T1 T2 T3 T4,fail,False,False
+52,absent,unconfirmed,unconfirmed,available,S1,T2 T3,defer,True,False
+52,absent,unconfirmed,unconfirmed,available,S2,T2 T3 T4,defer,True,False
+52,absent,unconfirmed,unconfirmed,available,S3,T2 T3,defer,True,False
+52,absent,unconfirmed,unconfirmed,available,S4,T1 T2 T3 T4,fail,False,False
+53,absent,unconfirmed,unconfirmed,absent,S1,T2 T3,defer,True,False
+53,absent,unconfirmed,unconfirmed,absent,S2,T2 T3 T4,fail,False,False
+53,absent,unconfirmed,unconfirmed,absent,S3,T2 T3,defer,True,False
+53,absent,unconfirmed,unconfirmed,absent,S4,T1 T2 T3 T4,fail,False,False
+54,absent,unconfirmed,unconfirmed,unconfirmed,S1,T2 T3,defer,True,False
+54,absent,unconfirmed,unconfirmed,unconfirmed,S2,T2 T3 T4,defer,True,False
+54,absent,unconfirmed,unconfirmed,unconfirmed,S3,T2 T3,defer,True,False
+54,absent,unconfirmed,unconfirmed,unconfirmed,S4,T1 T2 T3 T4,fail,False,False
+55,unconfirmed,available,available,available,S1,T2 T3,pass,True,True
+55,unconfirmed,available,available,available,S2,T2 T3 T4,pass,True,True
+55,unconfirmed,available,available,available,S3,T2 T3,pass,True,True
+55,unconfirmed,available,available,available,S4,T1 T2 T3 T4,defer,True,False
+56,unconfirmed,available,available,absent,S1,T2 T3,pass,True,True
+56,unconfirmed,available,available,absent,S2,T2 T3 T4,fail,False,False
+56,unconfirmed,available,available,absent,S3,T2 T3,pass,True,True
+56,unconfirmed,available,available,absent,S4,T1 T2 T3 T4,fail,False,False
+57,unconfirmed,available,available,unconfirmed,S1,T2 T3,pass,True,True
+57,unconfirmed,available,available,unconfirmed,S2,T2 T3 T4,defer,True,False
+57,unconfirmed,available,available,unconfirmed,S3,T2 T3,pass,True,True
+57,unconfirmed,available,available,unconfirmed,S4,T1 T2 T3 T4,defer,True,False
+58,unconfirmed,available,absent,available,S1,T2 T3,fail,False,False
+58,unconfirmed,available,absent,available,S2,T2 T3 T4,fail,False,False
+58,unconfirmed,available,absent,available,S3,T2 T3,fail,False,False
+58,unconfirmed,available,absent,available,S4,T1 T2 T3 T4,fail,False,False
+59,unconfirmed,available,absent,absent,S1,T2 T3,fail,False,False
+59,unconfirmed,available,absent,absent,S2,T2 T3 T4,fail,False,False
+59,unconfirmed,available,absent,absent,S3,T2 T3,fail,False,False
+59,unconfirmed,available,absent,absent,S4,T1 T2 T3 T4,fail,False,False
+60,unconfirmed,available,absent,unconfirmed,S1,T2 T3,fail,False,False
+60,unconfirmed,available,absent,unconfirmed,S2,T2 T3 T4,fail,False,False
+60,unconfirmed,available,absent,unconfirmed,S3,T2 T3,fail,False,False
+60,unconfirmed,available,absent,unconfirmed,S4,T1 T2 T3 T4,fail,False,False
+61,unconfirmed,available,unconfirmed,available,S1,T2 T3,defer,True,False
+61,unconfirmed,available,unconfirmed,available,S2,T2 T3 T4,defer,True,False
+61,unconfirmed,available,unconfirmed,available,S3,T2 T3,defer,True,False
+61,unconfirmed,available,unconfirmed,available,S4,T1 T2 T3 T4,defer,True,False
+62,unconfirmed,available,unconfirmed,absent,S1,T2 T3,defer,True,False
+62,unconfirmed,available,unconfirmed,absent,S2,T2 T3 T4,fail,False,False
+62,unconfirmed,available,unconfirmed,absent,S3,T2 T3,defer,True,False
+62,unconfirmed,available,unconfirmed,absent,S4,T1 T2 T3 T4,fail,False,False
+63,unconfirmed,available,unconfirmed,unconfirmed,S1,T2 T3,defer,True,False
+63,unconfirmed,available,unconfirmed,unconfirmed,S2,T2 T3 T4,defer,True,False
+63,unconfirmed,available,unconfirmed,unconfirmed,S3,T2 T3,defer,True,False
+63,unconfirmed,available,unconfirmed,unconfirmed,S4,T1 T2 T3 T4,defer,True,False
+64,unconfirmed,absent,available,available,S1,T2 T3,fail,False,False
+64,unconfirmed,absent,available,available,S2,T2 T3 T4,fail,False,False
+64,unconfirmed,absent,available,available,S3,T2 T3,fail,False,False
+64,unconfirmed,absent,available,available,S4,T1 T2 T3 T4,fail,False,False
+65,unconfirmed,absent,available,absent,S1,T2 T3,fail,False,False
+65,unconfirmed,absent,available,absent,S2,T2 T3 T4,fail,False,False
+65,unconfirmed,absent,available,absent,S3,T2 T3,fail,False,False
+65,unconfirmed,absent,available,absent,S4,T1 T2 T3 T4,fail,False,False
+66,unconfirmed,absent,available,unconfirmed,S1,T2 T3,fail,False,False
+66,unconfirmed,absent,available,unconfirmed,S2,T2 T3 T4,fail,False,False
+66,unconfirmed,absent,available,unconfirmed,S3,T2 T3,fail,False,False
+66,unconfirmed,absent,available,unconfirmed,S4,T1 T2 T3 T4,fail,False,False
+67,unconfirmed,absent,absent,available,S1,T2 T3,fail,False,False
+67,unconfirmed,absent,absent,available,S2,T2 T3 T4,fail,False,False
+67,unconfirmed,absent,absent,available,S3,T2 T3,fail,False,False
+67,unconfirmed,absent,absent,available,S4,T1 T2 T3 T4,fail,False,False
+68,unconfirmed,absent,absent,absent,S1,T2 T3,fail,False,False
+68,unconfirmed,absent,absent,absent,S2,T2 T3 T4,fail,False,False
+68,unconfirmed,absent,absent,absent,S3,T2 T3,fail,False,False
+68,unconfirmed,absent,absent,absent,S4,T1 T2 T3 T4,fail,False,False
+69,unconfirmed,absent,absent,unconfirmed,S1,T2 T3,fail,False,False
+69,unconfirmed,absent,absent,unconfirmed,S2,T2 T3 T4,fail,False,False
+69,unconfirmed,absent,absent,unconfirmed,S3,T2 T3,fail,False,False
+69,unconfirmed,absent,absent,unconfirmed,S4,T1 T2 T3 T4,fail,False,False
+70,unconfirmed,absent,unconfirmed,available,S1,T2 T3,fail,False,False
+70,unconfirmed,absent,unconfirmed,available,S2,T2 T3 T4,fail,False,False
+70,unconfirmed,absent,unconfirmed,available,S3,T2 T3,fail,False,False
+70,unconfirmed,absent,unconfirmed,available,S4,T1 T2 T3 T4,fail,False,False
+71,unconfirmed,absent,unconfirmed,absent,S1,T2 T3,fail,False,False
+71,unconfirmed,absent,unconfirmed,absent,S2,T2 T3 T4,fail,False,False
+71,unconfirmed,absent,unconfirmed,absent,S3,T2 T3,fail,False,False
+71,unconfirmed,absent,unconfirmed,absent,S4,T1 T2 T3 T4,fail,False,False
+72,unconfirmed,absent,unconfirmed,unconfirmed,S1,T2 T3,fail,False,False
+72,unconfirmed,absent,unconfirmed,unconfirmed,S2,T2 T3 T4,fail,False,False
+72,unconfirmed,absent,unconfirmed,unconfirmed,S3,T2 T3,fail,False,False
+72,unconfirmed,absent,unconfirmed,unconfirmed,S4,T1 T2 T3 T4,fail,False,False
+73,unconfirmed,unconfirmed,available,available,S1,T2 T3,defer,True,False
+73,unconfirmed,unconfirmed,available,available,S2,T2 T3 T4,defer,True,False
+73,unconfirmed,unconfirmed,available,available,S3,T2 T3,defer,True,False
+73,unconfirmed,unconfirmed,available,available,S4,T1 T2 T3 T4,defer,True,False
+74,unconfirmed,unconfirmed,available,absent,S1,T2 T3,defer,True,False
+74,unconfirmed,unconfirmed,available,absent,S2,T2 T3 T4,fail,False,False
+74,unconfirmed,unconfirmed,available,absent,S3,T2 T3,defer,True,False
+74,unconfirmed,unconfirmed,available,absent,S4,T1 T2 T3 T4,fail,False,False
+75,unconfirmed,unconfirmed,available,unconfirmed,S1,T2 T3,defer,True,False
+75,unconfirmed,unconfirmed,available,unconfirmed,S2,T2 T3 T4,defer,True,False
+75,unconfirmed,unconfirmed,available,unconfirmed,S3,T2 T3,defer,True,False
+75,unconfirmed,unconfirmed,available,unconfirmed,S4,T1 T2 T3 T4,defer,True,False
+76,unconfirmed,unconfirmed,absent,available,S1,T2 T3,fail,False,False
+76,unconfirmed,unconfirmed,absent,available,S2,T2 T3 T4,fail,False,False
+76,unconfirmed,unconfirmed,absent,available,S3,T2 T3,fail,False,False
+76,unconfirmed,unconfirmed,absent,available,S4,T1 T2 T3 T4,fail,False,False
+77,unconfirmed,unconfirmed,absent,absent,S1,T2 T3,fail,False,False
+77,unconfirmed,unconfirmed,absent,absent,S2,T2 T3 T4,fail,False,False
+77,unconfirmed,unconfirmed,absent,absent,S3,T2 T3,fail,False,False
+77,unconfirmed,unconfirmed,absent,absent,S4,T1 T2 T3 T4,fail,False,False
+78,unconfirmed,unconfirmed,absent,unconfirmed,S1,T2 T3,fail,False,False
+78,unconfirmed,unconfirmed,absent,unconfirmed,S2,T2 T3 T4,fail,False,False
+78,unconfirmed,unconfirmed,absent,unconfirmed,S3,T2 T3,fail,False,False
+78,unconfirmed,unconfirmed,absent,unconfirmed,S4,T1 T2 T3 T4,fail,False,False
+79,unconfirmed,unconfirmed,unconfirmed,available,S1,T2 T3,defer,True,False
+79,unconfirmed,unconfirmed,unconfirmed,available,S2,T2 T3 T4,defer,True,False
+79,unconfirmed,unconfirmed,unconfirmed,available,S3,T2 T3,defer,True,False
+79,unconfirmed,unconfirmed,unconfirmed,available,S4,T1 T2 T3 T4,defer,True,False
+80,unconfirmed,unconfirmed,unconfirmed,absent,S1,T2 T3,defer,True,False
+80,unconfirmed,unconfirmed,unconfirmed,absent,S2,T2 T3 T4,fail,False,False
+80,unconfirmed,unconfirmed,unconfirmed,absent,S3,T2 T3,defer,True,False
+80,unconfirmed,unconfirmed,unconfirmed,absent,S4,T1 T2 T3 T4,fail,False,False
+81,unconfirmed,unconfirmed,unconfirmed,unconfirmed,S1,T2 T3,defer,True,False
+81,unconfirmed,unconfirmed,unconfirmed,unconfirmed,S2,T2 T3 T4,defer,True,False
+81,unconfirmed,unconfirmed,unconfirmed,unconfirmed,S3,T2 T3,defer,True,False
+81,unconfirmed,unconfirmed,unconfirmed,unconfirmed,S4,T1 T2 T3 T4,defer,True,False

@@ -1,0 +1,29 @@
+\section{Introduction}\label{sec:introduction}
+
+A machining plan is rarely executed as first written. A drawing is revised, a cutter is missing, or a simulation leaves material where a surface should be. Each event raises the same questions. Which earlier decisions still hold? Which operation must change? What evidence is needed before the plan can be used? A planner answers them by combining knowledge of the part with an inspection of the simulated workpiece. Increasingly, software agents are asked to do the same.
+
+Recent systems let a language model propose operations while a deterministic program generates the toolpath and simulates the cut \citep{millbill2026,verifycam2026}. This division resembles an established pattern in control. An unverified controller proposes an action and a simpler, trusted component decides whether to let it through \citep{hobbs2023}. In the theory of discrete-event systems (DES), a supervisor plays that role by disabling controllable events so that the closed loop stays within a specification and can still finish its task \citep{ramadge1987,wonham}. The theory also states what the supervisor must be able to observe \citep{linwonham1988}. That question is central to machining. A rule can confirm that a cutter has the right diameter and reaches the right depth. The rule cannot reveal that an earlier cut has already removed material the part needs.
+
+The machining and control literatures have developed largely apart on this point. Reviews of process planning organise methods by how plans are generated \citep{cappreview,alwswasi2018}. Reviews of supervisory control concentrate on synthesis, computation, logic controllers and online control \citep{fokkink2024}. Reviews of agents in manufacturing document external checks but not the control properties of the resulting loop. Table~\ref{tab:reviews} places this article among the closest reviews.
+
+\begin{table}[htbp]\centering\small
+\caption{Related reviews and the question each leaves to this article.}\label{tab:reviews}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.24\linewidth}YY@{}}\toprule
+Review & Scope & Question taken up here \\ \midrule
+\citet{arch_altintas2014} & Virtual machining, from cutter engagement to process forces & When must a geometric result interrupt a decision? \\ \addlinespace[2pt]
+\citet{chenreview2026} & Knowledge, optimisation, data-driven and hybrid route planning, 47 publications & What remains valid when a route changes? \\ \addlinespace[2pt]
+\citet{moradzadeh2026} & Agents based on language models in manufacturing, 164 studies & What can a runtime check guarantee? \\ \addlinespace[2pt]
+\citet{zaytoon2017} & Synthesis and implementation of logic controllers & Can the same formalism supervise a plan as well as a machine? \\ \addlinespace[2pt]
+\citet{moulton2022} & Online control of DES and limited lookahead & What must an online supervisor observe when the hidden state is a workpiece? \\ \addlinespace[2pt]
+\citet{ren2026} & Learning methods combined with DES, 52 studies & How should an unverified planner be supervised? \\ \bottomrule
+\end{tabularx}
+\end{table}
+
+The article makes three contributions.
+\begin{enumerate}
+\item It reviews machining research by supervisory function and codes \NStudies{} primary studies by the evidence that supports a revision (Section~\ref{sec:review}).
+\item It formulates plan revision as a partially observed DES, establishes which observations permit safe release, what makes revision end and how the first offending cut is found, and provides executable models (Section~\ref{sec:supervisor}).
+\item It applies the model to an industrial part and to a test plate, both programmed in a commercial CAM system, and proposes a research agenda (Sections~\ref{sec:examples} and~\ref{sec:agenda}).
+\end{enumerate}
+
+The scope is subtractive machining planned in CAM and verified virtually. Physical inspection enters as a source of evidence. Servo control and the prediction of cutting forces are outside the scope, except where they limit what a virtual result can support.

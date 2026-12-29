@@ -1,0 +1,7 @@
+{
+  "band_height_mm": 34,
+  "required_void_mm3": 103696.512,
+  "max_drill_sweep_mm3": 13163.273,
+  "conditional_shortfall_mm3": 90533.239,
+  "note": "Conditional model only. No final simulated stock was read."
+}

@@ -1,0 +1,13 @@
+rota,operacoes_simuladas,colisoes_fusion,volume_final_fusion_cm3,rapidos_atravessando_material_simulacao_independente,desses_acima_de_1_mm3,observacao
+S1,todas (2),0,7576.85,0,0,controle
+S2,todas (3),4,7679.54,3,3,
+S2,2 primeiras,3,7800.66,3,3,sem o contorno final; percursos regenerados na copia
+S3,todas (5),21,7498.11,18,18,
+S3,4 primeiras,18,7628.14,18,18,sem o adaptativo final; percursos regenerados na copia
+S3,todas (5) com rapidos convertidos em avanco alto,21,7498.11,,,inconclusivo: contagem igual
+S4,todas (4),58,7717.93,58,23,copia com Plano1 regenerado
+S4,3 primeiras,55,7732.89,55,20,sem a furacao
+S2 corrigida,todas (5),1,7519.14,0,0,controle
+S3 corrigida,todas (7),0,7493.64,0,0,controle
+S1 corrigida,todas (3),0,7564.34,0,0,verificacao em 100%
+S4 corrigida,todas (7),0,7490.90,0,0,verificacao em 100%

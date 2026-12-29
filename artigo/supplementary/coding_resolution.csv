@@ -1,0 +1,74 @@
+key,study,code,first,second,reconciled,basis,reason
+nassehi2006,Nassehi et al. (2006),A,n,y,y,paper reopened,The interaction algorithm detects which pockets overlap or enclose one another (Fig. 11)
+nassehi2006,Nassehi et al. (2006),D,n,y,p,paper reopened,An enclosure creates a precedence between two pockets. No condition refuses a proposed plan
+nassehi2006,Nassehi et al. (2006),C,n,y,p,paper reopened,Interacting pockets are replaced by a compound feature. This repairs the input and does not follow a refusal
+azab2007,Azab and ElMaraghy (2007),D,y,p,p,paper reopened,"Violated precedence enters the objective as a very high cost, so positions are ranked and not refused by a condition"
+azab2007,Azab and ElMaraghy (2007),V,n,p,n,paper reopened,"Sequences are compared by cost. No path, force or geometry is compared"
+azab2007,Azab and ElMaraghy (2007),C,n,p,p,paper reopened,Penalty without a stated outcome
+wangchange2013,Wang et al. (2013),D,n,y,p,paper reopened,"Step 5 starts once the user has verified the updated model, but no criterion for refusal is given"
+wangchange2013,Wang et al. (2013),V,n,p,n,paper reopened,Paths are shown before and after a change and are not compared
+bergagard2013,Bergag{\aa}rd and Fabian (2013),A,p,y,p,passages recorded by the two codings,The failed operation is an input from an external diagnosis
+danjou2017,Danjou et al. (2017),D,p,y,y,paper reopened,A program changed at the machine is not transferred to the knowledge base until it has been examined (Sec. 4.4)
+danjou2017,Danjou et al. (2017),C,p,y,p,paper reopened,The changed program goes to the programmer. What follows a refusal is not stated
+liuli2019,Liu and Li (2019),A,p,y,p,paper reopened,"The change of resource is an input event. The affected steps are found, but no departure of the part is traced"
+liuli2019,Liu and Li (2019),D,n,y,p,paper reopened,EI_STOP interrupts a step in execution. It does not withhold a proposal beforehand
+liuli2019,Liu and Li (2019),V,n,p,n,paper reopened,Paths and regions are shown before and after the change and are not compared
+liuli2019,Liu and Li (2019),C,p,y,p,paper reopened,The remaining region is replanned after an event. No check rejects a proposal
+leewc2019,Lee et al. (2019),A,p,y,y,paper reopened,The method locates undercut and overcut left by the semi-finishing pass (Sec. 2.4)
+leewc2019,Lee et al. (2019),C,n,p,p,paper reopened,"The error is fed back once, without a rule for a second departure"
+wu2021,Wu et al. (2021),S,n,p,p,paper reopened,"State of operations and resources, not of the workpiece"
+wu2021,Wu et al. (2021),A,n,y,p,paper reopened,"Delays are linked to unavailable resources in the discussion of the authors, not by the method"
+wu2021,Wu et al. (2021),V,n,p,n,paper reopened,Plans are compared by cost. No path or geometry is compared
+wu2021,Wu et al. (2021),C,p,y,p,paper reopened,"Mask and training penalty, without a rule for a rejected plan"
+dahl2021,Dahl et al. (2021),V,n,p,n,paper reopened,"Positions and torque confirm the logical effect of an operation. No path, clearance or geometry of a product is compared"
+dharmawardhana2021,Dharmawardhana et al. (2021),S,n,p,p,passages recorded by the two codings,State of the machine
+dharmawardhana2021,Dharmawardhana et al. (2021),A,n,p,p,passages recorded by the two codings,Causes of error are discussed in general
+dharmawardhana2021,Dharmawardhana et al. (2021),V,n,p,p,passages recorded by the two codings,"A test part is made and the accuracy of the machine is reported, without a comparison of the part"
+dharmawardhana2021,Dharmawardhana et al. (2021),C,n,p,p,passages recorded by the two codings,"Edited programs return to the CAD/CAM system, without a rule for refusal"
+xin2022,Xin et al. (2022),S,p,y,y,paper reopened,"Inspection data update the in-process model, which changes the next operation (Sec. 4.2)"
+xin2022,Xin et al. (2022),A,p,y,p,paper reopened,"The damaged boundary is linked to wire cutting in the discussion of the case, not by the method"
+xin2022,Xin et al. (2022),V,p,y,y,paper reopened,A comparator confronts the measured with the desired dimension (Sec. 4.2)
+zhao2022,Zhao et al. (2022),A,n,p,p,paper reopened,Deformation is explained by residual stress in general
+zhao2022,Zhao et al. (2022),D,n,p,p,passages recorded by the two codings,Positions are ranked by expected return
+zhao2022,Zhao et al. (2022),V,p,y,p,paper reopened,"Deformation at four points is compared between methods, not with a target"
+zhao2022,Zhao et al. (2022),C,n,p,p,paper reopened,"Reward that decreases with the deformation force, without a stated outcome"
+denkena2023,Denkena et al. (2023),S,p,y,y,paper reopened,The simulation removes material step by step and the current chip section sets the feed (Sec. 4.2)
+denkena2023,Denkena et al. (2023),A,n,p,p,passages recorded by the two codings,"Causes are discussed, not identified by the method"
+denkena2023,Denkena et al. (2023),V,n,p,p,paper reopened,Measured and target forces are compared
+denkena2023,Denkena et al. (2023),C,n,p,p,passages recorded by the two codings,"Feedback to the program, without a rule for refusal"
+gllm2025,Abdelaal et al. (2025),S,n,p,n,passages recorded by the two codings,The validator follows the tool in the program. Neither cell nor workpiece state is used
+gllm2025,Abdelaal et al. (2025),A,n,p,p,passages recorded by the two codings,Invalid commands are located within the program under test
+vinetti2025,Vinetti and Fabian (2025),S,n,p,p,paper reopened,Discrete state of the assembly tasks
+vinetti2025,Vinetti and Fabian (2025),A,n,p,p,paper reopened,The blocking state is located within the candidate automaton
+vinetti2025,Vinetti and Fabian (2025),C,n,y,p,paper reopened,Synthesis removes the blocking state beforehand. Handling of disruptions is left to future work (Sec. V)
+caas2025,Zhang et al. (2025),S,n,p,p,paper reopened,Machine signals correct the force model. No workpiece state is used
+caas2025,Zhang et al. (2025),A,p,y,p,paper reopened,The redundant path is identified by the authors from the spindle current
+caas2025,Zhang et al. (2025),D,y,p,p,paper reopened,Constraint violations are computed and used to rank the population (Algorithm 1)
+caas2025,Zhang et al. (2025),C,n,p,p,paper reopened,"Violation score and termination limit, without an outcome for a refused plan"
+heide2025,Heide et al. (2025),A,p,y,p,paper reopened,Form error is predicted from the engagement and its cause is discussed by the authors
+heide2025,Heide et al. (2025),D,p,n,p,paper reopened,The threshold acts during the cut
+heide2025,Heide et al. (2025),C,p,y,p,paper reopened,Halt or slower feed. The paper does not say how the job resumes or ends
+khanmap2026,Khan et al. (2026a),A,n,p,p,passages recorded by the two codings,The mismatch is located within the pair under test
+arch_kg4cut2026,Olarte Martinez et al. (2026),S,n,p,n,passages recorded by the two codings,"Dimensions of the finished part are nominal data, not a state"
+arch_kg4cut2026,Olarte Martinez et al. (2026),D,y,p,y,passages recorded by the two codings,Axioms state when a tool is valid
+arch_kg4cut2026,Olarte Martinez et al. (2026),V,p,n,n,passages recorded by the two codings,Experts judge the choice of tool. No path or geometry is compared
+lee2026,Lee (2026),V,n,p,p,paper reopened,"The swept volume is compared with the permitted space, which is a clearance. The part is not compared with a target"
+lee2026,Lee (2026),C,p,y,p,paper reopened,The conflict region returns to the generator. Neither a limit nor an exit is stated
+cncgen2026,Zhou et al. (2026),A,n,y,p,paper reopened,Overcut and residue per step enter the training loss. They are not used to attribute a departure in use
+cncgen2026,Zhou et al. (2026),C,n,p,p,paper reopened,Penalties in training. The fate of a risky candidate in use is not stated
+millbill2026,Savrasov et al. (2026),D,p,y,y,paper reopened,"A repair is validated before the rebuild: tool in the library, valid cutting data, allowance between 0 and 1 mm (Sec. 3.6)"
+millbill2026,Savrasov et al. (2026),C,p,y,y,paper reopened,"At most three builds, early stop, and the best build so far is kept (Sec. 3.6)"
+verifycam2026,Hong and Lee (2026),D,p,y,y,paper reopened,"Arguments outside the ranges of Table S2 are rejected before compilation, hence before any geometry is computed (Appendix C)"
+campean2026,Campean and Pop (2026),S,n,p,p,passages recorded by the two codings,Inspection of the finished part
+campean2026,Campean and Pop (2026),A,p,y,p,passages recorded by the two codings,The missing pocket is linked to the removed operation by the authors
+dai2026,Dai et al. (2026),A,n,y,p,paper reopened,The authors locate where the predicted order departs from that of the operators
+dai2026,Dai et al. (2026),V,n,p,n,paper reopened,Orders of operations are compared. No path or geometry is compared
+langula2026,Langula and Brosius (2026),A,p,y,y,paper reopened,Access rays identify the feature that blocks another one and create the dependency (Sec. 3.3)
+langula2026,Langula and Brosius (2026),C,p,y,p,paper reopened,Colliding fixture candidates are discarded within the search. No rule concerns a rejected plan
+wangrz2026,Wang et al. (2026),S,n,y,p,paper reopened,"Completed fraction of each feature, without the remaining material or its geometry"
+wangrz2026,Wang et al. (2026),A,n,p,p,paper reopened,An invalid action is recognised within the proposal
+wangrz2026,Wang et al. (2026),V,n,p,n,paper reopened,Routes are compared by cost and compliance. No path or geometry is compared
+wangrz2026,Wang et al. (2026),C,p,y,p,paper reopened,An invalid action leaves the state unchanged and is penalised in training
+zhangwx2026,Zhang and Wang (2026),A,n,y,p,paper reopened,Punching is named as the source of deformation in general. No measured departure is attributed
+zhangwx2026,Zhang and Wang (2026),D,n,y,p,paper reopened,"An angle limit rejects contact points while a path is being generated, not the proposed path (Sec. 5.2)"
+zhangwx2026,Zhang and Wang (2026),C,n,y,p,paper reopened,The step is halved for a rejected point. Nothing is stated for a part out of tolerance

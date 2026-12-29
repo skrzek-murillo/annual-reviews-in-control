@@ -1,0 +1,112 @@
+[
+ {
+  "route": "S1",
+  "pitch": 0.2,
+  "op": 1,
+  "strategy": "adaptive",
+  "tool": 3,
+  "d": 40.0,
+  "zmin": -126.49999,
+  "rapid_cm3": 0.0,
+  "feed_cm3": 3301.6535863226054,
+  "stock_cm3": 7806.0204087624,
+  "excess_cm3": 386.06046479657823,
+  "missing_cm3": 0.0,
+  "max_gouge_mm": 0.0,
+  "bore_columns_cm3": 190.28205616160005,
+  "elsewhere_cm3": 195.77840863497818,
+  "band_cm3": 103.69651221244679,
+  "bores": [
+   {
+    "bore": "Bore_01",
+    "band_occ_pct": 100.0,
+    "sec110_occ_pct": 100.0,
+    "column_mm3": 23243.980056000004,
+    "open_through_pct": 0.0
+   },
+   {
+    "bore": "Bore_02",
+    "band_occ_pct": 100.0,
+    "sec110_occ_pct": 100.0,
+    "column_mm3": 80443.46764160001,
+    "open_through_pct": 0.0
+   },
+   {
+    "bore": "Bore_03",
+    "band_occ_pct": 100.0,
+    "sec110_occ_pct": 100.0,
+    "column_mm3": 17336.53041120001,
+    "open_through_pct": 0.0
+   },
+   {
+    "bore": "Bore_04",
+    "band_occ_pct": 100.0,
+    "sec110_occ_pct": 100.0,
+    "column_mm3": 17336.53041120001,
+    "open_through_pct": 0.0
+   },
+   {
+    "bore": "Bore_05",
+    "band_occ_pct": 100.0,
+    "sec110_occ_pct": 100.0,
+    "column_mm3": 51921.54764160001,
+    "open_through_pct": 0.0
+   }
+  ]
+ },
+ {
+  "route": "S1",
+  "pitch": 0.2,
+  "op": 2,
+  "strategy": "adaptive",
+  "tool": 2,
+  "d": 10.0,
+  "zmin": -126.49999,
+  "rapid_cm3": 0.0,
+  "feed_cm3": 239.57164062426978,
+  "stock_cm3": 7566.448768213596,
+  "excess_cm3": 146.488824247778,
+  "missing_cm3": 0.0,
+  "max_gouge_mm": 0.0,
+  "bore_columns_cm3": 13.234266516800012,
+  "elsewhere_cm3": 133.254557730978,
+  "band_cm3": 8.761840467920964,
+  "bores": [
+   {
+    "bore": "Bore_01",
+    "band_occ_pct": 13.353640369452368,
+    "sec110_occ_pct": 12.06038487060385,
+    "column_mm3": 2074.738411200001,
+    "open_through_pct": 0.0
+   },
+   {
+    "bore": "Bore_02",
+    "band_occ_pct": 6.934692108220426,
+    "sec110_occ_pct": 5.545629466739967,
+    "column_mm3": 5010.907641600004,
+    "open_through_pct": 0.0
+   },
+   {
+    "bore": "Bore_03",
+    "band_occ_pct": 13.337295083726929,
+    "sec110_occ_pct": 12.043795620437956,
+    "column_mm3": 1360.5704112000012,
+    "open_through_pct": 0.0
+   },
+   {
+    "bore": "Bore_04",
+    "band_occ_pct": 13.320949798001493,
+    "sec110_occ_pct": 12.027206370272063,
+    "column_mm3": 1358.8624112000011,
+    "open_through_pct": 0.0
+   },
+   {
+    "bore": "Bore_05",
+    "band_occ_pct": 6.934692108220426,
+    "sec110_occ_pct": 5.545629466739967,
+    "column_mm3": 3429.1876416000046,
+    "open_through_pct": 0.0
+   }
+  ]
+ }
+]

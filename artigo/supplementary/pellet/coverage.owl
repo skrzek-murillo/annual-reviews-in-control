@@ -1,0 +1,3309 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+         xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+         xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+         xmlns:owl="http://www.w3.org/2002/07/owl#"
+         xml:base="https://example.org/cam-planning/section"
+         xmlns="https://example.org/cam-planning/section#"
+         xmlns:swrl="http://www.w3.org/2003/11/swrl#">
+
+<owl:Ontology rdf:about="https://example.org/cam-planning/section"/>
+
+<owl:ObjectProperty rdf:about="#checks">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Trial"/>
+  <rdfs:range rdf:resource="#Operation"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#forRequirement">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Trial"/>
+  <rdfs:range rdf:resource="#Requirement"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#concerns">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Requirement"/>
+  <rdfs:range rdf:resource="#Bore"/>
+</owl:ObjectProperty>
+
+<owl:DatatypeProperty rdf:about="#minZUm">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Operation"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#planeUm">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Requirement"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#diameterUm">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#allowanceUm">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Operation"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</owl:DatatypeProperty>
+
+<owl:Class rdf:about="#Bore">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Operation">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Axial">
+  <rdfs:subClassOf rdf:resource="#Operation"/>
+  <owl:disjointWith rdf:resource="#Lateral"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Lateral">
+  <rdfs:subClassOf rdf:resource="#Operation"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Requirement">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Trial">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#DeepEnough">
+  <rdfs:subClassOf rdf:resource="#Trial"/>
+</owl:Class>
+
+<owl:Class rdf:about="#SizeSuitable">
+  <rdfs:subClassOf rdf:resource="#Trial"/>
+</owl:Class>
+
+<owl:Class rdf:about="#SectionCandidate">
+  <rdfs:subClassOf rdf:resource="#Trial"/>
+</owl:Class>
+
+<owl:Class rdf:about="#PositiveStock">
+  <rdfs:subClassOf rdf:resource="#SectionCandidate"/>
+</owl:Class>
+
+<owl:Class rdf:about="#ZeroStock">
+  <rdfs:subClassOf rdf:resource="#SectionCandidate"/>
+  <owl:disjointWith rdf:resource="#PositiveStock"/>
+</owl:Class>
+
+<owl:Class rdf:about="#HasCandidate">
+  <rdfs:subClassOf rdf:resource="#Requirement"/>
+</owl:Class>
+
+<owl:Class rdf:about="#HasZeroStockOption">
+  <rdfs:subClassOf rdf:resource="#HasCandidate"/>
+</owl:Class>
+
+<owl:Class rdf:about="#HasAllowanceOption">
+  <rdfs:subClassOf rdf:resource="#HasCandidate"/>
+</owl:Class>
+
+<owl:NamedIndividual rdf:about="#Reach">
+  <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Imp"/>
+  <swrl:body>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#Trial"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:IndividualPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="#checks"/>
+              <swrl:argument1 rdf:resource="urn:swrl#x"/>
+              <swrl:argument2 rdf:resource="urn:swrl#a"/>
+            </swrl:IndividualPropertyAtom>
+          </rdf:first>
+          <rdf:rest>
+            <rdf:Description>
+              <rdf:first>
+                <swrl:IndividualPropertyAtom>
+                  <swrl:propertyPredicate rdf:resource="#forRequirement"/>
+                  <swrl:argument1 rdf:resource="urn:swrl#x"/>
+                  <swrl:argument2 rdf:resource="urn:swrl#r"/>
+                </swrl:IndividualPropertyAtom>
+              </rdf:first>
+              <rdf:rest>
+                <rdf:Description>
+                  <rdf:first>
+                    <swrl:DatavaluedPropertyAtom>
+                      <swrl:propertyPredicate rdf:resource="#minZUm"/>
+                      <swrl:argument1 rdf:resource="urn:swrl#a"/>
+                      <swrl:argument2 rdf:resource="urn:swrl#z"/>
+                    </swrl:DatavaluedPropertyAtom>
+                  </rdf:first>
+                  <rdf:rest>
+                    <rdf:Description>
+                      <rdf:first>
+                        <swrl:DatavaluedPropertyAtom>
+                          <swrl:propertyPredicate rdf:resource="#planeUm"/>
+                          <swrl:argument1 rdf:resource="urn:swrl#r"/>
+                          <swrl:argument2 rdf:resource="urn:swrl#p"/>
+                        </swrl:DatavaluedPropertyAtom>
+                      </rdf:first>
+                      <rdf:rest>
+                        <rdf:Description>
+                          <rdf:first>
+                            <swrl:BuiltinAtom>
+                              <swrl:builtin rdf:resource="http://www.w3.org/2003/11/swrlb#lessThanOrEqual"/>
+                              <swrl:arguments>
+                                <rdf:Description>
+                                  <rdf:first rdf:resource="urn:swrl#z"/>
+                                  <rdf:rest>
+                                    <rdf:Description>
+                                      <rdf:first rdf:resource="urn:swrl#p"/>
+                                      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                                    </rdf:Description>
+                                  </rdf:rest>
+                                </rdf:Description>
+                              </swrl:arguments>
+                            </swrl:BuiltinAtom>
+                          </rdf:first>
+                          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                        </rdf:Description>
+                      </rdf:rest>
+                    </rdf:Description>
+                  </rdf:rest>
+                </rdf:Description>
+              </rdf:rest>
+            </rdf:Description>
+          </rdf:rest>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:body>
+  <swrl:head>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#DeepEnough"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    </rdf:Description>
+  </swrl:head>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#SweptDiameter">
+  <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Imp"/>
+  <swrl:body>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#Trial"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:IndividualPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="#checks"/>
+              <swrl:argument1 rdf:resource="urn:swrl#x"/>
+              <swrl:argument2 rdf:resource="urn:swrl#a"/>
+            </swrl:IndividualPropertyAtom>
+          </rdf:first>
+          <rdf:rest>
+            <rdf:Description>
+              <rdf:first>
+                <swrl:IndividualPropertyAtom>
+                  <swrl:propertyPredicate rdf:resource="#forRequirement"/>
+                  <swrl:argument1 rdf:resource="urn:swrl#x"/>
+                  <swrl:argument2 rdf:resource="urn:swrl#r"/>
+                </swrl:IndividualPropertyAtom>
+              </rdf:first>
+              <rdf:rest>
+                <rdf:Description>
+                  <rdf:first>
+                    <swrl:IndividualPropertyAtom>
+                      <swrl:propertyPredicate rdf:resource="#concerns"/>
+                      <swrl:argument1 rdf:resource="urn:swrl#r"/>
+                      <swrl:argument2 rdf:resource="urn:swrl#h"/>
+                    </swrl:IndividualPropertyAtom>
+                  </rdf:first>
+                  <rdf:rest>
+                    <rdf:Description>
+                      <rdf:first>
+                        <swrl:DatavaluedPropertyAtom>
+                          <swrl:propertyPredicate rdf:resource="#diameterUm"/>
+                          <swrl:argument1 rdf:resource="urn:swrl#h"/>
+                          <swrl:argument2 rdf:resource="urn:swrl#b"/>
+                        </swrl:DatavaluedPropertyAtom>
+                      </rdf:first>
+                      <rdf:rest>
+                        <rdf:Description>
+                          <rdf:first>
+                            <swrl:DatavaluedPropertyAtom>
+                              <swrl:propertyPredicate rdf:resource="#diameterUm"/>
+                              <swrl:argument1 rdf:resource="urn:swrl#a"/>
+                              <swrl:argument2 rdf:resource="urn:swrl#d"/>
+                            </swrl:DatavaluedPropertyAtom>
+                          </rdf:first>
+                          <rdf:rest>
+                            <rdf:Description>
+                              <rdf:first>
+                                <swrl:ClassAtom>
+                                  <swrl:classPredicate rdf:resource="#Lateral"/>
+                                  <swrl:argument1 rdf:resource="urn:swrl#a"/>
+                                </swrl:ClassAtom>
+                              </rdf:first>
+                              <rdf:rest>
+                                <rdf:Description>
+                                  <rdf:first>
+                                    <swrl:BuiltinAtom>
+                                      <swrl:builtin rdf:resource="http://www.w3.org/2003/11/swrlb#lessThanOrEqual"/>
+                                      <swrl:arguments>
+                                        <rdf:Description>
+                                          <rdf:first rdf:resource="urn:swrl#d"/>
+                                          <rdf:rest>
+                                            <rdf:Description>
+                                              <rdf:first rdf:resource="urn:swrl#b"/>
+                                              <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                                            </rdf:Description>
+                                          </rdf:rest>
+                                        </rdf:Description>
+                                      </swrl:arguments>
+                                    </swrl:BuiltinAtom>
+                                  </rdf:first>
+                                  <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                                </rdf:Description>
+                              </rdf:rest>
+                            </rdf:Description>
+                          </rdf:rest>
+                        </rdf:Description>
+                      </rdf:rest>
+                    </rdf:Description>
+                  </rdf:rest>
+                </rdf:Description>
+              </rdf:rest>
+            </rdf:Description>
+          </rdf:rest>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:body>
+  <swrl:head>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#SizeSuitable"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    </rdf:Description>
+  </swrl:head>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#StraightDiameter">
+  <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Imp"/>
+  <swrl:body>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#Trial"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:IndividualPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="#checks"/>
+              <swrl:argument1 rdf:resource="urn:swrl#x"/>
+              <swrl:argument2 rdf:resource="urn:swrl#a"/>
+            </swrl:IndividualPropertyAtom>
+          </rdf:first>
+          <rdf:rest>
+            <rdf:Description>
+              <rdf:first>
+                <swrl:IndividualPropertyAtom>
+                  <swrl:propertyPredicate rdf:resource="#forRequirement"/>
+                  <swrl:argument1 rdf:resource="urn:swrl#x"/>
+                  <swrl:argument2 rdf:resource="urn:swrl#r"/>
+                </swrl:IndividualPropertyAtom>
+              </rdf:first>
+              <rdf:rest>
+                <rdf:Description>
+                  <rdf:first>
+                    <swrl:IndividualPropertyAtom>
+                      <swrl:propertyPredicate rdf:resource="#concerns"/>
+                      <swrl:argument1 rdf:resource="urn:swrl#r"/>
+                      <swrl:argument2 rdf:resource="urn:swrl#h"/>
+                    </swrl:IndividualPropertyAtom>
+                  </rdf:first>
+                  <rdf:rest>
+                    <rdf:Description>
+                      <rdf:first>
+                        <swrl:DatavaluedPropertyAtom>
+                          <swrl:propertyPredicate rdf:resource="#diameterUm"/>
+                          <swrl:argument1 rdf:resource="urn:swrl#h"/>
+                          <swrl:argument2 rdf:resource="urn:swrl#b"/>
+                        </swrl:DatavaluedPropertyAtom>
+                      </rdf:first>
+                      <rdf:rest>
+                        <rdf:Description>
+                          <rdf:first>
+                            <swrl:DatavaluedPropertyAtom>
+                              <swrl:propertyPredicate rdf:resource="#diameterUm"/>
+                              <swrl:argument1 rdf:resource="urn:swrl#a"/>
+                              <swrl:argument2 rdf:resource="urn:swrl#d"/>
+                            </swrl:DatavaluedPropertyAtom>
+                          </rdf:first>
+                          <rdf:rest>
+                            <rdf:Description>
+                              <rdf:first>
+                                <swrl:ClassAtom>
+                                  <swrl:classPredicate rdf:resource="#Axial"/>
+                                  <swrl:argument1 rdf:resource="urn:swrl#a"/>
+                                </swrl:ClassAtom>
+                              </rdf:first>
+                              <rdf:rest>
+                                <rdf:Description>
+                                  <rdf:first>
+                                    <swrl:BuiltinAtom>
+                                      <swrl:builtin rdf:resource="http://www.w3.org/2003/11/swrlb#equal"/>
+                                      <swrl:arguments>
+                                        <rdf:Description>
+                                          <rdf:first rdf:resource="urn:swrl#d"/>
+                                          <rdf:rest>
+                                            <rdf:Description>
+                                              <rdf:first rdf:resource="urn:swrl#b"/>
+                                              <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                                            </rdf:Description>
+                                          </rdf:rest>
+                                        </rdf:Description>
+                                      </swrl:arguments>
+                                    </swrl:BuiltinAtom>
+                                  </rdf:first>
+                                  <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                                </rdf:Description>
+                              </rdf:rest>
+                            </rdf:Description>
+                          </rdf:rest>
+                        </rdf:Description>
+                      </rdf:rest>
+                    </rdf:Description>
+                  </rdf:rest>
+                </rdf:Description>
+              </rdf:rest>
+            </rdf:Description>
+          </rdf:rest>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:body>
+  <swrl:head>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#SizeSuitable"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    </rdf:Description>
+  </swrl:head>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#SameOperation">
+  <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Imp"/>
+  <swrl:body>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#DeepEnough"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:ClassAtom>
+              <swrl:classPredicate rdf:resource="#SizeSuitable"/>
+              <swrl:argument1 rdf:resource="urn:swrl#x"/>
+            </swrl:ClassAtom>
+          </rdf:first>
+          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:body>
+  <swrl:head>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#SectionCandidate"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    </rdf:Description>
+  </swrl:head>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Evidence">
+  <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Imp"/>
+  <swrl:body>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#SectionCandidate"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:IndividualPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="#forRequirement"/>
+              <swrl:argument1 rdf:resource="urn:swrl#x"/>
+              <swrl:argument2 rdf:resource="urn:swrl#r"/>
+            </swrl:IndividualPropertyAtom>
+          </rdf:first>
+          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:body>
+  <swrl:head>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#HasCandidate"/>
+          <swrl:argument1 rdf:resource="urn:swrl#r"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    </rdf:Description>
+  </swrl:head>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#StockPositive">
+  <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Imp"/>
+  <swrl:body>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#SectionCandidate"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:IndividualPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="#checks"/>
+              <swrl:argument1 rdf:resource="urn:swrl#x"/>
+              <swrl:argument2 rdf:resource="urn:swrl#a"/>
+            </swrl:IndividualPropertyAtom>
+          </rdf:first>
+          <rdf:rest>
+            <rdf:Description>
+              <rdf:first>
+                <swrl:DatavaluedPropertyAtom>
+                  <swrl:propertyPredicate rdf:resource="#allowanceUm"/>
+                  <swrl:argument1 rdf:resource="urn:swrl#a"/>
+                  <swrl:argument2 rdf:resource="urn:swrl#s"/>
+                </swrl:DatavaluedPropertyAtom>
+              </rdf:first>
+              <rdf:rest>
+                <rdf:Description>
+                  <rdf:first>
+                    <swrl:BuiltinAtom>
+                      <swrl:builtin rdf:resource="http://www.w3.org/2003/11/swrlb#greaterThan"/>
+                      <swrl:arguments>
+                        <rdf:Description>
+                          <rdf:first rdf:resource="urn:swrl#s"/>
+                          <rdf:rest>
+                            <rdf:Description>
+                              <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                              <rdf:first rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</rdf:first>
+                            </rdf:Description>
+                          </rdf:rest>
+                        </rdf:Description>
+                      </swrl:arguments>
+                    </swrl:BuiltinAtom>
+                  </rdf:first>
+                  <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                </rdf:Description>
+              </rdf:rest>
+            </rdf:Description>
+          </rdf:rest>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:body>
+  <swrl:head>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#PositiveStock"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    </rdf:Description>
+  </swrl:head>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#StockZero">
+  <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Imp"/>
+  <swrl:body>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#SectionCandidate"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:IndividualPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="#checks"/>
+              <swrl:argument1 rdf:resource="urn:swrl#x"/>
+              <swrl:argument2 rdf:resource="urn:swrl#a"/>
+            </swrl:IndividualPropertyAtom>
+          </rdf:first>
+          <rdf:rest>
+            <rdf:Description>
+              <rdf:first>
+                <swrl:DatavaluedPropertyAtom>
+                  <swrl:propertyPredicate rdf:resource="#allowanceUm"/>
+                  <swrl:argument1 rdf:resource="urn:swrl#a"/>
+                  <swrl:argument2 rdf:resource="urn:swrl#s"/>
+                </swrl:DatavaluedPropertyAtom>
+              </rdf:first>
+              <rdf:rest>
+                <rdf:Description>
+                  <rdf:first>
+                    <swrl:BuiltinAtom>
+                      <swrl:builtin rdf:resource="http://www.w3.org/2003/11/swrlb#equal"/>
+                      <swrl:arguments>
+                        <rdf:Description>
+                          <rdf:first rdf:resource="urn:swrl#s"/>
+                          <rdf:rest>
+                            <rdf:Description>
+                              <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                              <rdf:first rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</rdf:first>
+                            </rdf:Description>
+                          </rdf:rest>
+                        </rdf:Description>
+                      </swrl:arguments>
+                    </swrl:BuiltinAtom>
+                  </rdf:first>
+                  <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                </rdf:Description>
+              </rdf:rest>
+            </rdf:Description>
+          </rdf:rest>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:body>
+  <swrl:head>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#ZeroStock"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    </rdf:Description>
+  </swrl:head>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ReportZero">
+  <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Imp"/>
+  <swrl:body>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#ZeroStock"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:IndividualPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="#forRequirement"/>
+              <swrl:argument1 rdf:resource="urn:swrl#x"/>
+              <swrl:argument2 rdf:resource="urn:swrl#r"/>
+            </swrl:IndividualPropertyAtom>
+          </rdf:first>
+          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:body>
+  <swrl:head>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#HasZeroStockOption"/>
+          <swrl:argument1 rdf:resource="urn:swrl#r"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    </rdf:Description>
+  </swrl:head>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ReportAllowance">
+  <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Imp"/>
+  <swrl:body>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#PositiveStock"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:IndividualPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="#forRequirement"/>
+              <swrl:argument1 rdf:resource="urn:swrl#x"/>
+              <swrl:argument2 rdf:resource="urn:swrl#r"/>
+            </swrl:IndividualPropertyAtom>
+          </rdf:first>
+          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:body>
+  <swrl:head>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#HasAllowanceOption"/>
+          <swrl:argument1 rdf:resource="urn:swrl#r"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    </rdf:Description>
+  </swrl:head>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Bore_01">
+  <rdf:type rdf:resource="#Bore"/>
+  <diameterUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">17500</diameterUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#report_S1_Bore_01">
+  <rdf:type rdf:resource="#Requirement"/>
+  <concerns rdf:resource="#Bore_01"/>
+  <planeUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-110000</planeUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#report_S1.1">
+  <rdf:type rdf:resource="#Lateral"/>
+  <minZUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-126500</minZUm>
+  <diameterUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">40000</diameterUm>
+  <allowanceUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">500</allowanceUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#report_S1_Bore_01_S1.1">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S1.1"/>
+  <forRequirement rdf:resource="#report_S1_Bore_01"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#report_S1.2">
+  <rdf:type rdf:resource="#Lateral"/>
+  <minZUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-126500</minZUm>
+  <diameterUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10000</diameterUm>
+  <allowanceUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">500</allowanceUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#report_S1_Bore_01_S1.2">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S1.2"/>
+  <forRequirement rdf:resource="#report_S1_Bore_01"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Bore_02">
+  <rdf:type rdf:resource="#Bore"/>
+  <diameterUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">38500</diameterUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#report_S1_Bore_02">
+  <rdf:type rdf:resource="#Requirement"/>
+  <concerns rdf:resource="#Bore_02"/>
+  <planeUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-110000</planeUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#report_S1_Bore_02_S1.1">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S1.1"/>
+  <forRequirement rdf:resource="#report_S1_Bore_02"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#report_S1_Bore_02_S1.2">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S1.2"/>
+  <forRequirement rdf:resource="#report_S1_Bore_02"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Bore_03">
+  <rdf:type rdf:resource="#Bore"/>
+  <diameterUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">17500</diameterUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#report_S1_Bore_03">
+  <rdf:type rdf:resource="#Requirement"/>
+  <concerns rdf:resource="#Bore_03"/>
+  <planeUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-110000</planeUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#report_S1_Bore_03_S1.1">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S1.1"/>
+  <forRequirement rdf:resource="#report_S1_Bore_03"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#report_S1_Bore_03_S1.2">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S1.2"/>
+  <forRequirement rdf:resource="#report_S1_Bore_03"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Bore_04">
+  <rdf:type rdf:resource="#Bore"/>
+  <diameterUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">17500</diameterUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#report_S1_Bore_04">
+  <rdf:type rdf:resource="#Requirement"/>
+  <concerns rdf:resource="#Bore_04"/>
+  <planeUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-110000</planeUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#report_S1_Bore_04_S1.1">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S1.1"/>
+  <forRequirement rdf:resource="#report_S1_Bore_04"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#report_S1_Bore_04_S1.2">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S1.2"/>
+  <forRequirement rdf:resource="#report_S1_Bore_04"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Bore_05">
+  <rdf:type rdf:resource="#Bore"/>
+  <diameterUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">38500</diameterUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#report_S1_Bore_05">
+  <rdf:type rdf:resource="#Requirement"/>
+  <concerns rdf:resource="#Bore_05"/>
+  <planeUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-110000</planeUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#report_S1_Bore_05_S1.1">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S1.1"/>
+  <forRequirement rdf:resource="#report_S1_Bore_05"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#report_S1_Bore_05_S1.2">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S1.2"/>
+  <forRequirement rdf:resource="#report_S1_Bore_05"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#report_S2_Bore_01">
+  <rdf:type rdf:resource="#Requirement"/>
+  <concerns rdf:resource="#Bore_01"/>
+  <planeUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-110000</planeUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#report_S2.1">
+  <rdf:type rdf:resource="#Lateral"/>
+  <minZUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-126500</minZUm>
+  <diameterUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">40000</diameterUm>
+  <allowanceUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">500</allowanceUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#report_S2_Bore_01_S2.1">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S2.1"/>
+  <forRequirement rdf:resource="#report_S2_Bore_01"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#report_S2.2">
+  <rdf:type rdf:resource="#Axial"/>
+  <minZUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-127000</minZUm>
+  <diameterUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10000</diameterUm>
+  <allowanceUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</allowanceUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#report_S2_Bore_01_S2.2">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S2.2"/>
+  <forRequirement rdf:resource="#report_S2_Bore_01"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#report_S2.3">
+  <rdf:type rdf:resource="#Lateral"/>
+  <minZUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-92000</minZUm>
+  <diameterUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10000</diameterUm>
+  <allowanceUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</allowanceUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#report_S2_Bore_01_S2.3">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S2.3"/>
+  <forRequirement rdf:resource="#report_S2_Bore_01"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#report_S2_Bore_02">
+  <rdf:type rdf:resource="#Requirement"/>
+  <concerns rdf:resource="#Bore_02"/>
+  <planeUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-110000</planeUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#report_S2_Bore_02_S2.1">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S2.1"/>
+  <forRequirement rdf:resource="#report_S2_Bore_02"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#report_S2_Bore_02_S2.2">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S2.2"/>
+  <forRequirement rdf:resource="#report_S2_Bore_02"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#report_S2_Bore_02_S2.3">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S2.3"/>
+  <forRequirement rdf:resource="#report_S2_Bore_02"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#report_S2_Bore_03">
+  <rdf:type rdf:resource="#Requirement"/>
+  <concerns rdf:resource="#Bore_03"/>
+  <planeUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-110000</planeUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#report_S2_Bore_03_S2.1">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S2.1"/>
+  <forRequirement rdf:resource="#report_S2_Bore_03"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#report_S2_Bore_03_S2.2">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S2.2"/>
+  <forRequirement rdf:resource="#report_S2_Bore_03"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#report_S2_Bore_03_S2.3">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S2.3"/>
+  <forRequirement rdf:resource="#report_S2_Bore_03"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#report_S2_Bore_04">
+  <rdf:type rdf:resource="#Requirement"/>
+  <concerns rdf:resource="#Bore_04"/>
+  <planeUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-110000</planeUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#report_S2_Bore_04_S2.1">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S2.1"/>
+  <forRequirement rdf:resource="#report_S2_Bore_04"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#report_S2_Bore_04_S2.2">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S2.2"/>
+  <forRequirement rdf:resource="#report_S2_Bore_04"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#report_S2_Bore_04_S2.3">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S2.3"/>
+  <forRequirement rdf:resource="#report_S2_Bore_04"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#report_S2_Bore_05">
+  <rdf:type rdf:resource="#Requirement"/>
+  <concerns rdf:resource="#Bore_05"/>
+  <planeUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-110000</planeUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#report_S2_Bore_05_S2.1">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S2.1"/>
+  <forRequirement rdf:resource="#report_S2_Bore_05"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#report_S2_Bore_05_S2.2">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S2.2"/>
+  <forRequirement rdf:resource="#report_S2_Bore_05"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#report_S2_Bore_05_S2.3">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S2.3"/>
+  <forRequirement rdf:resource="#report_S2_Bore_05"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#report_S3_Bore_01">
+  <rdf:type rdf:resource="#Requirement"/>
+  <concerns rdf:resource="#Bore_01"/>
+  <planeUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-110000</planeUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#report_S3.1">
+  <rdf:type rdf:resource="#Lateral"/>
+  <minZUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-92000</minZUm>
+  <diameterUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">40000</diameterUm>
+  <allowanceUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</allowanceUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#report_S3_Bore_01_S3.1">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S3.1"/>
+  <forRequirement rdf:resource="#report_S3_Bore_01"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#report_S3.2">
+  <rdf:type rdf:resource="#Lateral"/>
+  <minZUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-92000</minZUm>
+  <diameterUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10000</diameterUm>
+  <allowanceUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</allowanceUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#report_S3_Bore_01_S3.2">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S3.2"/>
+  <forRequirement rdf:resource="#report_S3_Bore_01"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#report_S3.3">
+  <rdf:type rdf:resource="#Axial"/>
+  <minZUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-127000</minZUm>
+  <diameterUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10000</diameterUm>
+  <allowanceUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</allowanceUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#report_S3_Bore_01_S3.3">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S3.3"/>
+  <forRequirement rdf:resource="#report_S3_Bore_01"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#report_S3.4">
+  <rdf:type rdf:resource="#Lateral"/>
+  <minZUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-127000</minZUm>
+  <diameterUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10000</diameterUm>
+  <allowanceUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</allowanceUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#report_S3_Bore_01_S3.4">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S3.4"/>
+  <forRequirement rdf:resource="#report_S3_Bore_01"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#report_S3.5">
+  <rdf:type rdf:resource="#Lateral"/>
+  <minZUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-126500</minZUm>
+  <diameterUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10000</diameterUm>
+  <allowanceUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">500</allowanceUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#report_S3_Bore_01_S3.5">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S3.5"/>
+  <forRequirement rdf:resource="#report_S3_Bore_01"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#report_S3_Bore_02">
+  <rdf:type rdf:resource="#Requirement"/>
+  <concerns rdf:resource="#Bore_02"/>
+  <planeUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-110000</planeUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#report_S3_Bore_02_S3.1">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S3.1"/>
+  <forRequirement rdf:resource="#report_S3_Bore_02"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#report_S3_Bore_02_S3.2">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S3.2"/>
+  <forRequirement rdf:resource="#report_S3_Bore_02"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#report_S3_Bore_02_S3.3">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S3.3"/>
+  <forRequirement rdf:resource="#report_S3_Bore_02"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#report_S3_Bore_02_S3.4">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S3.4"/>
+  <forRequirement rdf:resource="#report_S3_Bore_02"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#report_S3_Bore_02_S3.5">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S3.5"/>
+  <forRequirement rdf:resource="#report_S3_Bore_02"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#report_S3_Bore_03">
+  <rdf:type rdf:resource="#Requirement"/>
+  <concerns rdf:resource="#Bore_03"/>
+  <planeUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-110000</planeUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#report_S3_Bore_03_S3.1">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S3.1"/>
+  <forRequirement rdf:resource="#report_S3_Bore_03"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#report_S3_Bore_03_S3.2">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S3.2"/>
+  <forRequirement rdf:resource="#report_S3_Bore_03"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#report_S3_Bore_03_S3.3">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S3.3"/>
+  <forRequirement rdf:resource="#report_S3_Bore_03"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#report_S3_Bore_03_S3.4">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S3.4"/>
+  <forRequirement rdf:resource="#report_S3_Bore_03"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#report_S3_Bore_03_S3.5">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S3.5"/>
+  <forRequirement rdf:resource="#report_S3_Bore_03"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#report_S3_Bore_04">
+  <rdf:type rdf:resource="#Requirement"/>
+  <concerns rdf:resource="#Bore_04"/>
+  <planeUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-110000</planeUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#report_S3_Bore_04_S3.1">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S3.1"/>
+  <forRequirement rdf:resource="#report_S3_Bore_04"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#report_S3_Bore_04_S3.2">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S3.2"/>
+  <forRequirement rdf:resource="#report_S3_Bore_04"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#report_S3_Bore_04_S3.3">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S3.3"/>
+  <forRequirement rdf:resource="#report_S3_Bore_04"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#report_S3_Bore_04_S3.4">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S3.4"/>
+  <forRequirement rdf:resource="#report_S3_Bore_04"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#report_S3_Bore_04_S3.5">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S3.5"/>
+  <forRequirement rdf:resource="#report_S3_Bore_04"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#report_S3_Bore_05">
+  <rdf:type rdf:resource="#Requirement"/>
+  <concerns rdf:resource="#Bore_05"/>
+  <planeUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-110000</planeUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#report_S3_Bore_05_S3.1">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S3.1"/>
+  <forRequirement rdf:resource="#report_S3_Bore_05"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#report_S3_Bore_05_S3.2">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S3.2"/>
+  <forRequirement rdf:resource="#report_S3_Bore_05"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#report_S3_Bore_05_S3.3">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S3.3"/>
+  <forRequirement rdf:resource="#report_S3_Bore_05"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#report_S3_Bore_05_S3.4">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S3.4"/>
+  <forRequirement rdf:resource="#report_S3_Bore_05"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#report_S3_Bore_05_S3.5">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S3.5"/>
+  <forRequirement rdf:resource="#report_S3_Bore_05"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#report_S4_Bore_01">
+  <rdf:type rdf:resource="#Requirement"/>
+  <concerns rdf:resource="#Bore_01"/>
+  <planeUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-110000</planeUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#report_S4.1">
+  <rdf:type rdf:resource="#Lateral"/>
+  <minZUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-1000</minZUm>
+  <diameterUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">80000</diameterUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#report_S4_Bore_01_S4.1">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S4.1"/>
+  <forRequirement rdf:resource="#report_S4_Bore_01"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#report_S4.2">
+  <rdf:type rdf:resource="#Lateral"/>
+  <minZUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-92000</minZUm>
+  <diameterUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10000</diameterUm>
+  <allowanceUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</allowanceUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#report_S4_Bore_01_S4.2">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S4.2"/>
+  <forRequirement rdf:resource="#report_S4_Bore_01"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#report_S4.3">
+  <rdf:type rdf:resource="#Lateral"/>
+  <minZUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-92000</minZUm>
+  <diameterUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">40000</diameterUm>
+  <allowanceUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</allowanceUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#report_S4_Bore_01_S4.3">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S4.3"/>
+  <forRequirement rdf:resource="#report_S4_Bore_01"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#report_S4.4">
+  <rdf:type rdf:resource="#Axial"/>
+  <minZUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-127000</minZUm>
+  <diameterUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10000</diameterUm>
+  <allowanceUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</allowanceUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#report_S4_Bore_01_S4.4">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S4.4"/>
+  <forRequirement rdf:resource="#report_S4_Bore_01"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#report_S4_Bore_02">
+  <rdf:type rdf:resource="#Requirement"/>
+  <concerns rdf:resource="#Bore_02"/>
+  <planeUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-110000</planeUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#report_S4_Bore_02_S4.1">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S4.1"/>
+  <forRequirement rdf:resource="#report_S4_Bore_02"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#report_S4_Bore_02_S4.2">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S4.2"/>
+  <forRequirement rdf:resource="#report_S4_Bore_02"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#report_S4_Bore_02_S4.3">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S4.3"/>
+  <forRequirement rdf:resource="#report_S4_Bore_02"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#report_S4_Bore_02_S4.4">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S4.4"/>
+  <forRequirement rdf:resource="#report_S4_Bore_02"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#report_S4_Bore_03">
+  <rdf:type rdf:resource="#Requirement"/>
+  <concerns rdf:resource="#Bore_03"/>
+  <planeUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-110000</planeUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#report_S4_Bore_03_S4.1">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S4.1"/>
+  <forRequirement rdf:resource="#report_S4_Bore_03"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#report_S4_Bore_03_S4.2">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S4.2"/>
+  <forRequirement rdf:resource="#report_S4_Bore_03"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#report_S4_Bore_03_S4.3">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S4.3"/>
+  <forRequirement rdf:resource="#report_S4_Bore_03"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#report_S4_Bore_03_S4.4">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S4.4"/>
+  <forRequirement rdf:resource="#report_S4_Bore_03"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#report_S4_Bore_04">
+  <rdf:type rdf:resource="#Requirement"/>
+  <concerns rdf:resource="#Bore_04"/>
+  <planeUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-110000</planeUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#report_S4_Bore_04_S4.1">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S4.1"/>
+  <forRequirement rdf:resource="#report_S4_Bore_04"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#report_S4_Bore_04_S4.2">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S4.2"/>
+  <forRequirement rdf:resource="#report_S4_Bore_04"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#report_S4_Bore_04_S4.3">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S4.3"/>
+  <forRequirement rdf:resource="#report_S4_Bore_04"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#report_S4_Bore_04_S4.4">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S4.4"/>
+  <forRequirement rdf:resource="#report_S4_Bore_04"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#report_S4_Bore_05">
+  <rdf:type rdf:resource="#Requirement"/>
+  <concerns rdf:resource="#Bore_05"/>
+  <planeUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-110000</planeUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#report_S4_Bore_05_S4.1">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S4.1"/>
+  <forRequirement rdf:resource="#report_S4_Bore_05"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#report_S4_Bore_05_S4.2">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S4.2"/>
+  <forRequirement rdf:resource="#report_S4_Bore_05"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#report_S4_Bore_05_S4.3">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S4.3"/>
+  <forRequirement rdf:resource="#report_S4_Bore_05"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#report_S4_Bore_05_S4.4">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S4.4"/>
+  <forRequirement rdf:resource="#report_S4_Bore_05"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#edge_S1_Bore_01">
+  <rdf:type rdf:resource="#Requirement"/>
+  <concerns rdf:resource="#Bore_01"/>
+  <planeUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-92000</planeUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#edge_S1_Bore_01_S1.1">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S1.1"/>
+  <forRequirement rdf:resource="#edge_S1_Bore_01"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#edge_S1_Bore_01_S1.2">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S1.2"/>
+  <forRequirement rdf:resource="#edge_S1_Bore_01"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#edge_S1_Bore_02">
+  <rdf:type rdf:resource="#Requirement"/>
+  <concerns rdf:resource="#Bore_02"/>
+  <planeUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-92000</planeUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#edge_S1_Bore_02_S1.1">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S1.1"/>
+  <forRequirement rdf:resource="#edge_S1_Bore_02"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#edge_S1_Bore_02_S1.2">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S1.2"/>
+  <forRequirement rdf:resource="#edge_S1_Bore_02"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#edge_S1_Bore_03">
+  <rdf:type rdf:resource="#Requirement"/>
+  <concerns rdf:resource="#Bore_03"/>
+  <planeUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-92000</planeUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#edge_S1_Bore_03_S1.1">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S1.1"/>
+  <forRequirement rdf:resource="#edge_S1_Bore_03"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#edge_S1_Bore_03_S1.2">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S1.2"/>
+  <forRequirement rdf:resource="#edge_S1_Bore_03"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#edge_S1_Bore_04">
+  <rdf:type rdf:resource="#Requirement"/>
+  <concerns rdf:resource="#Bore_04"/>
+  <planeUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-92000</planeUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#edge_S1_Bore_04_S1.1">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S1.1"/>
+  <forRequirement rdf:resource="#edge_S1_Bore_04"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#edge_S1_Bore_04_S1.2">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S1.2"/>
+  <forRequirement rdf:resource="#edge_S1_Bore_04"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#edge_S1_Bore_05">
+  <rdf:type rdf:resource="#Requirement"/>
+  <concerns rdf:resource="#Bore_05"/>
+  <planeUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-92000</planeUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#edge_S1_Bore_05_S1.1">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S1.1"/>
+  <forRequirement rdf:resource="#edge_S1_Bore_05"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#edge_S1_Bore_05_S1.2">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S1.2"/>
+  <forRequirement rdf:resource="#edge_S1_Bore_05"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#edge_S2_Bore_01">
+  <rdf:type rdf:resource="#Requirement"/>
+  <concerns rdf:resource="#Bore_01"/>
+  <planeUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-92000</planeUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#edge_S2_Bore_01_S2.1">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S2.1"/>
+  <forRequirement rdf:resource="#edge_S2_Bore_01"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#edge_S2_Bore_01_S2.2">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S2.2"/>
+  <forRequirement rdf:resource="#edge_S2_Bore_01"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#edge_S2_Bore_01_S2.3">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S2.3"/>
+  <forRequirement rdf:resource="#edge_S2_Bore_01"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#edge_S2_Bore_02">
+  <rdf:type rdf:resource="#Requirement"/>
+  <concerns rdf:resource="#Bore_02"/>
+  <planeUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-92000</planeUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#edge_S2_Bore_02_S2.1">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S2.1"/>
+  <forRequirement rdf:resource="#edge_S2_Bore_02"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#edge_S2_Bore_02_S2.2">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S2.2"/>
+  <forRequirement rdf:resource="#edge_S2_Bore_02"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#edge_S2_Bore_02_S2.3">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S2.3"/>
+  <forRequirement rdf:resource="#edge_S2_Bore_02"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#edge_S2_Bore_03">
+  <rdf:type rdf:resource="#Requirement"/>
+  <concerns rdf:resource="#Bore_03"/>
+  <planeUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-92000</planeUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#edge_S2_Bore_03_S2.1">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S2.1"/>
+  <forRequirement rdf:resource="#edge_S2_Bore_03"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#edge_S2_Bore_03_S2.2">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S2.2"/>
+  <forRequirement rdf:resource="#edge_S2_Bore_03"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#edge_S2_Bore_03_S2.3">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S2.3"/>
+  <forRequirement rdf:resource="#edge_S2_Bore_03"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#edge_S2_Bore_04">
+  <rdf:type rdf:resource="#Requirement"/>
+  <concerns rdf:resource="#Bore_04"/>
+  <planeUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-92000</planeUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#edge_S2_Bore_04_S2.1">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S2.1"/>
+  <forRequirement rdf:resource="#edge_S2_Bore_04"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#edge_S2_Bore_04_S2.2">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S2.2"/>
+  <forRequirement rdf:resource="#edge_S2_Bore_04"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#edge_S2_Bore_04_S2.3">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S2.3"/>
+  <forRequirement rdf:resource="#edge_S2_Bore_04"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#edge_S2_Bore_05">
+  <rdf:type rdf:resource="#Requirement"/>
+  <concerns rdf:resource="#Bore_05"/>
+  <planeUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-92000</planeUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#edge_S2_Bore_05_S2.1">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S2.1"/>
+  <forRequirement rdf:resource="#edge_S2_Bore_05"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#edge_S2_Bore_05_S2.2">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S2.2"/>
+  <forRequirement rdf:resource="#edge_S2_Bore_05"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#edge_S2_Bore_05_S2.3">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S2.3"/>
+  <forRequirement rdf:resource="#edge_S2_Bore_05"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#edge_S3_Bore_01">
+  <rdf:type rdf:resource="#Requirement"/>
+  <concerns rdf:resource="#Bore_01"/>
+  <planeUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-92000</planeUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#edge_S3_Bore_01_S3.1">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S3.1"/>
+  <forRequirement rdf:resource="#edge_S3_Bore_01"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#edge_S3_Bore_01_S3.2">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S3.2"/>
+  <forRequirement rdf:resource="#edge_S3_Bore_01"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#edge_S3_Bore_01_S3.3">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S3.3"/>
+  <forRequirement rdf:resource="#edge_S3_Bore_01"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#edge_S3_Bore_01_S3.4">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S3.4"/>
+  <forRequirement rdf:resource="#edge_S3_Bore_01"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#edge_S3_Bore_01_S3.5">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S3.5"/>
+  <forRequirement rdf:resource="#edge_S3_Bore_01"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#edge_S3_Bore_02">
+  <rdf:type rdf:resource="#Requirement"/>
+  <concerns rdf:resource="#Bore_02"/>
+  <planeUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-92000</planeUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#edge_S3_Bore_02_S3.1">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S3.1"/>
+  <forRequirement rdf:resource="#edge_S3_Bore_02"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#edge_S3_Bore_02_S3.2">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S3.2"/>
+  <forRequirement rdf:resource="#edge_S3_Bore_02"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#edge_S3_Bore_02_S3.3">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S3.3"/>
+  <forRequirement rdf:resource="#edge_S3_Bore_02"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#edge_S3_Bore_02_S3.4">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S3.4"/>
+  <forRequirement rdf:resource="#edge_S3_Bore_02"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#edge_S3_Bore_02_S3.5">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S3.5"/>
+  <forRequirement rdf:resource="#edge_S3_Bore_02"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#edge_S3_Bore_03">
+  <rdf:type rdf:resource="#Requirement"/>
+  <concerns rdf:resource="#Bore_03"/>
+  <planeUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-92000</planeUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#edge_S3_Bore_03_S3.1">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S3.1"/>
+  <forRequirement rdf:resource="#edge_S3_Bore_03"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#edge_S3_Bore_03_S3.2">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S3.2"/>
+  <forRequirement rdf:resource="#edge_S3_Bore_03"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#edge_S3_Bore_03_S3.3">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S3.3"/>
+  <forRequirement rdf:resource="#edge_S3_Bore_03"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#edge_S3_Bore_03_S3.4">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S3.4"/>
+  <forRequirement rdf:resource="#edge_S3_Bore_03"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#edge_S3_Bore_03_S3.5">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S3.5"/>
+  <forRequirement rdf:resource="#edge_S3_Bore_03"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#edge_S3_Bore_04">
+  <rdf:type rdf:resource="#Requirement"/>
+  <concerns rdf:resource="#Bore_04"/>
+  <planeUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-92000</planeUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#edge_S3_Bore_04_S3.1">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S3.1"/>
+  <forRequirement rdf:resource="#edge_S3_Bore_04"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#edge_S3_Bore_04_S3.2">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S3.2"/>
+  <forRequirement rdf:resource="#edge_S3_Bore_04"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#edge_S3_Bore_04_S3.3">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S3.3"/>
+  <forRequirement rdf:resource="#edge_S3_Bore_04"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#edge_S3_Bore_04_S3.4">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S3.4"/>
+  <forRequirement rdf:resource="#edge_S3_Bore_04"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#edge_S3_Bore_04_S3.5">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S3.5"/>
+  <forRequirement rdf:resource="#edge_S3_Bore_04"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#edge_S3_Bore_05">
+  <rdf:type rdf:resource="#Requirement"/>
+  <concerns rdf:resource="#Bore_05"/>
+  <planeUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-92000</planeUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#edge_S3_Bore_05_S3.1">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S3.1"/>
+  <forRequirement rdf:resource="#edge_S3_Bore_05"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#edge_S3_Bore_05_S3.2">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S3.2"/>
+  <forRequirement rdf:resource="#edge_S3_Bore_05"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#edge_S3_Bore_05_S3.3">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S3.3"/>
+  <forRequirement rdf:resource="#edge_S3_Bore_05"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#edge_S3_Bore_05_S3.4">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S3.4"/>
+  <forRequirement rdf:resource="#edge_S3_Bore_05"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#edge_S3_Bore_05_S3.5">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S3.5"/>
+  <forRequirement rdf:resource="#edge_S3_Bore_05"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#edge_S4_Bore_01">
+  <rdf:type rdf:resource="#Requirement"/>
+  <concerns rdf:resource="#Bore_01"/>
+  <planeUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-92000</planeUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#edge_S4_Bore_01_S4.1">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S4.1"/>
+  <forRequirement rdf:resource="#edge_S4_Bore_01"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#edge_S4_Bore_01_S4.2">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S4.2"/>
+  <forRequirement rdf:resource="#edge_S4_Bore_01"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#edge_S4_Bore_01_S4.3">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S4.3"/>
+  <forRequirement rdf:resource="#edge_S4_Bore_01"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#edge_S4_Bore_01_S4.4">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S4.4"/>
+  <forRequirement rdf:resource="#edge_S4_Bore_01"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#edge_S4_Bore_02">
+  <rdf:type rdf:resource="#Requirement"/>
+  <concerns rdf:resource="#Bore_02"/>
+  <planeUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-92000</planeUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#edge_S4_Bore_02_S4.1">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S4.1"/>
+  <forRequirement rdf:resource="#edge_S4_Bore_02"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#edge_S4_Bore_02_S4.2">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S4.2"/>
+  <forRequirement rdf:resource="#edge_S4_Bore_02"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#edge_S4_Bore_02_S4.3">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S4.3"/>
+  <forRequirement rdf:resource="#edge_S4_Bore_02"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#edge_S4_Bore_02_S4.4">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S4.4"/>
+  <forRequirement rdf:resource="#edge_S4_Bore_02"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#edge_S4_Bore_03">
+  <rdf:type rdf:resource="#Requirement"/>
+  <concerns rdf:resource="#Bore_03"/>
+  <planeUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-92000</planeUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#edge_S4_Bore_03_S4.1">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S4.1"/>
+  <forRequirement rdf:resource="#edge_S4_Bore_03"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#edge_S4_Bore_03_S4.2">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S4.2"/>
+  <forRequirement rdf:resource="#edge_S4_Bore_03"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#edge_S4_Bore_03_S4.3">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S4.3"/>
+  <forRequirement rdf:resource="#edge_S4_Bore_03"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#edge_S4_Bore_03_S4.4">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S4.4"/>
+  <forRequirement rdf:resource="#edge_S4_Bore_03"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#edge_S4_Bore_04">
+  <rdf:type rdf:resource="#Requirement"/>
+  <concerns rdf:resource="#Bore_04"/>
+  <planeUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-92000</planeUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#edge_S4_Bore_04_S4.1">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S4.1"/>
+  <forRequirement rdf:resource="#edge_S4_Bore_04"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#edge_S4_Bore_04_S4.2">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S4.2"/>
+  <forRequirement rdf:resource="#edge_S4_Bore_04"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#edge_S4_Bore_04_S4.3">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S4.3"/>
+  <forRequirement rdf:resource="#edge_S4_Bore_04"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#edge_S4_Bore_04_S4.4">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S4.4"/>
+  <forRequirement rdf:resource="#edge_S4_Bore_04"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#edge_S4_Bore_05">
+  <rdf:type rdf:resource="#Requirement"/>
+  <concerns rdf:resource="#Bore_05"/>
+  <planeUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-92000</planeUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#edge_S4_Bore_05_S4.1">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S4.1"/>
+  <forRequirement rdf:resource="#edge_S4_Bore_05"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#edge_S4_Bore_05_S4.2">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S4.2"/>
+  <forRequirement rdf:resource="#edge_S4_Bore_05"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#edge_S4_Bore_05_S4.3">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S4.3"/>
+  <forRequirement rdf:resource="#edge_S4_Bore_05"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#edge_S4_Bore_05_S4.4">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S4.4"/>
+  <forRequirement rdf:resource="#edge_S4_Bore_05"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#below_edge_S1_Bore_01">
+  <rdf:type rdf:resource="#Requirement"/>
+  <concerns rdf:resource="#Bore_01"/>
+  <planeUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-92001</planeUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#below_edge_S1_Bore_01_S1.1">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S1.1"/>
+  <forRequirement rdf:resource="#below_edge_S1_Bore_01"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#below_edge_S1_Bore_01_S1.2">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S1.2"/>
+  <forRequirement rdf:resource="#below_edge_S1_Bore_01"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#below_edge_S1_Bore_02">
+  <rdf:type rdf:resource="#Requirement"/>
+  <concerns rdf:resource="#Bore_02"/>
+  <planeUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-92001</planeUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#below_edge_S1_Bore_02_S1.1">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S1.1"/>
+  <forRequirement rdf:resource="#below_edge_S1_Bore_02"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#below_edge_S1_Bore_02_S1.2">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S1.2"/>
+  <forRequirement rdf:resource="#below_edge_S1_Bore_02"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#below_edge_S1_Bore_03">
+  <rdf:type rdf:resource="#Requirement"/>
+  <concerns rdf:resource="#Bore_03"/>
+  <planeUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-92001</planeUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#below_edge_S1_Bore_03_S1.1">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S1.1"/>
+  <forRequirement rdf:resource="#below_edge_S1_Bore_03"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#below_edge_S1_Bore_03_S1.2">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S1.2"/>
+  <forRequirement rdf:resource="#below_edge_S1_Bore_03"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#below_edge_S1_Bore_04">
+  <rdf:type rdf:resource="#Requirement"/>
+  <concerns rdf:resource="#Bore_04"/>
+  <planeUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-92001</planeUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#below_edge_S1_Bore_04_S1.1">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S1.1"/>
+  <forRequirement rdf:resource="#below_edge_S1_Bore_04"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#below_edge_S1_Bore_04_S1.2">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S1.2"/>
+  <forRequirement rdf:resource="#below_edge_S1_Bore_04"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#below_edge_S1_Bore_05">
+  <rdf:type rdf:resource="#Requirement"/>
+  <concerns rdf:resource="#Bore_05"/>
+  <planeUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-92001</planeUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#below_edge_S1_Bore_05_S1.1">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S1.1"/>
+  <forRequirement rdf:resource="#below_edge_S1_Bore_05"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#below_edge_S1_Bore_05_S1.2">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S1.2"/>
+  <forRequirement rdf:resource="#below_edge_S1_Bore_05"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#below_edge_S2_Bore_01">
+  <rdf:type rdf:resource="#Requirement"/>
+  <concerns rdf:resource="#Bore_01"/>
+  <planeUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-92001</planeUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#below_edge_S2_Bore_01_S2.1">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S2.1"/>
+  <forRequirement rdf:resource="#below_edge_S2_Bore_01"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#below_edge_S2_Bore_01_S2.2">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S2.2"/>
+  <forRequirement rdf:resource="#below_edge_S2_Bore_01"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#below_edge_S2_Bore_01_S2.3">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S2.3"/>
+  <forRequirement rdf:resource="#below_edge_S2_Bore_01"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#below_edge_S2_Bore_02">
+  <rdf:type rdf:resource="#Requirement"/>
+  <concerns rdf:resource="#Bore_02"/>
+  <planeUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-92001</planeUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#below_edge_S2_Bore_02_S2.1">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S2.1"/>
+  <forRequirement rdf:resource="#below_edge_S2_Bore_02"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#below_edge_S2_Bore_02_S2.2">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S2.2"/>
+  <forRequirement rdf:resource="#below_edge_S2_Bore_02"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#below_edge_S2_Bore_02_S2.3">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S2.3"/>
+  <forRequirement rdf:resource="#below_edge_S2_Bore_02"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#below_edge_S2_Bore_03">
+  <rdf:type rdf:resource="#Requirement"/>
+  <concerns rdf:resource="#Bore_03"/>
+  <planeUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-92001</planeUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#below_edge_S2_Bore_03_S2.1">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S2.1"/>
+  <forRequirement rdf:resource="#below_edge_S2_Bore_03"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#below_edge_S2_Bore_03_S2.2">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S2.2"/>
+  <forRequirement rdf:resource="#below_edge_S2_Bore_03"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#below_edge_S2_Bore_03_S2.3">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S2.3"/>
+  <forRequirement rdf:resource="#below_edge_S2_Bore_03"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#below_edge_S2_Bore_04">
+  <rdf:type rdf:resource="#Requirement"/>
+  <concerns rdf:resource="#Bore_04"/>
+  <planeUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-92001</planeUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#below_edge_S2_Bore_04_S2.1">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S2.1"/>
+  <forRequirement rdf:resource="#below_edge_S2_Bore_04"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#below_edge_S2_Bore_04_S2.2">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S2.2"/>
+  <forRequirement rdf:resource="#below_edge_S2_Bore_04"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#below_edge_S2_Bore_04_S2.3">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S2.3"/>
+  <forRequirement rdf:resource="#below_edge_S2_Bore_04"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#below_edge_S2_Bore_05">
+  <rdf:type rdf:resource="#Requirement"/>
+  <concerns rdf:resource="#Bore_05"/>
+  <planeUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-92001</planeUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#below_edge_S2_Bore_05_S2.1">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S2.1"/>
+  <forRequirement rdf:resource="#below_edge_S2_Bore_05"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#below_edge_S2_Bore_05_S2.2">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S2.2"/>
+  <forRequirement rdf:resource="#below_edge_S2_Bore_05"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#below_edge_S2_Bore_05_S2.3">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S2.3"/>
+  <forRequirement rdf:resource="#below_edge_S2_Bore_05"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#below_edge_S3_Bore_01">
+  <rdf:type rdf:resource="#Requirement"/>
+  <concerns rdf:resource="#Bore_01"/>
+  <planeUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-92001</planeUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#below_edge_S3_Bore_01_S3.1">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S3.1"/>
+  <forRequirement rdf:resource="#below_edge_S3_Bore_01"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#below_edge_S3_Bore_01_S3.2">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S3.2"/>
+  <forRequirement rdf:resource="#below_edge_S3_Bore_01"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#below_edge_S3_Bore_01_S3.3">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S3.3"/>
+  <forRequirement rdf:resource="#below_edge_S3_Bore_01"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#below_edge_S3_Bore_01_S3.4">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S3.4"/>
+  <forRequirement rdf:resource="#below_edge_S3_Bore_01"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#below_edge_S3_Bore_01_S3.5">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S3.5"/>
+  <forRequirement rdf:resource="#below_edge_S3_Bore_01"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#below_edge_S3_Bore_02">
+  <rdf:type rdf:resource="#Requirement"/>
+  <concerns rdf:resource="#Bore_02"/>
+  <planeUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-92001</planeUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#below_edge_S3_Bore_02_S3.1">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S3.1"/>
+  <forRequirement rdf:resource="#below_edge_S3_Bore_02"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#below_edge_S3_Bore_02_S3.2">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S3.2"/>
+  <forRequirement rdf:resource="#below_edge_S3_Bore_02"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#below_edge_S3_Bore_02_S3.3">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S3.3"/>
+  <forRequirement rdf:resource="#below_edge_S3_Bore_02"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#below_edge_S3_Bore_02_S3.4">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S3.4"/>
+  <forRequirement rdf:resource="#below_edge_S3_Bore_02"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#below_edge_S3_Bore_02_S3.5">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S3.5"/>
+  <forRequirement rdf:resource="#below_edge_S3_Bore_02"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#below_edge_S3_Bore_03">
+  <rdf:type rdf:resource="#Requirement"/>
+  <concerns rdf:resource="#Bore_03"/>
+  <planeUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-92001</planeUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#below_edge_S3_Bore_03_S3.1">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S3.1"/>
+  <forRequirement rdf:resource="#below_edge_S3_Bore_03"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#below_edge_S3_Bore_03_S3.2">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S3.2"/>
+  <forRequirement rdf:resource="#below_edge_S3_Bore_03"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#below_edge_S3_Bore_03_S3.3">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S3.3"/>
+  <forRequirement rdf:resource="#below_edge_S3_Bore_03"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#below_edge_S3_Bore_03_S3.4">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S3.4"/>
+  <forRequirement rdf:resource="#below_edge_S3_Bore_03"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#below_edge_S3_Bore_03_S3.5">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S3.5"/>
+  <forRequirement rdf:resource="#below_edge_S3_Bore_03"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#below_edge_S3_Bore_04">
+  <rdf:type rdf:resource="#Requirement"/>
+  <concerns rdf:resource="#Bore_04"/>
+  <planeUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-92001</planeUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#below_edge_S3_Bore_04_S3.1">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S3.1"/>
+  <forRequirement rdf:resource="#below_edge_S3_Bore_04"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#below_edge_S3_Bore_04_S3.2">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S3.2"/>
+  <forRequirement rdf:resource="#below_edge_S3_Bore_04"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#below_edge_S3_Bore_04_S3.3">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S3.3"/>
+  <forRequirement rdf:resource="#below_edge_S3_Bore_04"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#below_edge_S3_Bore_04_S3.4">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S3.4"/>
+  <forRequirement rdf:resource="#below_edge_S3_Bore_04"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#below_edge_S3_Bore_04_S3.5">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S3.5"/>
+  <forRequirement rdf:resource="#below_edge_S3_Bore_04"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#below_edge_S3_Bore_05">
+  <rdf:type rdf:resource="#Requirement"/>
+  <concerns rdf:resource="#Bore_05"/>
+  <planeUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-92001</planeUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#below_edge_S3_Bore_05_S3.1">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S3.1"/>
+  <forRequirement rdf:resource="#below_edge_S3_Bore_05"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#below_edge_S3_Bore_05_S3.2">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S3.2"/>
+  <forRequirement rdf:resource="#below_edge_S3_Bore_05"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#below_edge_S3_Bore_05_S3.3">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S3.3"/>
+  <forRequirement rdf:resource="#below_edge_S3_Bore_05"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#below_edge_S3_Bore_05_S3.4">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S3.4"/>
+  <forRequirement rdf:resource="#below_edge_S3_Bore_05"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#below_edge_S3_Bore_05_S3.5">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S3.5"/>
+  <forRequirement rdf:resource="#below_edge_S3_Bore_05"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#below_edge_S4_Bore_01">
+  <rdf:type rdf:resource="#Requirement"/>
+  <concerns rdf:resource="#Bore_01"/>
+  <planeUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-92001</planeUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#below_edge_S4_Bore_01_S4.1">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S4.1"/>
+  <forRequirement rdf:resource="#below_edge_S4_Bore_01"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#below_edge_S4_Bore_01_S4.2">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S4.2"/>
+  <forRequirement rdf:resource="#below_edge_S4_Bore_01"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#below_edge_S4_Bore_01_S4.3">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S4.3"/>
+  <forRequirement rdf:resource="#below_edge_S4_Bore_01"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#below_edge_S4_Bore_01_S4.4">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S4.4"/>
+  <forRequirement rdf:resource="#below_edge_S4_Bore_01"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#below_edge_S4_Bore_02">
+  <rdf:type rdf:resource="#Requirement"/>
+  <concerns rdf:resource="#Bore_02"/>
+  <planeUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-92001</planeUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#below_edge_S4_Bore_02_S4.1">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S4.1"/>
+  <forRequirement rdf:resource="#below_edge_S4_Bore_02"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#below_edge_S4_Bore_02_S4.2">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S4.2"/>
+  <forRequirement rdf:resource="#below_edge_S4_Bore_02"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#below_edge_S4_Bore_02_S4.3">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S4.3"/>
+  <forRequirement rdf:resource="#below_edge_S4_Bore_02"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#below_edge_S4_Bore_02_S4.4">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S4.4"/>
+  <forRequirement rdf:resource="#below_edge_S4_Bore_02"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#below_edge_S4_Bore_03">
+  <rdf:type rdf:resource="#Requirement"/>
+  <concerns rdf:resource="#Bore_03"/>
+  <planeUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-92001</planeUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#below_edge_S4_Bore_03_S4.1">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S4.1"/>
+  <forRequirement rdf:resource="#below_edge_S4_Bore_03"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#below_edge_S4_Bore_03_S4.2">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S4.2"/>
+  <forRequirement rdf:resource="#below_edge_S4_Bore_03"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#below_edge_S4_Bore_03_S4.3">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S4.3"/>
+  <forRequirement rdf:resource="#below_edge_S4_Bore_03"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#below_edge_S4_Bore_03_S4.4">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S4.4"/>
+  <forRequirement rdf:resource="#below_edge_S4_Bore_03"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#below_edge_S4_Bore_04">
+  <rdf:type rdf:resource="#Requirement"/>
+  <concerns rdf:resource="#Bore_04"/>
+  <planeUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-92001</planeUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#below_edge_S4_Bore_04_S4.1">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S4.1"/>
+  <forRequirement rdf:resource="#below_edge_S4_Bore_04"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#below_edge_S4_Bore_04_S4.2">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S4.2"/>
+  <forRequirement rdf:resource="#below_edge_S4_Bore_04"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#below_edge_S4_Bore_04_S4.3">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S4.3"/>
+  <forRequirement rdf:resource="#below_edge_S4_Bore_04"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#below_edge_S4_Bore_04_S4.4">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S4.4"/>
+  <forRequirement rdf:resource="#below_edge_S4_Bore_04"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#below_edge_S4_Bore_05">
+  <rdf:type rdf:resource="#Requirement"/>
+  <concerns rdf:resource="#Bore_05"/>
+  <planeUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-92001</planeUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#below_edge_S4_Bore_05_S4.1">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S4.1"/>
+  <forRequirement rdf:resource="#below_edge_S4_Bore_05"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#below_edge_S4_Bore_05_S4.2">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S4.2"/>
+  <forRequirement rdf:resource="#below_edge_S4_Bore_05"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#below_edge_S4_Bore_05_S4.3">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S4.3"/>
+  <forRequirement rdf:resource="#below_edge_S4_Bore_05"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#below_edge_S4_Bore_05_S4.4">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S4.4"/>
+  <forRequirement rdf:resource="#below_edge_S4_Bore_05"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#bottom_S1_Bore_01">
+  <rdf:type rdf:resource="#Requirement"/>
+  <concerns rdf:resource="#Bore_01"/>
+  <planeUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-125000</planeUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#bottom_S1_Bore_01_S1.1">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S1.1"/>
+  <forRequirement rdf:resource="#bottom_S1_Bore_01"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#bottom_S1_Bore_01_S1.2">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S1.2"/>
+  <forRequirement rdf:resource="#bottom_S1_Bore_01"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#bottom_S1_Bore_02">
+  <rdf:type rdf:resource="#Requirement"/>
+  <concerns rdf:resource="#Bore_02"/>
+  <planeUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-125000</planeUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#bottom_S1_Bore_02_S1.1">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S1.1"/>
+  <forRequirement rdf:resource="#bottom_S1_Bore_02"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#bottom_S1_Bore_02_S1.2">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S1.2"/>
+  <forRequirement rdf:resource="#bottom_S1_Bore_02"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#bottom_S1_Bore_03">
+  <rdf:type rdf:resource="#Requirement"/>
+  <concerns rdf:resource="#Bore_03"/>
+  <planeUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-125000</planeUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#bottom_S1_Bore_03_S1.1">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S1.1"/>
+  <forRequirement rdf:resource="#bottom_S1_Bore_03"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#bottom_S1_Bore_03_S1.2">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S1.2"/>
+  <forRequirement rdf:resource="#bottom_S1_Bore_03"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#bottom_S1_Bore_04">
+  <rdf:type rdf:resource="#Requirement"/>
+  <concerns rdf:resource="#Bore_04"/>
+  <planeUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-125000</planeUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#bottom_S1_Bore_04_S1.1">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S1.1"/>
+  <forRequirement rdf:resource="#bottom_S1_Bore_04"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#bottom_S1_Bore_04_S1.2">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S1.2"/>
+  <forRequirement rdf:resource="#bottom_S1_Bore_04"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#bottom_S1_Bore_05">
+  <rdf:type rdf:resource="#Requirement"/>
+  <concerns rdf:resource="#Bore_05"/>
+  <planeUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-125000</planeUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#bottom_S1_Bore_05_S1.1">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S1.1"/>
+  <forRequirement rdf:resource="#bottom_S1_Bore_05"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#bottom_S1_Bore_05_S1.2">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S1.2"/>
+  <forRequirement rdf:resource="#bottom_S1_Bore_05"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#bottom_S2_Bore_01">
+  <rdf:type rdf:resource="#Requirement"/>
+  <concerns rdf:resource="#Bore_01"/>
+  <planeUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-125000</planeUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#bottom_S2_Bore_01_S2.1">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S2.1"/>
+  <forRequirement rdf:resource="#bottom_S2_Bore_01"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#bottom_S2_Bore_01_S2.2">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S2.2"/>
+  <forRequirement rdf:resource="#bottom_S2_Bore_01"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#bottom_S2_Bore_01_S2.3">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S2.3"/>
+  <forRequirement rdf:resource="#bottom_S2_Bore_01"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#bottom_S2_Bore_02">
+  <rdf:type rdf:resource="#Requirement"/>
+  <concerns rdf:resource="#Bore_02"/>
+  <planeUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-125000</planeUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#bottom_S2_Bore_02_S2.1">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S2.1"/>
+  <forRequirement rdf:resource="#bottom_S2_Bore_02"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#bottom_S2_Bore_02_S2.2">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S2.2"/>
+  <forRequirement rdf:resource="#bottom_S2_Bore_02"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#bottom_S2_Bore_02_S2.3">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S2.3"/>
+  <forRequirement rdf:resource="#bottom_S2_Bore_02"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#bottom_S2_Bore_03">
+  <rdf:type rdf:resource="#Requirement"/>
+  <concerns rdf:resource="#Bore_03"/>
+  <planeUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-125000</planeUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#bottom_S2_Bore_03_S2.1">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S2.1"/>
+  <forRequirement rdf:resource="#bottom_S2_Bore_03"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#bottom_S2_Bore_03_S2.2">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S2.2"/>
+  <forRequirement rdf:resource="#bottom_S2_Bore_03"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#bottom_S2_Bore_03_S2.3">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S2.3"/>
+  <forRequirement rdf:resource="#bottom_S2_Bore_03"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#bottom_S2_Bore_04">
+  <rdf:type rdf:resource="#Requirement"/>
+  <concerns rdf:resource="#Bore_04"/>
+  <planeUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-125000</planeUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#bottom_S2_Bore_04_S2.1">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S2.1"/>
+  <forRequirement rdf:resource="#bottom_S2_Bore_04"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#bottom_S2_Bore_04_S2.2">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S2.2"/>
+  <forRequirement rdf:resource="#bottom_S2_Bore_04"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#bottom_S2_Bore_04_S2.3">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S2.3"/>
+  <forRequirement rdf:resource="#bottom_S2_Bore_04"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#bottom_S2_Bore_05">
+  <rdf:type rdf:resource="#Requirement"/>
+  <concerns rdf:resource="#Bore_05"/>
+  <planeUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-125000</planeUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#bottom_S2_Bore_05_S2.1">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S2.1"/>
+  <forRequirement rdf:resource="#bottom_S2_Bore_05"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#bottom_S2_Bore_05_S2.2">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S2.2"/>
+  <forRequirement rdf:resource="#bottom_S2_Bore_05"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#bottom_S2_Bore_05_S2.3">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S2.3"/>
+  <forRequirement rdf:resource="#bottom_S2_Bore_05"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#bottom_S3_Bore_01">
+  <rdf:type rdf:resource="#Requirement"/>
+  <concerns rdf:resource="#Bore_01"/>
+  <planeUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-125000</planeUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#bottom_S3_Bore_01_S3.1">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S3.1"/>
+  <forRequirement rdf:resource="#bottom_S3_Bore_01"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#bottom_S3_Bore_01_S3.2">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S3.2"/>
+  <forRequirement rdf:resource="#bottom_S3_Bore_01"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#bottom_S3_Bore_01_S3.3">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S3.3"/>
+  <forRequirement rdf:resource="#bottom_S3_Bore_01"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#bottom_S3_Bore_01_S3.4">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S3.4"/>
+  <forRequirement rdf:resource="#bottom_S3_Bore_01"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#bottom_S3_Bore_01_S3.5">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S3.5"/>
+  <forRequirement rdf:resource="#bottom_S3_Bore_01"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#bottom_S3_Bore_02">
+  <rdf:type rdf:resource="#Requirement"/>
+  <concerns rdf:resource="#Bore_02"/>
+  <planeUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-125000</planeUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#bottom_S3_Bore_02_S3.1">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S3.1"/>
+  <forRequirement rdf:resource="#bottom_S3_Bore_02"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#bottom_S3_Bore_02_S3.2">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S3.2"/>
+  <forRequirement rdf:resource="#bottom_S3_Bore_02"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#bottom_S3_Bore_02_S3.3">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S3.3"/>
+  <forRequirement rdf:resource="#bottom_S3_Bore_02"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#bottom_S3_Bore_02_S3.4">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S3.4"/>
+  <forRequirement rdf:resource="#bottom_S3_Bore_02"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#bottom_S3_Bore_02_S3.5">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S3.5"/>
+  <forRequirement rdf:resource="#bottom_S3_Bore_02"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#bottom_S3_Bore_03">
+  <rdf:type rdf:resource="#Requirement"/>
+  <concerns rdf:resource="#Bore_03"/>
+  <planeUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-125000</planeUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#bottom_S3_Bore_03_S3.1">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S3.1"/>
+  <forRequirement rdf:resource="#bottom_S3_Bore_03"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#bottom_S3_Bore_03_S3.2">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S3.2"/>
+  <forRequirement rdf:resource="#bottom_S3_Bore_03"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#bottom_S3_Bore_03_S3.3">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S3.3"/>
+  <forRequirement rdf:resource="#bottom_S3_Bore_03"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#bottom_S3_Bore_03_S3.4">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S3.4"/>
+  <forRequirement rdf:resource="#bottom_S3_Bore_03"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#bottom_S3_Bore_03_S3.5">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S3.5"/>
+  <forRequirement rdf:resource="#bottom_S3_Bore_03"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#bottom_S3_Bore_04">
+  <rdf:type rdf:resource="#Requirement"/>
+  <concerns rdf:resource="#Bore_04"/>
+  <planeUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-125000</planeUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#bottom_S3_Bore_04_S3.1">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S3.1"/>
+  <forRequirement rdf:resource="#bottom_S3_Bore_04"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#bottom_S3_Bore_04_S3.2">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S3.2"/>
+  <forRequirement rdf:resource="#bottom_S3_Bore_04"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#bottom_S3_Bore_04_S3.3">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S3.3"/>
+  <forRequirement rdf:resource="#bottom_S3_Bore_04"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#bottom_S3_Bore_04_S3.4">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S3.4"/>
+  <forRequirement rdf:resource="#bottom_S3_Bore_04"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#bottom_S3_Bore_04_S3.5">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S3.5"/>
+  <forRequirement rdf:resource="#bottom_S3_Bore_04"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#bottom_S3_Bore_05">
+  <rdf:type rdf:resource="#Requirement"/>
+  <concerns rdf:resource="#Bore_05"/>
+  <planeUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-125000</planeUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#bottom_S3_Bore_05_S3.1">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S3.1"/>
+  <forRequirement rdf:resource="#bottom_S3_Bore_05"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#bottom_S3_Bore_05_S3.2">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S3.2"/>
+  <forRequirement rdf:resource="#bottom_S3_Bore_05"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#bottom_S3_Bore_05_S3.3">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S3.3"/>
+  <forRequirement rdf:resource="#bottom_S3_Bore_05"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#bottom_S3_Bore_05_S3.4">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S3.4"/>
+  <forRequirement rdf:resource="#bottom_S3_Bore_05"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#bottom_S3_Bore_05_S3.5">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S3.5"/>
+  <forRequirement rdf:resource="#bottom_S3_Bore_05"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#bottom_S4_Bore_01">
+  <rdf:type rdf:resource="#Requirement"/>
+  <concerns rdf:resource="#Bore_01"/>
+  <planeUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-125000</planeUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#bottom_S4_Bore_01_S4.1">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S4.1"/>
+  <forRequirement rdf:resource="#bottom_S4_Bore_01"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#bottom_S4_Bore_01_S4.2">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S4.2"/>
+  <forRequirement rdf:resource="#bottom_S4_Bore_01"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#bottom_S4_Bore_01_S4.3">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S4.3"/>
+  <forRequirement rdf:resource="#bottom_S4_Bore_01"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#bottom_S4_Bore_01_S4.4">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S4.4"/>
+  <forRequirement rdf:resource="#bottom_S4_Bore_01"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#bottom_S4_Bore_02">
+  <rdf:type rdf:resource="#Requirement"/>
+  <concerns rdf:resource="#Bore_02"/>
+  <planeUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-125000</planeUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#bottom_S4_Bore_02_S4.1">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S4.1"/>
+  <forRequirement rdf:resource="#bottom_S4_Bore_02"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#bottom_S4_Bore_02_S4.2">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S4.2"/>
+  <forRequirement rdf:resource="#bottom_S4_Bore_02"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#bottom_S4_Bore_02_S4.3">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S4.3"/>
+  <forRequirement rdf:resource="#bottom_S4_Bore_02"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#bottom_S4_Bore_02_S4.4">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S4.4"/>
+  <forRequirement rdf:resource="#bottom_S4_Bore_02"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#bottom_S4_Bore_03">
+  <rdf:type rdf:resource="#Requirement"/>
+  <concerns rdf:resource="#Bore_03"/>
+  <planeUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-125000</planeUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#bottom_S4_Bore_03_S4.1">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S4.1"/>
+  <forRequirement rdf:resource="#bottom_S4_Bore_03"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#bottom_S4_Bore_03_S4.2">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S4.2"/>
+  <forRequirement rdf:resource="#bottom_S4_Bore_03"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#bottom_S4_Bore_03_S4.3">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S4.3"/>
+  <forRequirement rdf:resource="#bottom_S4_Bore_03"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#bottom_S4_Bore_03_S4.4">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S4.4"/>
+  <forRequirement rdf:resource="#bottom_S4_Bore_03"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#bottom_S4_Bore_04">
+  <rdf:type rdf:resource="#Requirement"/>
+  <concerns rdf:resource="#Bore_04"/>
+  <planeUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-125000</planeUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#bottom_S4_Bore_04_S4.1">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S4.1"/>
+  <forRequirement rdf:resource="#bottom_S4_Bore_04"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#bottom_S4_Bore_04_S4.2">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S4.2"/>
+  <forRequirement rdf:resource="#bottom_S4_Bore_04"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#bottom_S4_Bore_04_S4.3">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S4.3"/>
+  <forRequirement rdf:resource="#bottom_S4_Bore_04"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#bottom_S4_Bore_04_S4.4">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S4.4"/>
+  <forRequirement rdf:resource="#bottom_S4_Bore_04"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#bottom_S4_Bore_05">
+  <rdf:type rdf:resource="#Requirement"/>
+  <concerns rdf:resource="#Bore_05"/>
+  <planeUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-125000</planeUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#bottom_S4_Bore_05_S4.1">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S4.1"/>
+  <forRequirement rdf:resource="#bottom_S4_Bore_05"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#bottom_S4_Bore_05_S4.2">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S4.2"/>
+  <forRequirement rdf:resource="#bottom_S4_Bore_05"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#bottom_S4_Bore_05_S4.3">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S4.3"/>
+  <forRequirement rdf:resource="#bottom_S4_Bore_05"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#bottom_S4_Bore_05_S4.4">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#report_S4.4"/>
+  <forRequirement rdf:resource="#bottom_S4_Bore_05"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#at_plane_S4_Bore_01">
+  <rdf:type rdf:resource="#Requirement"/>
+  <concerns rdf:resource="#Bore_01"/>
+  <planeUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-110000</planeUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#at_plane_S4.1">
+  <rdf:type rdf:resource="#Lateral"/>
+  <minZUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-1000</minZUm>
+  <diameterUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">80000</diameterUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#at_plane_S4_Bore_01_S4.1">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#at_plane_S4.1"/>
+  <forRequirement rdf:resource="#at_plane_S4_Bore_01"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#at_plane_S4.2">
+  <rdf:type rdf:resource="#Lateral"/>
+  <minZUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-110000</minZUm>
+  <diameterUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10000</diameterUm>
+  <allowanceUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</allowanceUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#at_plane_S4_Bore_01_S4.2">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#at_plane_S4.2"/>
+  <forRequirement rdf:resource="#at_plane_S4_Bore_01"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#at_plane_S4.3">
+  <rdf:type rdf:resource="#Lateral"/>
+  <minZUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-92000</minZUm>
+  <diameterUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">40000</diameterUm>
+  <allowanceUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</allowanceUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#at_plane_S4_Bore_01_S4.3">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#at_plane_S4.3"/>
+  <forRequirement rdf:resource="#at_plane_S4_Bore_01"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#at_plane_S4.4">
+  <rdf:type rdf:resource="#Axial"/>
+  <minZUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-127000</minZUm>
+  <diameterUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10000</diameterUm>
+  <allowanceUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</allowanceUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#at_plane_S4_Bore_01_S4.4">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#at_plane_S4.4"/>
+  <forRequirement rdf:resource="#at_plane_S4_Bore_01"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#above_plane_S4_Bore_01">
+  <rdf:type rdf:resource="#Requirement"/>
+  <concerns rdf:resource="#Bore_01"/>
+  <planeUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-110000</planeUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#above_plane_S4.1">
+  <rdf:type rdf:resource="#Lateral"/>
+  <minZUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-1000</minZUm>
+  <diameterUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">80000</diameterUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#above_plane_S4_Bore_01_S4.1">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#above_plane_S4.1"/>
+  <forRequirement rdf:resource="#above_plane_S4_Bore_01"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#above_plane_S4.2">
+  <rdf:type rdf:resource="#Lateral"/>
+  <minZUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-109999</minZUm>
+  <diameterUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10000</diameterUm>
+  <allowanceUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</allowanceUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#above_plane_S4_Bore_01_S4.2">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#above_plane_S4.2"/>
+  <forRequirement rdf:resource="#above_plane_S4_Bore_01"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#above_plane_S4.3">
+  <rdf:type rdf:resource="#Lateral"/>
+  <minZUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-92000</minZUm>
+  <diameterUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">40000</diameterUm>
+  <allowanceUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</allowanceUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#above_plane_S4_Bore_01_S4.3">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#above_plane_S4.3"/>
+  <forRequirement rdf:resource="#above_plane_S4_Bore_01"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#above_plane_S4.4">
+  <rdf:type rdf:resource="#Axial"/>
+  <minZUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-127000</minZUm>
+  <diameterUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10000</diameterUm>
+  <allowanceUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</allowanceUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#above_plane_S4_Bore_01_S4.4">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#above_plane_S4.4"/>
+  <forRequirement rdf:resource="#above_plane_S4_Bore_01"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#missing_depth_S4_Bore_01">
+  <rdf:type rdf:resource="#Requirement"/>
+  <concerns rdf:resource="#Bore_01"/>
+  <planeUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-110000</planeUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#missing_depth_S4.1">
+  <rdf:type rdf:resource="#Lateral"/>
+  <minZUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-1000</minZUm>
+  <diameterUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">80000</diameterUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#missing_depth_S4_Bore_01_S4.1">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#missing_depth_S4.1"/>
+  <forRequirement rdf:resource="#missing_depth_S4_Bore_01"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#missing_depth_S4.2">
+  <rdf:type rdf:resource="#Lateral"/>
+  <diameterUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10000</diameterUm>
+  <allowanceUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</allowanceUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#missing_depth_S4_Bore_01_S4.2">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#missing_depth_S4.2"/>
+  <forRequirement rdf:resource="#missing_depth_S4_Bore_01"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#missing_depth_S4.3">
+  <rdf:type rdf:resource="#Lateral"/>
+  <minZUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-92000</minZUm>
+  <diameterUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">40000</diameterUm>
+  <allowanceUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</allowanceUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#missing_depth_S4_Bore_01_S4.3">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#missing_depth_S4.3"/>
+  <forRequirement rdf:resource="#missing_depth_S4_Bore_01"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#missing_depth_S4.4">
+  <rdf:type rdf:resource="#Axial"/>
+  <minZUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-127000</minZUm>
+  <diameterUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10000</diameterUm>
+  <allowanceUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</allowanceUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#missing_depth_S4_Bore_01_S4.4">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#missing_depth_S4.4"/>
+  <forRequirement rdf:resource="#missing_depth_S4_Bore_01"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#missing_allowance_S1_Bore_01">
+  <rdf:type rdf:resource="#Requirement"/>
+  <concerns rdf:resource="#Bore_01"/>
+  <planeUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-110000</planeUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#missing_allowance_S1.1">
+  <rdf:type rdf:resource="#Lateral"/>
+  <minZUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-126500</minZUm>
+  <diameterUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">40000</diameterUm>
+  <allowanceUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">500</allowanceUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#missing_allowance_S1_Bore_01_S1.1">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#missing_allowance_S1.1"/>
+  <forRequirement rdf:resource="#missing_allowance_S1_Bore_01"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#missing_allowance_S1.2">
+  <rdf:type rdf:resource="#Lateral"/>
+  <minZUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-126500</minZUm>
+  <diameterUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10000</diameterUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#missing_allowance_S1_Bore_01_S1.2">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#missing_allowance_S1.2"/>
+  <forRequirement rdf:resource="#missing_allowance_S1_Bore_01"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#match_axial_S4_Bore_01">
+  <rdf:type rdf:resource="#Requirement"/>
+  <concerns rdf:resource="#Bore_01"/>
+  <planeUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-110000</planeUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#match_axial_S4.1">
+  <rdf:type rdf:resource="#Lateral"/>
+  <minZUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-1000</minZUm>
+  <diameterUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">80000</diameterUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#match_axial_S4_Bore_01_S4.1">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#match_axial_S4.1"/>
+  <forRequirement rdf:resource="#match_axial_S4_Bore_01"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#match_axial_S4.2">
+  <rdf:type rdf:resource="#Lateral"/>
+  <minZUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-92000</minZUm>
+  <diameterUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10000</diameterUm>
+  <allowanceUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</allowanceUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#match_axial_S4_Bore_01_S4.2">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#match_axial_S4.2"/>
+  <forRequirement rdf:resource="#match_axial_S4_Bore_01"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#match_axial_S4.3">
+  <rdf:type rdf:resource="#Lateral"/>
+  <minZUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-92000</minZUm>
+  <diameterUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">40000</diameterUm>
+  <allowanceUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</allowanceUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#match_axial_S4_Bore_01_S4.3">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#match_axial_S4.3"/>
+  <forRequirement rdf:resource="#match_axial_S4_Bore_01"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#match_axial_S4.4">
+  <rdf:type rdf:resource="#Axial"/>
+  <minZUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-127000</minZUm>
+  <diameterUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">17500</diameterUm>
+  <allowanceUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</allowanceUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#match_axial_S4_Bore_01_S4.4">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#match_axial_S4.4"/>
+  <forRequirement rdf:resource="#match_axial_S4_Bore_01"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#missing_diameter_S2_Bore_01">
+  <rdf:type rdf:resource="#Requirement"/>
+  <concerns rdf:resource="#Bore_01"/>
+  <planeUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-110000</planeUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#missing_diameter_S2.1">
+  <rdf:type rdf:resource="#Lateral"/>
+  <minZUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-126500</minZUm>
+  <allowanceUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">500</allowanceUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#missing_diameter_S2_Bore_01_S2.1">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#missing_diameter_S2.1"/>
+  <forRequirement rdf:resource="#missing_diameter_S2_Bore_01"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#missing_diameter_S2.2">
+  <rdf:type rdf:resource="#Axial"/>
+  <minZUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-127000</minZUm>
+  <diameterUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10000</diameterUm>
+  <allowanceUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</allowanceUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#missing_diameter_S2_Bore_01_S2.2">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#missing_diameter_S2.2"/>
+  <forRequirement rdf:resource="#missing_diameter_S2_Bore_01"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#missing_diameter_S2.3">
+  <rdf:type rdf:resource="#Lateral"/>
+  <minZUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-92000</minZUm>
+  <diameterUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10000</diameterUm>
+  <allowanceUm rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</allowanceUm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#missing_diameter_S2_Bore_01_S2.3">
+  <rdf:type rdf:resource="#Trial"/>
+  <checks rdf:resource="#missing_diameter_S2.3"/>
+  <forRequirement rdf:resource="#missing_diameter_S2_Bore_01"/>
+</owl:NamedIndividual>
+
+<swrl:Variable rdf:about="urn:swrl#x"/>
+
+<swrl:Variable rdf:about="urn:swrl#a"/>
+
+<swrl:Variable rdf:about="urn:swrl#r"/>
+
+<swrl:Variable rdf:about="urn:swrl#z"/>
+
+<swrl:Variable rdf:about="urn:swrl#p"/>
+
+<swrl:Variable rdf:about="urn:swrl#h"/>
+
+<swrl:Variable rdf:about="urn:swrl#b"/>
+
+<swrl:Variable rdf:about="urn:swrl#d"/>
+
+<swrl:Variable rdf:about="urn:swrl#s"/>
+
+
+</rdf:RDF>

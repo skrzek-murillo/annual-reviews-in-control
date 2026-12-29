@@ -1,0 +1,6 @@
+pitch_mm,origins,evaluations,largest_error_sound_pct,smallest_error_faulty_pct,agree_below_0p1_pct,agree_up_to_0p3_pct,faulty_accepted_0p1_pct,plans_unclear_0p1_pct
+0.125,256,15360,0.1382,0.8054,15358,15360,0,2
+0.125,16,960,0.0553,0.8064,960,960,0,0
+0.1,16,960,0.0884,0.8063,960,960,0,0
+0.05,16,960,0.0619,0.8063,960,960,0,0
+0.025,16,960,0.0431,0.8072,960,960,0,0

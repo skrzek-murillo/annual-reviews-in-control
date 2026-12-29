@@ -1,0 +1,425 @@
+{
+ "budget": 3,
+ "events": {
+  "propose": {
+   "controllable": true,
+   "observable": true
+  },
+  "execute": {
+   "controllable": true,
+   "observable": true
+  },
+  "compare": {
+   "controllable": true,
+   "observable": true
+  },
+  "edit": {
+   "controllable": true,
+   "observable": true
+  },
+  "restart": {
+   "controllable": true,
+   "observable": true
+  },
+  "refer": {
+   "controllable": true,
+   "observable": true
+  },
+  "release": {
+   "controllable": true,
+   "observable": true
+  },
+  "pass": {
+   "controllable": false,
+   "observable": true
+  },
+  "conflict": {
+   "controllable": false,
+   "observable": true
+  },
+  "missing": {
+   "controllable": false,
+   "observable": true
+  },
+  "finish": {
+   "controllable": false,
+   "observable": false
+  },
+  "short": {
+   "controllable": false,
+   "observable": false
+  },
+  "over": {
+   "controllable": false,
+   "observable": false
+  },
+  "match": {
+   "controllable": false,
+   "observable": true
+  },
+  "excess": {
+   "controllable": false,
+   "observable": true
+  },
+  "loss": {
+   "controllable": false,
+   "observable": true
+  },
+  "unclear": {
+   "controllable": false,
+   "observable": true
+  },
+  "change": {
+   "controllable": false,
+   "observable": true
+  },
+  "supply": {
+   "controllable": false,
+   "observable": true
+  }
+ },
+ "screen": {
+  "plant_states": 75,
+  "plant_transitions": 180,
+  "legal_states": 140,
+  "legal_nonblocking": true,
+  "uncontrollable_violations": 0,
+  "supervisor_states": 140,
+  "iterations": 1,
+  "supervisor_transitions": 314,
+  "observability_conflict": {
+   "event": "release",
+   "enabled_after": [
+    "propose",
+    "pass",
+    "execute",
+    "finish"
+   ],
+   "disabled_after": [
+    "propose",
+    "pass",
+    "execute",
+    "short"
+   ]
+  },
+  "safe_partial_observation": {
+   "estimates": 70,
+   "closed_loop_states": 173,
+   "nonblocking": true,
+   "stock_states_released": []
+  },
+  "counting_hidden_failures": {
+   "estimates": 260,
+   "closed_loop_states": 1140,
+   "nonblocking": true,
+   "stock_states_released": []
+  }
+ },
+ "exact": {
+  "plant_states": 75,
+  "plant_transitions": 180,
+  "legal_states": 140,
+  "legal_nonblocking": true,
+  "uncontrollable_violations": 0,
+  "supervisor_states": 140,
+  "iterations": 1,
+  "supervisor_transitions": 314,
+  "observability_conflict": {
+   "event": "release",
+   "enabled_after": [
+    "propose",
+    "pass",
+    "execute",
+    "finish"
+   ],
+   "disabled_after": [
+    "propose",
+    "pass",
+    "execute",
+    "short"
+   ]
+  },
+  "safe_partial_observation": {
+   "estimates": 176,
+   "closed_loop_states": 287,
+   "nonblocking": true,
+   "stock_states_released": [
+    "F"
+   ]
+  }
+ },
+ "tolerant": {
+  "plant_states": 79,
+  "plant_transitions": 194,
+  "legal_states": 152,
+  "legal_nonblocking": true,
+  "uncontrollable_violations": 0,
+  "supervisor_states": 152,
+  "iterations": 1,
+  "supervisor_transitions": 352,
+  "observability_conflict": {
+   "event": "release",
+   "enabled_after": [
+    "propose",
+    "pass",
+    "execute",
+    "finish"
+   ],
+   "disabled_after": [
+    "propose",
+    "pass",
+    "execute",
+    "short"
+   ]
+  },
+  "safe_partial_observation": {
+   "estimates": 152,
+   "closed_loop_states": 275,
+   "nonblocking": true,
+   "stock_states_released": []
+  }
+ },
+ "guarded": {
+  "plant_states": 87,
+  "plant_transitions": 222,
+  "legal_states": 171,
+  "legal_nonblocking": true,
+  "uncontrollable_violations": 0,
+  "supervisor_states": 171,
+  "iterations": 1,
+  "supervisor_transitions": 417,
+  "observability_conflict": {
+   "event": "release",
+   "enabled_after": [
+    "propose",
+    "pass",
+    "execute",
+    "finish"
+   ],
+   "disabled_after": [
+    "propose",
+    "pass",
+    "execute",
+    "short"
+   ]
+  },
+  "safe_partial_observation": {
+   "estimates": 219,
+   "closed_loop_states": 357,
+   "nonblocking": true,
+   "stock_states_released": [
+    "F"
+   ]
+  }
+ },
+ "no_referral": {
+  "plant_states": 60,
+  "plant_transitions": 141,
+  "legal_states": 92,
+  "legal_nonblocking": false,
+  "uncontrollable_violations": 0,
+  "supervisor_states": 89,
+  "iterations": 2,
+  "supervisor_transitions": 199,
+  "observability_conflict": {
+   "event": "release",
+   "enabled_after": [
+    "propose",
+    "pass",
+    "execute",
+    "finish"
+   ],
+   "disabled_after": [
+    "propose",
+    "pass",
+    "execute",
+    "short"
+   ]
+  },
+  "safe_partial_observation": {
+   "estimates": 106,
+   "closed_loop_states": 178,
+   "nonblocking": false,
+   "stock_states_released": [
+    "F"
+   ]
+  }
+ },
+ "no_restart": {
+  "plant_states": 75,
+  "plant_transitions": 168,
+  "legal_states": 140,
+  "legal_nonblocking": true,
+  "uncontrollable_violations": 0,
+  "supervisor_states": 140,
+  "iterations": 1,
+  "supervisor_transitions": 296,
+  "observability_conflict": {
+   "event": "release",
+   "enabled_after": [
+    "propose",
+    "pass",
+    "execute",
+    "finish"
+   ],
+   "disabled_after": [
+    "propose",
+    "pass",
+    "execute",
+    "short"
+   ]
+  },
+  "safe_partial_observation": {
+   "estimates": 176,
+   "closed_loop_states": 287,
+   "nonblocking": true,
+   "stock_states_released": [
+    "F"
+   ]
+  }
+ },
+ "no_screen_result": {
+  "plant_states": 75,
+  "plant_transitions": 180,
+  "legal_states": 140,
+  "legal_nonblocking": true,
+  "uncontrollable_violations": 0,
+  "supervisor_states": 140,
+  "iterations": 1,
+  "supervisor_transitions": 314,
+  "observability_conflict": {
+   "event": "execute",
+   "enabled_after": [
+    "propose",
+    "pass"
+   ],
+   "disabled_after": [
+    "propose",
+    "conflict"
+   ]
+  },
+  "safe_partial_observation": {
+   "estimates": 4,
+   "closed_loop_states": 9,
+   "nonblocking": true,
+   "stock_states_released": []
+  },
+  "counting_hidden_failures": {
+   "estimates": 14,
+   "closed_loop_states": 62,
+   "nonblocking": true,
+   "stock_states_released": []
+  }
+ },
+ "no_comparison": {
+  "safe_partial_observation": {
+   "estimates": 61,
+   "closed_loop_states": 128,
+   "nonblocking": true,
+   "stock_states_released": []
+  }
+ },
+ "termination": {
+  "exact": {
+   "None": {
+    "finite": false,
+    "cycle": [
+     "compare",
+     "match"
+    ]
+   },
+   "2": {
+    "finite": true,
+    "longest_run": 11,
+    "every_run_ends_marked": true
+   },
+   "4": {
+    "finite": true,
+    "longest_run": 21,
+    "every_run_ends_marked": true
+   },
+   "6": {
+    "finite": true,
+    "longest_run": 31,
+    "every_run_ends_marked": true
+   },
+   "8": {
+    "finite": true,
+    "longest_run": 41,
+    "every_run_ends_marked": true
+   }
+  },
+  "guarded": {
+   "None": {
+    "finite": false,
+    "cycle": [
+     "compare",
+     "match"
+    ]
+   },
+   "2": {
+    "finite": true,
+    "longest_run": 11,
+    "every_run_ends_marked": true
+   },
+   "4": {
+    "finite": true,
+    "longest_run": 21,
+    "every_run_ends_marked": true
+   },
+   "6": {
+    "finite": true,
+    "longest_run": 31,
+    "every_run_ends_marked": true
+   },
+   "8": {
+    "finite": true,
+    "longest_run": 41,
+    "every_run_ends_marked": true
+   }
+  }
+ },
+ "hidden_branches": {
+  "finish": {
+   "initial_state": [
+    "idle",
+    "U",
+    "none"
+   ],
+   "after_cut": {
+    "observed": [
+     "propose",
+     "pass",
+     "execute"
+    ],
+    "stock": "F",
+    "release_allowed_by_E3": true
+   },
+   "comparison": "match",
+   "release_after_comparison": true
+  },
+  "over": {
+   "initial_state": [
+    "idle",
+    "U",
+    "none"
+   ],
+   "after_cut": {
+    "observed": [
+     "propose",
+     "pass",
+     "execute"
+    ],
+    "stock": "L",
+    "release_allowed_by_E3": false
+   },
+   "comparison": "loss",
+   "release_after_comparison": false
+  }
+ },
+ "execute_permitted_for_incoming_stock": {
+  "U": true,
+  "L": false,
+  "U+L": false
+ }
+}

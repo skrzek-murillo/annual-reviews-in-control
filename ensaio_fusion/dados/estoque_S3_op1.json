@@ -1,0 +1,38 @@
+[
+ {
+  "route": "S3",
+  "revised_op": 1,
+  "later_op": 2,
+  "strategy": "morphed_spiral",
+  "input_stock_change_cm3": 2.67,
+  "flag_after_edit": true,
+  "flag_after_regeneration": true
+ },
+ {
+  "route": "S3",
+  "revised_op": 1,
+  "later_op": 3,
+  "strategy": "drill",
+  "input_stock_change_cm3": 0.046,
+  "flag_after_edit": true,
+  "flag_after_regeneration": true
+ },
+ {
+  "route": "S3",
+  "revised_op": 1,
+  "later_op": 4,
+  "strategy": "circular",
+  "input_stock_change_cm3": 0.046,
+  "flag_after_edit": true,
+  "flag_after_regeneration": true
+ },
+ {
+  "route": "S3",
+  "revised_op": 1,
+  "later_op": 5,
+  "strategy": "adaptive",
+  "input_stock_change_cm3": 0.046,
+  "flag_after_edit": true,
+  "flag_after_regeneration": false
+ }
+]

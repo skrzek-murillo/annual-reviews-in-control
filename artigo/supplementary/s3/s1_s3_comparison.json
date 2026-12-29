@@ -1,0 +1,22 @@
+{
+ "Bore_01": {
+  "symmetric_difference_mm2": 3.621930001553811e-06,
+  "boundary_distance_mm": 1.089569049216469e-06
+ },
+ "Bore_02": {
+  "symmetric_difference_mm2": 61.12114759466317,
+  "boundary_distance_mm": 0.7712301306388964
+ },
+ "Bore_03": {
+  "symmetric_difference_mm2": 4.044256497012924e-06,
+  "boundary_distance_mm": 8.850780490584992e-07
+ },
+ "Bore_04": {
+  "symmetric_difference_mm2": 7.35596749870183e-06,
+  "boundary_distance_mm": 1.058326598457321e-06
+ },
+ "Bore_05": {
+  "symmetric_difference_mm2": 61.13380848480983,
+  "boundary_distance_mm": 0.7712277038347967
+ }
+}

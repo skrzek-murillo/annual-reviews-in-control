@@ -1,0 +1,89 @@
+key,study,code,mark,location,passage,reason,evidence
+nassehi2006,Nassehi et al. (2006),V,partial,"Secs. 4.1, 4.2",illustrates the part as simulated within the,"Partial: two parts were simulated and machined, no comparison with the design is reported",located
+azab2007,Azab and ElMaraghy (2007),A,explicit,"Sec. 3, steps 2 and 3",Compare the new part with the composite part to identify new and missing features,"The change is traced to features, and their fragments of the plan are removed or added",located
+azab2007,Azab and ElMaraghy (2007),D,explicit,"Secs. 4.1, 4.2",The first term represents the penalty for violating precedence constraints,Positions that violate precedence receive a prohibitive penalty,located
+maq2008,Ma et al. (2008),A,explicit,Sec. 6,uses its dependency network to find out the affected features,Affected features are identified from recorded dependencies,located
+maq2008,Ma et al. (2008),D,explicit,"Sec. 5, Check_Local","If the related variable is a driving variable, then Abandon()",A stated condition stops the change,located
+maq2008,Ma et al. (2008),C,explicit,"Sec. 5, Check_Local","If no alternative value satisfies the constraint, then Abandon()",The change is retracted to backup values,located
+wangchange2013,Wang et al. (2013),A,explicit,Sec. 5.1,Both hole1 and the multi-layer pocket features need update their tool paths,Affected features are identified after a change,located
+bergagard2013,Bergag{\aa}rd and Fabian (2013),S,partial,Sec. 1,physical states in the manufacturing system that are easily accessible,"Partial: state of the cell, not of a workpiece",located
+bergagard2013,Bergag{\aa}rd and Fabian (2013),A,partial,Sec. 1,an error can only occur when one or more of the resources are used,"Partial: errors are tied to active operations, not diagnosed",located
+bergagard2013,Bergag{\aa}rd and Fabian (2013),D,explicit,Sec. 1,may be reexecuted as long as the succeeding refinement operation has not been started,A condition governs re-execution,located
+bergagard2013,Bergag{\aa}rd and Fabian (2013),C,explicit,Sec. 1,"First, the operator selects a restart state from the precalculated ones",Restart states are defined after an error,located
+bergagard2013,Bergag{\aa}rd and Fabian (2013),F,explicit,Sec. 2.1,The supervisor is both non-blocking and controllable,Synthesis result,located
+danjou2017,Danjou et al. (2017),A,partial,"Secs. 4.4, 5.1",performed by using a text/syntax comparator which can highlight the,"Partial: changed program lines are found, their cause is left to the programmer",located
+danjou2017,Danjou et al. (2017),D,partial,Sec. 4.4,"Before using the extracted information, the correspondences have to be validated","Partial: a program is kept as In-Process until validated, but after it has been run",located
+danjou2017,Danjou et al. (2017),V,partial,"Secs. 5.1, 5.3",The CNC machine is replaced by the NC Simul Machine 9 tool,"Partial: programs are compared as text and run in a simulator, no geometry is compared",located
+danjou2017,Danjou et al. (2017),C,partial,Sec. 4.4,the CAM programmer must investigate on the,"Partial: a modified program returns to the programmer, the outcome of a refusal is not stated",located
+liuli2019,Liu and Li (2019),S,explicit,"Secs. 4.1.1, 4.1.2",will be calculated and output for planning latter MStes,The surface left by one step is computed and used to define the features of the next,located
+liuli2019,Liu and Li (2019),A,partial,Sec. 4.1.4,will check whether the current MStes need to be re-planned,"Partial: steps affected by a resource change are found, geometric errors are not traced",located
+liuli2019,Liu and Li (2019),C,partial,Sec. 4.2,will be re-planned for the un-machined surface region,"Partial: an interrupted step is stopped and the rest replanned, no check rejects a proposal",located
+leewc2019,Lee et al. (2019),S,explicit,Sec. 2.4,The on-machine measurement was made on the semi-finishing surfaces,The finishing path is computed from the probed semi-finished surface,located
+leewc2019,Lee et al. (2019),A,partial,Sec. 1,The linear positioning errors are usually caused by the backlash of the ball screws,"Partial: causes are discussed, not identified per departure",located
+leewc2019,Lee et al. (2019),V,explicit,Sec. 2.4,the distance from the actual measurement point after finishing machining to point PP,Measured surface compared with the design,located
+wu2021,Wu et al. (2021),D,explicit,Sec. 4.2,"A mask is needed to prohibit the already selected, precedence con","Action mask, with tolerance constraints in Sec. 3.4",located
+wu2021,Wu et al. (2021),C,partial,Sec. 3.4,then the current process plan is thought to be infeasible and a rather large penalty cost is added,"Partial: a penalty in training, no rule in use",located
+dahl2021,Dahl et al. (2021),S,partial,Sec. 4.1,"keeps track of the current state of all resource states, decision variables","Partial: resource and product state, no geometry",located
+dahl2021,Dahl et al. (2021),A,explicit,Sec. 4.4,the operation that posted the goal is identified,The failed operation is identified,located
+dahl2021,Dahl et al. (2021),D,explicit,Sec. 6.1,Since all transitions of a resource are guarded on whether the resource is available,Guards withhold transitions,located
+dahl2021,Dahl et al. (2021),C,explicit,Sec. 6.2,The default behavior in SP is to replan once the current goal,Replanning rule after a failure,located
+dahl2021,Dahl et al. (2021),F,explicit,Sec. 4.2,SP uses the model checker nuXmv,Plans are found by model checking,located
+xin2022,Xin et al. (2022),S,partial,Sec. 4.1,it can timely adjust the processing allowance and cutting parameters of the predetermined process,"Partial: workshop data adjust the plan, stock geometry is not described",located
+xin2022,Xin et al. (2022),A,partial,Sec. 5.2,the cutting boundary and surface of the part will be burnt and damaged,Partial: a defect is linked to one process in the case,located
+xin2022,Xin et al. (2022),V,partial,Sec. 5.2,were compared with the actual processing results,"Partial: simulated and actual results compared, not a full geometric check",located
+xin2022,Xin et al. (2022),C,partial,Sec. 4.1,the MES system feeds back the DT data to the DTPP system,"Partial: feedback to modify the route, no rejection rule",located
+zhao2022,Zhao et al. (2022),S,explicit,"Methods, State",the state of reinforcement learning is a combination of,Deformation force and position of the blank form the state,located
+zhao2022,Zhao et al. (2022),V,partial,"Results, Comparative verification",The machining deformation of each testing sample was defined as the maximum absolute value,"Partial: deformation at four points, in simulation only",located
+denkena2023,Denkena et al. (2023),S,partial,Sec. 4.1,"Finally, the material is divided into aluminum and steel","Partial: material boundary of the blank, not its changing geometry",located
+gllm2025,Abdelaal et al. (2025),D,explicit,Sec. 2,"passes both validation stages, it proceeds to the Postprocessing step",Syntax and safety checks precede acceptance,located
+gllm2025,Abdelaal et al. (2025),V,partial,Sec. 4.2,"we leverage the Hausdorff distance, a well-established metric","Partial: compares paths, not the machined geometry",located
+gllm2025,Abdelaal et al. (2025),C,partial,Sec. 4,or a predetermined maximum number of iterations is reached,"Partial: regeneration up to a limit, no stated exit",located
+vinetti2025,Vinetti and Fabian (2025),D,explicit,Sec. IV,Task C cannot start if task D is done,Constraints disable operations,located
+vinetti2025,Vinetti and Fabian (2025),F,explicit,Sec. III-B,yielding the least restrictive supervisor that ensures both controllability and nonblocking behavior,Supervisor synthesis,located
+caas2025,Zhang et al. (2025),A,partial,Sec. 6,"in the redundant part of the tool path, the tool did not mill the part","Partial: found by the authors, not by a rule",located
+caas2025,Zhang et al. (2025),D,explicit,"Sec. 4.1, Eqs. 8 to 16",constraints for the optimization algorithm are established,"Limits on force, power, torque and roughness exclude parameter sets",located
+caas2025,Zhang et al. (2025),V,partial,Sec. 5,to ensure that the set constraint conditions were met,"Partial: roughness was inspected after machining, dimensions were not",located
+heide2025,Heide et al. (2025),S,explicit,Sec. 2.2,The workpiece geometry is represented as a multi-dexel model,Updated workpiece model used online,located
+heide2025,Heide et al. (2025),A,partial,Sec. 2.3,This effect arises because the TCP advances only minimally between steps,"Partial: causes discussed, no rule",located
+heide2025,Heide et al. (2025),D,partial,Sec. 3.1,"Once the deviation exceeded the monitoring threshold, the DTS triggered an automatic machine halt","Partial: acts during the cut, not before a proposal",located
+heide2025,Heide et al. (2025),V,explicit,Sec. 4,reduced the predicted form error from 0.05 mm to <0.03 mm,Predicted form error compared with a limit,located
+heide2025,Heide et al. (2025),C,partial,Sec. 3.2,automatically reduced the feed rate override to 50%,"Partial: halt or slower feed, no rule for resuming",located
+khanmap2026,Khan et al. (2026a),D,explicit,Sec. IV-C,a candidate correspondence is retained only if Sij >= theta_cand,Score threshold withholds matches,located
+khanmap2026,Khan et al. (2026a),C,explicit,Sec. IV-F,All unresolved or low-confidence cases are flagged for post-fusion HITL review,Rejection leads to human review,located
+arch_kg4cut2026,Olarte Martinez et al. (2026),D,explicit,"App. A, Axiom 8",A SolidEndTool is valid if its corner radius fits geometry,Axioms restrict which tools are valid,located
+arch_kg4cut2026,Olarte Martinez et al. (2026),V,partial,Expert evaluation,KG4CUT increased effective outcomes in Case 1 from 66.7% to 81.0%,"Partial: experts judged the tools, no geometry compared",located
+lee2026,Lee (2026),S,explicit,"Sec. 4.4.2 (G01), v3 Eq. 8",transitioning traversed Stock to Empty,Each linear move updates the symbolic stock; conditions of later moves use it,located
+lee2026,Lee (2026),A,partial,"Sec. 4.4.1 (G00), v3 Eq. 7",overlaps with Cenv or Cstock triggers a deterministic Spatial Data Race,"Partial: a conflict region is returned, not a responsible operation",located
+lee2026,Lee (2026),D,explicit,"Fig. 2, step 5",terminates only upon a successful formal proof of spatial disjointness,Program withheld until the proof succeeds,located
+lee2026,Lee (2026),C,partial,Sec. 3.4.2,"repeating the generative cycle until a formally verified, correct-by-construction toolpath is achieved",Partial: regeneration without a stated limit or exit,located
+lee2026,Lee (2026),F,explicit,Sec. 5.3,outputting a formal proof of safety,"Proof concerns collision freedom, not conformity with the target part",located
+hoang2026,Hoang et al. (2026),S,partial,Sec. 5,The inspection scans provide the ground-truth geometric error signal,"Partial: scan of the finished blade, not an intermediate stock",located
+hoang2026,Hoang et al. (2026),A,explicit,Sec. 4.2,consistently highlights the blade tip and leading edge as regions of maximum deflection,Error region linked to deflection,located
+hoang2026,Hoang et al. (2026),D,explicit,Sec. 3.5,where compensation should be conservative or escalated,Low confidence withholds a recommendation,located
+hoang2026,Hoang et al. (2026),V,explicit,Sec. 4.2,we observed strong topological alignment between the simulated and measured error distributions,Simulated and measured errors compared,located
+hoang2026,Hoang et al. (2026),C,explicit,Sec. 3.4,"If dt = escalate, the system returns a structured report","Accept, revise or escalate within a budget",located
+cncgen2026,Zhou et al. (2026),S,explicit,Abstract,updating a compact machining state to guide subsequent predictions,Generation is conditioned on the current stock,located
+cncgen2026,Zhou et al. (2026),D,partial,App. B.4.3,"(risk label for candidates, paraphrased)","Partial: candidates are labelled, not withheld",located
+cncgen2026,Zhou et al. (2026),V,explicit,Sec. 3.2,Material-removal verification compares the resulting stock with the target geometry,Stock compared with target,located
+millbill2026,Savrasov et al. (2026),S,explicit,Sec. 3.2,Each later setup is planned on the stock that the earlier setups actually leave,Stock carried between setups,located
+millbill2026,Savrasov et al. (2026),A,explicit,Sec. 3.5,to the last operation that cut there,Error regions are assigned to a feature and an operation,located
+millbill2026,Savrasov et al. (2026),D,partial,Sec. 3.3,accepted if it has no more critical violations than the reference,"Partial: the sequence is screened, not each operation",located
+millbill2026,Savrasov et al. (2026),V,explicit,Sec. 3.5,Each point is probed along its normal at the distances,Deviation from the target sampled,located
+millbill2026,Savrasov et al. (2026),C,partial,Sec. 3.6,"The plan is rebuilt and re-verified, for at most three builds","Partial: limit stated, outcome after the last build not described",located
+verifycam2026,Hong and Lee (2026),S,explicit,Sec. 3.1,the current world-frame stock S_t and its residuals,Each candidate is previewed on the current stock,located
+verifycam2026,Hong and Lee (2026),A,partial,Sec. 3.2,report each violation with its tool-path segment and colliding component,"Partial: located within the candidate under test, not traced to an earlier operation",located
+verifycam2026,Hong and Lee (2026),D,partial,Sec. 3.2,"A preview passes when parsing, workspace, flute-depth reach, and gouge checks pass","Partial: conditions are applied to a simulated preview, and an earlier check is not described",located
+verifycam2026,Hong and Lee (2026),V,explicit,Sec. 4.3,"holder contact with the current stock and vise, which no geometric metric sees",Geometric comparison plus machine simulation,located
+verifycam2026,Hong and Lee (2026),C,explicit,Sec. 3.2,A revised candidate re-enters both checks,Rejected candidates leave the stock unchanged and are revised,located
+campean2026,Campean and Pop (2026),A,partial,Sec. 4.2,It can be observed that the pocketing operations were eliminated,"Partial: found by the authors, not by a rule",located
+campean2026,Campean and Pop (2026),V,explicit,Sec. 4.2,the machined part will certainly not correspond to the 2D drawing,Simulated part compared with the drawing,located
+dai2026,Dai et al. (2026),D,partial,Sec. 2.2,ensuring that process constraints are automatically satisfied during planning,"Partial: claimed, no explicit withholding rule found",located
+langula2026,Langula and Brosius (2026),S,explicit,"Sec. 3.2, Eq. 4",The workpiece state after k executed operations is therefore defined as,"State holds volume, surfaces and completed features",located
+langula2026,Langula and Brosius (2026),A,partial,"Sec. 3.3, Eq. 7",indicating that fj must be completed before fi becomes geometrically accessible,Partial: inaccessibility linked to a feature,located
+langula2026,Langula and Brosius (2026),D,explicit,"Sec. 3.4.4, Eq. 25",Candidates for which the clearance region intersects the occupied workpiece volume are discarded,Geometric condition applied before selection,located
+langula2026,Langula and Brosius (2026),V,partial,"Sec. 3.4.4, Eqs. 25-26","(clearance volume and current volume must not intersect, paraphrased)","Partial: clearance only, no comparison of the result with the target",located
+langula2026,Langula and Brosius (2026),C,partial,Sec. 3.4.4,(as in D),"Partial: discarded, no further rule",located
+wangrz2026,Wang et al. (2026),D,explicit,Sec. 3.2.2,invalid actions are filtered out before the agent performs sampling,Action mask,located
+wangrz2026,Wang et al. (2026),C,partial,Sec. 3.2.4,a negative reward is administered to discourage unproductive exploration,"Partial: a penalty in training, no rule in use",located
+zhangwx2026,Zhang and Wang (2026),S,explicit,Abstract; Sec. 2.1,Line laser scanning is then conducted over the planned area,Path built from the scanned blank,located
+zhangwx2026,Zhang and Wang (2026),V,explicit,Abstract,77.1 percent of the machining errors fall below 0.055 mm,"Compared with the reconstructed model, not a nominal design",located

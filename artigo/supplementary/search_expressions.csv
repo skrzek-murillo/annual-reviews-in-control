@@ -1,0 +1,37 @@
+date,source,filters,expression
+2026-12-28,OpenAlex works search,open access; article; journal source; from 2004,machining process planning intermediate workpiece state replanning
+2026-12-28,OpenAlex works search,open access; article; journal source; from 2004,in-process workpiece model process planning milling feature
+2026-12-28,OpenAlex works search,open access; article; journal source; from 2004,closed-loop machining on-machine measurement toolpath correction
+2026-12-28,OpenAlex works search,open access; article; journal source; from 2004,adaptive process planning function blocks machining
+2026-12-28,OpenAlex works search,open access; article; journal source; from 2004,CAD CAM associativity design change toolpath regeneration
+2026-12-28,OpenAlex works search,open access; article; journal source; from 2004,engineering change propagation machining process plan
+2026-12-28,OpenAlex works search,open access; article; journal source; from 2004,digital twin machining process planning evaluation
+2026-12-28,OpenAlex works search,open access; article; journal source; from 2004,reinforcement learning CNC machining operation sequence material removal
+2026-12-28,OpenAlex works search,open access; article; journal source; from 2004,large language model CAM toolpath generation agent
+2026-12-28,OpenAlex works search,open access; article; journal source; from 2004,large language model G-code verification machining
+2026-12-28,OpenAlex works search,open access; article; journal source; from 2004,supervisory control theory machining process planning
+2026-12-28,OpenAlex works search,open access; article; journal source; from 2004,formal verification CNC part program
+2026-12-28,OpenAlex works search,open access; article; journal source; from 2004,NC program verification simulation automatic correction
+2026-12-28,OpenAlex works search,open access; article; journal source; from 2004,STEP-NC closed-loop inspection machining
+2026-12-28,OpenAlex works search,open access; article; journal source; from 2004,multi-agent process planning CNC machining negotiation
+2026-12-28,OpenAlex works search,open access; article; journal source; from 2004,ontology process planning machining validation rules
+2026-12-28,OpenAlex works search,open access; article; journal source; from 2004,automatic process planning setup planning intermediate shape
+2026-12-28,OpenAlex works search,open access; article; journal source; from 2004,material removal simulation error detection NC program correction
+2026-12-28,OpenAlex works search,open access; article; journal source; from 2004,remanufacturing repair adaptive toolpath scanned geometry
+2026-12-28,OpenAlex works search,open access; article; journal source; from 2004,knowledge graph process planning reuse machining change
+2026-12-28,OpenAlex works search,open access; article; journal source; from 2004,collision detection correction tool path automatic rapid motion stock
+2026-12-28,OpenAlex works search,open access; article; journal source; from 2004,rescheduling replanning process plan machine failure machining features
+2026-12-28,OpenAlex works search,open access; article; journal source; from 2005; field Engineering,process plan repair machining supervisory control recovery
+2026-12-28,OpenAlex works search,open access; article; journal source; from 2005; field Engineering,error recovery machining cell discrete event supervisory control
+2026-12-28,OpenAlex works search,open access; article; journal source; from 2005; field Engineering,automated CAM programming milling workpiece state simulation neural
+2026-12-28,OpenAlex works search,open access; article; journal source; from 2005; field Engineering,voxel based machining process planning deep reinforcement learning milling
+2026-12-28,OpenAlex works search,open access; article; journal source; from 2005; field Engineering,adaptive machining on-machine inspection feature function block
+2026-12-28,OpenAlex works search,open access; article; journal source; from 2005; field Engineering,design change NC program update feature-based
+2026-12-28,OpenAlex works search,open access; article; journal source; from 2005; field Engineering,machining feature interim state adaptive process plan dynamic
+2026-12-28,OpenAlex works search,open access; article; journal source; from 2005; field Engineering,CNC toolpath LLM closed-loop simulation feedback
+2026-12-28,OpenAlex works search,open access; article; journal source; from 2005; field Engineering,process planning verification virtual machining automatic feedback plan modification
+2026-12-28,OpenAlex works search,open access; article; journal source; from 2005; field Engineering,change propagation manufacturing process design change impact
+2026-12-28,OpenAlex works search,open access; article; journal source; from 2005; field Engineering,cyber-physical machining replanning monitoring digital twin toolpath update
+2026-12-28,OpenAlex works search,open access; article; journal source; from 2005; field Engineering,formal methods G-code verification collision
+2026-12-28,OpenAlex works search,open access; article; journal source; from 2005; field Engineering,hybrid manufacturing process planning subtractive additive verification accessibility
+2026-12-28,OpenAlex works search,open access; article; journal source; from 2005; field Engineering,shop floor feedback CAM closed loop knowledge reuse

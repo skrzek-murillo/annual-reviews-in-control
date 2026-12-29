@@ -1,0 +1,16 @@
+variant,bore,bore_radius_mm,orbit_mm,outer_band_from_mm,core_to_mm,unswept_mm3,outside_mm3,status
+periphery,Bore_01,8.75,3.75,0.0,0.0,0,0,Joined
+pilot_periphery,Bore_01,8.75,3.75,0.0,5.0,0,0,Joined
+connected,Bore_01,8.75,3.75,0.0,0.0,0,0,Joined
+periphery,Bore_02,19.25,14.25,9.25,0.0,9139.285728,0,Gap
+pilot_periphery,Bore_02,19.25,14.25,9.25,5.0,6468.931973,0,Gap
+connected,Bore_02,19.25,14.25,9.25,9.75,0,0,Joined
+periphery,Bore_03,8.75,3.75,0.0,0.0,0,0,Joined
+pilot_periphery,Bore_03,8.75,3.75,0.0,5.0,0,0,Joined
+connected,Bore_03,8.75,3.75,0.0,0.0,0,0,Joined
+periphery,Bore_04,8.75,3.75,0.0,0.0,0,0,Joined
+pilot_periphery,Bore_04,8.75,3.75,0.0,5.0,0,0,Joined
+connected,Bore_04,8.75,3.75,0.0,0.0,0,0,Joined
+periphery,Bore_05,19.25,14.25,9.25,0.0,9139.285728,0,Gap
+pilot_periphery,Bore_05,19.25,14.25,9.25,5.0,6468.931973,0,Gap
+connected,Bore_05,19.25,14.25,9.25,9.75,0,0,Joined

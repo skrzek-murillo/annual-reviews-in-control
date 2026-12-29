@@ -1,0 +1,1 @@
+{"route": "S3", "edited_op": 1, "old_mm": 40.0, "new_mm": 36.0, "strategies": ["flat", "morphed_spiral", "drill", "circular", "adaptive"], "flags_after_edit": [false, true, true, true, true], "flags_after_regeneration": [true, true, true, true, false], "seconds": 31.3, "posted": true}

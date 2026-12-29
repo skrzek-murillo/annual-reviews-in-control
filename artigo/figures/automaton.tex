@@ -1,0 +1,26 @@
+\begin{tikzpicture}[fig,x=1mm,y=1mm,
+ st/.style={shade below,draw=fDeep,line width=.9pt,rounded corners=3mm,minimum width=22mm,minimum height=11mm,align=center,fill=fPale,font=\sffamily\footnotesize\bfseries},
+ c/.style={flow},u/.style={flow,dashed},
+ l/.style={align=center,inner sep=.6mm}]
+\node[st](i)at(0,0){Start};
+\node[st](s)at(38,0){Screened};
+\node[st,fill=white,draw=fDeep,minimum width=38mm,minimum height=26mm](k)at(82,0){};
+\node[st](g)at(129,0){Compared};
+\node[st,draw=fGreen,fill=fMint,double=white,double distance=1pt](r)at(129,26){Released};
+\node[st,draw=fSec,fill=fGrey,double=white,double distance=1pt](f)at(38,-27){Referred};
+% hidden state of the stock
+\node[font=\sffamily\footnotesize\bfseries]at(82,9.6){Cut};
+\pic[scale=1.45]at(70.2,1.6){bore=.7};\pic[scale=1.45]at(82,1.6){bore=1.35};\pic[scale=1.45]at(93.8,1.6){bore=2.1};
+\foreach\x/\t in{70.2/U,82/F,93.8/L}{\node[font=\footnotesize]at(\x,-5.6){$\t$};}
+\node[font=\sffamily\scriptsize,text=fSec]at(82,-9.8){one of three, hidden};
+\draw[c](-18,0)--(i);
+\draw[c](i)--node[l,above]{\ev{propose}}(s);
+\draw[c](s)--node[l,above]{\ev{execute}}node[l,below]{after\\[-.4mm]\emph{pass}}(k);
+\draw[c](k)--node[l,above]{\ev{compare}}(g);
+\draw[c,draw=fGreen](g)--node[l,right]{\ev{release}\\after \emph{match}}(r);
+\draw[back](s.130)to[bend right=38]node[l,above=.3mm]{\ev{edit} after \emph{conflict}}(i.50);
+\draw[back,rounded corners=2.5mm](g.150)--++(0,14.5)-|node[l,above,pos=.25]{\ev{restart} after \emph{loss}, \ev{edit} after \emph{excess}}(i.125);
+\draw[c,draw=fSec](s)--node[l,right]{\ev{refer}\\after \emph{missing}}(f);
+\draw[c,draw=fSec,rounded corners=2.5mm](g.south)|-node[l,above,pos=.75]{\ev{refer} when \emph{unclear} or budget spent}(f.east);
+\draw[u,draw=fSec,rounded corners=2.5mm](f.west)-|node[l,below,pos=.25]{\ev{supply}}(i.south);
+\end{tikzpicture}

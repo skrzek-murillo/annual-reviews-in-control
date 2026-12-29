@@ -1,0 +1,107 @@
+{
+  "by_route": {
+    "S1": [
+      "T2",
+      "T3"
+    ],
+    "S2": [
+      "T2",
+      "T3",
+      "T4"
+    ],
+    "S3": [
+      "T2",
+      "T3"
+    ],
+    "S4": [
+      "T1",
+      "T2",
+      "T3",
+      "T4"
+    ]
+  },
+  "separate_tool_checks": 11,
+  "shared_tool_checks": 4,
+  "independent_operation_records": 14,
+  "distinct_partial_records": 9,
+  "repeated_groups": 5,
+  "groups_with_different_motion": 2,
+  "distribution": {
+    "1": 4,
+    "2": 5
+  },
+  "assignments": [
+    {
+      "route": "S1",
+      "position": 1,
+      "record": 1
+    },
+    {
+      "route": "S1",
+      "position": 2,
+      "record": 2
+    },
+    {
+      "route": "S2",
+      "position": 1,
+      "record": 1
+    },
+    {
+      "route": "S2",
+      "position": 2,
+      "record": 3
+    },
+    {
+      "route": "S2",
+      "position": 3,
+      "record": 4
+    },
+    {
+      "route": "S3",
+      "position": 1,
+      "record": 5
+    },
+    {
+      "route": "S3",
+      "position": 2,
+      "record": 6
+    },
+    {
+      "route": "S3",
+      "position": 3,
+      "record": 7
+    },
+    {
+      "route": "S3",
+      "position": 4,
+      "record": 8
+    },
+    {
+      "route": "S3",
+      "position": 5,
+      "record": 2
+    },
+    {
+      "route": "S4",
+      "position": 1,
+      "record": 9
+    },
+    {
+      "route": "S4",
+      "position": 2,
+      "record": 4
+    },
+    {
+      "route": "S4",
+      "position": 3,
+      "record": 5
+    },
+    {
+      "route": "S4",
+      "position": 4,
+      "record": 3
+    }
+  ],
+  "lookup_reduction_pct": 63.64,
+  "record_reduction_pct": 35.71
+}

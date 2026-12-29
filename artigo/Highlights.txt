@@ -1,0 +1,5 @@
+Machining plan revision is reviewed as a supervisory control problem.
+No coded study joins workpiece state, target comparison and a proved property.
+If finish and loss look the same, the supervisor must withhold release.
+Stored stocks reveal the first offending cut by bisection.
+A CAM system reported valid toolpaths for all 45 faulty plate plans.

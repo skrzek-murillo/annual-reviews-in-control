@@ -1,0 +1,29 @@
+\begin{tikzpicture}[fig,x=1mm,y=1mm,
+ it/.style={chip,text height=1.6ex,text depth=.45ex,fill=white,draw=fLine,line width=.5pt,font=\sffamily\footnotesize},
+ act/.style={chip,text height=1.6ex,text depth=.45ex,fill=white,text=fDeep,font=\sffamily\footnotesize\bfseries,minimum height=6mm,minimum width=18mm},
+ two/.style={flow,<->}]
+\greyset\colorlet{fOrangeL}{fBlue}
+% \acard{name}{x}{y}{width}{icon}{title}{text}{extra style}
+\newcommand{\acard}[8]{\node[card,minimum width=#4mm,minimum height=15mm,#8](#1)at(#2,#3){};
+ \pic at([xshift=8mm]#1.west){#5};
+ \node[anchor=west,align=left,inner sep=0pt]at([xshift=15mm]#1.west){\textbf{#6}\\#7};}
+\acard{o}{36}{1}{68}{ontology}{Reference ontologies}{Design, Manufacturing,\\Material, Tool Design}{fill=fGrey}
+\acard{e}{112}{1}{68}{drawing}{Product evidence}{Model, drawing,\\datums, inventory}{fill=fGrey}
+\node[card,minimum width=144mm,minimum height=15mm](x)at(74,-20.5){};
+\node[font=\sffamily\footnotesize\bfseries]at(74,-16.6){Versioned context};
+\node[it](n1)at(21,-23.3){feature occurrence};\node[it]at(54,-23.3){purpose of the cut};\node[it]at(84,-23.3){stock state};\node[it]at(105,-23.3){setup};\node[it]at(128.5,-23.3){tool assembly};
+\acard{a1}{24}{-41.5}{44}{route}{Strategy}{operation\\and purpose}{draw=fDeep,line width=.8pt}
+\acard{a2}{74}{-41.5}{44}{mill}{Tooling}{assembly\\and reach}{draw=fDeep,line width=.8pt}
+\acard{a3}{124}{-41.5}{44}{sliders}{Parameter}{cutting\\conditions}{draw=fDeep,line width=.8pt}
+\node[card,draw=fDeep,fill=fDeep,minimum width=144mm,minimum height=16mm](s)at(74,-63){};
+\pic at(9.5,-63){shield};
+\node[font=\sffamily\small\bfseries,text=white]at(79,-58.6){Supervisor};
+\foreach\x/\t in{26/screen,47/execute,68/compare,89/restart,110/refer}{\node[act]at(\x,-65.6){\t};}
+\node[act,fill=fMint,text=fGreen]at(131,-65.6){release};
+\acard{c}{36}{-85}{68}{cam}{CAM system}{path generation and\\stock simulation}{fill=fGrey}
+\acard{h}{112}{-85}{68}{engineer}{Engineer}{missing data, unclear\\results, choice of route}{fill=fGrey}
+\draw[flow](o)--(o|-x.north);\draw[flow](e)--(e|-x.north);
+\foreach\n in{a1,a2,a3}{\draw[two](\n)--(\n|-x.south);\draw[flow](\n)--(\n|-s.north);}
+\draw[two](c)--(c|-s.south);\draw[two](h)--(h|-s.south);
+\draw[back,rounded corners=2.5mm](s.east)--++(7,0)|-node[pos=.25,rotate=90,above,text=fInk]{update}(x.east);
+\end{tikzpicture}

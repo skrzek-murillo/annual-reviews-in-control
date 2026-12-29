@@ -1,0 +1,4 @@
+method,label,route_set,repetitions,mean_active_minutes,mean_errors,reported_rework_events
+A,Interactive CAM,S1 S2 S3 S4,3,39,5,5
+B,Fusion API without agents,S1 S2 S3 S4,3,13,1,1
+C,Fusion API with agents,S1 S2 S3 S4,3,3,1,1

@@ -1,0 +1,1669 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+         xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+         xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+         xmlns:owl="http://www.w3.org/2002/07/owl#"
+         xml:base="https://example.org/cam-planning/revisions"
+         xmlns="https://example.org/cam-planning/revisions#"
+         xmlns:swrl="http://www.w3.org/2003/11/swrl#">
+
+<owl:Ontology rdf:about="https://example.org/cam-planning/revisions"/>
+
+<owl:ObjectProperty rdf:about="#uses"/>
+
+<owl:ObjectProperty rdf:about="#previous"/>
+
+<owl:Class rdf:about="#Operation">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Cutter">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Revised">
+  <rdfs:subClassOf rdf:resource="#Cutter"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Recheck">
+  <rdfs:subClassOf rdf:resource="#Operation"/>
+</owl:Class>
+
+<owl:NamedIndividual rdf:about="#Local">
+  <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Imp"/>
+  <swrl:body>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#Operation"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:IndividualPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="#uses"/>
+              <swrl:argument1 rdf:resource="urn:swrl#x"/>
+              <swrl:argument2 rdf:resource="urn:swrl#t"/>
+            </swrl:IndividualPropertyAtom>
+          </rdf:first>
+          <rdf:rest>
+            <rdf:Description>
+              <rdf:first>
+                <swrl:ClassAtom>
+                  <swrl:classPredicate rdf:resource="#Revised"/>
+                  <swrl:argument1 rdf:resource="urn:swrl#t"/>
+                </swrl:ClassAtom>
+              </rdf:first>
+              <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+            </rdf:Description>
+          </rdf:rest>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:body>
+  <swrl:head>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#Recheck"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    </rdf:Description>
+  </swrl:head>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Stock">
+  <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Imp"/>
+  <swrl:body>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#Operation"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:IndividualPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="#previous"/>
+              <swrl:argument1 rdf:resource="urn:swrl#x"/>
+              <swrl:argument2 rdf:resource="urn:swrl#y"/>
+            </swrl:IndividualPropertyAtom>
+          </rdf:first>
+          <rdf:rest>
+            <rdf:Description>
+              <rdf:first>
+                <swrl:ClassAtom>
+                  <swrl:classPredicate rdf:resource="#Recheck"/>
+                  <swrl:argument1 rdf:resource="urn:swrl#y"/>
+                </swrl:ClassAtom>
+              </rdf:first>
+              <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+            </rdf:Description>
+          </rdf:rest>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:body>
+  <swrl:head>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#Recheck"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    </rdf:Description>
+  </swrl:head>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial0_T1">
+  <rdf:type rdf:resource="#Cutter"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial0_T2">
+  <rdf:type rdf:resource="#Cutter"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial0_T3">
+  <rdf:type rdf:resource="#Cutter"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial0_T4">
+  <rdf:type rdf:resource="#Cutter"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial0_S1_op1">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial0_T3"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial0_S1_op2">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial0_T2"/>
+  <previous rdf:resource="#trial0_S1_op1"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial0_S2_op1">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial0_T3"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial0_S2_op2">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial0_T4"/>
+  <previous rdf:resource="#trial0_S2_op1"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial0_S2_op3">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial0_T2"/>
+  <previous rdf:resource="#trial0_S2_op2"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial0_S3_op1">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial0_T3"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial0_S3_op2">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial0_T2"/>
+  <previous rdf:resource="#trial0_S3_op1"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial0_S3_op3">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial0_T2"/>
+  <previous rdf:resource="#trial0_S3_op2"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial0_S3_op4">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial0_T2"/>
+  <previous rdf:resource="#trial0_S3_op3"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial0_S3_op5">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial0_T2"/>
+  <previous rdf:resource="#trial0_S3_op4"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial0_S4_op1">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial0_T1"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial0_S4_op2">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial0_T2"/>
+  <previous rdf:resource="#trial0_S4_op1"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial0_S4_op3">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial0_T3"/>
+  <previous rdf:resource="#trial0_S4_op2"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial0_S4_op4">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial0_T4"/>
+  <previous rdf:resource="#trial0_S4_op3"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial1_T1">
+  <rdf:type rdf:resource="#Revised"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial1_T2">
+  <rdf:type rdf:resource="#Cutter"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial1_T3">
+  <rdf:type rdf:resource="#Cutter"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial1_T4">
+  <rdf:type rdf:resource="#Cutter"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial1_S1_op1">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial1_T3"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial1_S1_op2">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial1_T2"/>
+  <previous rdf:resource="#trial1_S1_op1"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial1_S2_op1">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial1_T3"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial1_S2_op2">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial1_T4"/>
+  <previous rdf:resource="#trial1_S2_op1"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial1_S2_op3">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial1_T2"/>
+  <previous rdf:resource="#trial1_S2_op2"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial1_S3_op1">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial1_T3"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial1_S3_op2">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial1_T2"/>
+  <previous rdf:resource="#trial1_S3_op1"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial1_S3_op3">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial1_T2"/>
+  <previous rdf:resource="#trial1_S3_op2"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial1_S3_op4">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial1_T2"/>
+  <previous rdf:resource="#trial1_S3_op3"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial1_S3_op5">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial1_T2"/>
+  <previous rdf:resource="#trial1_S3_op4"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial1_S4_op1">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial1_T1"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial1_S4_op2">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial1_T2"/>
+  <previous rdf:resource="#trial1_S4_op1"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial1_S4_op3">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial1_T3"/>
+  <previous rdf:resource="#trial1_S4_op2"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial1_S4_op4">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial1_T4"/>
+  <previous rdf:resource="#trial1_S4_op3"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial2_T1">
+  <rdf:type rdf:resource="#Cutter"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial2_T2">
+  <rdf:type rdf:resource="#Revised"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial2_T3">
+  <rdf:type rdf:resource="#Cutter"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial2_T4">
+  <rdf:type rdf:resource="#Cutter"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial2_S1_op1">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial2_T3"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial2_S1_op2">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial2_T2"/>
+  <previous rdf:resource="#trial2_S1_op1"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial2_S2_op1">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial2_T3"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial2_S2_op2">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial2_T4"/>
+  <previous rdf:resource="#trial2_S2_op1"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial2_S2_op3">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial2_T2"/>
+  <previous rdf:resource="#trial2_S2_op2"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial2_S3_op1">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial2_T3"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial2_S3_op2">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial2_T2"/>
+  <previous rdf:resource="#trial2_S3_op1"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial2_S3_op3">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial2_T2"/>
+  <previous rdf:resource="#trial2_S3_op2"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial2_S3_op4">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial2_T2"/>
+  <previous rdf:resource="#trial2_S3_op3"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial2_S3_op5">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial2_T2"/>
+  <previous rdf:resource="#trial2_S3_op4"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial2_S4_op1">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial2_T1"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial2_S4_op2">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial2_T2"/>
+  <previous rdf:resource="#trial2_S4_op1"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial2_S4_op3">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial2_T3"/>
+  <previous rdf:resource="#trial2_S4_op2"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial2_S4_op4">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial2_T4"/>
+  <previous rdf:resource="#trial2_S4_op3"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial3_T1">
+  <rdf:type rdf:resource="#Cutter"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial3_T2">
+  <rdf:type rdf:resource="#Cutter"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial3_T3">
+  <rdf:type rdf:resource="#Revised"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial3_T4">
+  <rdf:type rdf:resource="#Cutter"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial3_S1_op1">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial3_T3"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial3_S1_op2">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial3_T2"/>
+  <previous rdf:resource="#trial3_S1_op1"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial3_S2_op1">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial3_T3"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial3_S2_op2">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial3_T4"/>
+  <previous rdf:resource="#trial3_S2_op1"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial3_S2_op3">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial3_T2"/>
+  <previous rdf:resource="#trial3_S2_op2"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial3_S3_op1">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial3_T3"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial3_S3_op2">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial3_T2"/>
+  <previous rdf:resource="#trial3_S3_op1"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial3_S3_op3">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial3_T2"/>
+  <previous rdf:resource="#trial3_S3_op2"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial3_S3_op4">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial3_T2"/>
+  <previous rdf:resource="#trial3_S3_op3"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial3_S3_op5">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial3_T2"/>
+  <previous rdf:resource="#trial3_S3_op4"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial3_S4_op1">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial3_T1"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial3_S4_op2">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial3_T2"/>
+  <previous rdf:resource="#trial3_S4_op1"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial3_S4_op3">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial3_T3"/>
+  <previous rdf:resource="#trial3_S4_op2"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial3_S4_op4">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial3_T4"/>
+  <previous rdf:resource="#trial3_S4_op3"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial4_T1">
+  <rdf:type rdf:resource="#Cutter"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial4_T2">
+  <rdf:type rdf:resource="#Cutter"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial4_T3">
+  <rdf:type rdf:resource="#Cutter"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial4_T4">
+  <rdf:type rdf:resource="#Revised"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial4_S1_op1">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial4_T3"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial4_S1_op2">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial4_T2"/>
+  <previous rdf:resource="#trial4_S1_op1"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial4_S2_op1">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial4_T3"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial4_S2_op2">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial4_T4"/>
+  <previous rdf:resource="#trial4_S2_op1"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial4_S2_op3">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial4_T2"/>
+  <previous rdf:resource="#trial4_S2_op2"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial4_S3_op1">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial4_T3"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial4_S3_op2">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial4_T2"/>
+  <previous rdf:resource="#trial4_S3_op1"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial4_S3_op3">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial4_T2"/>
+  <previous rdf:resource="#trial4_S3_op2"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial4_S3_op4">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial4_T2"/>
+  <previous rdf:resource="#trial4_S3_op3"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial4_S3_op5">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial4_T2"/>
+  <previous rdf:resource="#trial4_S3_op4"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial4_S4_op1">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial4_T1"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial4_S4_op2">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial4_T2"/>
+  <previous rdf:resource="#trial4_S4_op1"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial4_S4_op3">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial4_T3"/>
+  <previous rdf:resource="#trial4_S4_op2"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial4_S4_op4">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial4_T4"/>
+  <previous rdf:resource="#trial4_S4_op3"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial5_T1">
+  <rdf:type rdf:resource="#Revised"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial5_T2">
+  <rdf:type rdf:resource="#Revised"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial5_T3">
+  <rdf:type rdf:resource="#Cutter"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial5_T4">
+  <rdf:type rdf:resource="#Cutter"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial5_S1_op1">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial5_T3"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial5_S1_op2">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial5_T2"/>
+  <previous rdf:resource="#trial5_S1_op1"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial5_S2_op1">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial5_T3"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial5_S2_op2">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial5_T4"/>
+  <previous rdf:resource="#trial5_S2_op1"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial5_S2_op3">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial5_T2"/>
+  <previous rdf:resource="#trial5_S2_op2"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial5_S3_op1">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial5_T3"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial5_S3_op2">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial5_T2"/>
+  <previous rdf:resource="#trial5_S3_op1"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial5_S3_op3">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial5_T2"/>
+  <previous rdf:resource="#trial5_S3_op2"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial5_S3_op4">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial5_T2"/>
+  <previous rdf:resource="#trial5_S3_op3"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial5_S3_op5">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial5_T2"/>
+  <previous rdf:resource="#trial5_S3_op4"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial5_S4_op1">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial5_T1"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial5_S4_op2">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial5_T2"/>
+  <previous rdf:resource="#trial5_S4_op1"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial5_S4_op3">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial5_T3"/>
+  <previous rdf:resource="#trial5_S4_op2"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial5_S4_op4">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial5_T4"/>
+  <previous rdf:resource="#trial5_S4_op3"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial6_T1">
+  <rdf:type rdf:resource="#Revised"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial6_T2">
+  <rdf:type rdf:resource="#Cutter"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial6_T3">
+  <rdf:type rdf:resource="#Revised"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial6_T4">
+  <rdf:type rdf:resource="#Cutter"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial6_S1_op1">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial6_T3"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial6_S1_op2">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial6_T2"/>
+  <previous rdf:resource="#trial6_S1_op1"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial6_S2_op1">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial6_T3"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial6_S2_op2">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial6_T4"/>
+  <previous rdf:resource="#trial6_S2_op1"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial6_S2_op3">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial6_T2"/>
+  <previous rdf:resource="#trial6_S2_op2"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial6_S3_op1">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial6_T3"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial6_S3_op2">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial6_T2"/>
+  <previous rdf:resource="#trial6_S3_op1"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial6_S3_op3">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial6_T2"/>
+  <previous rdf:resource="#trial6_S3_op2"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial6_S3_op4">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial6_T2"/>
+  <previous rdf:resource="#trial6_S3_op3"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial6_S3_op5">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial6_T2"/>
+  <previous rdf:resource="#trial6_S3_op4"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial6_S4_op1">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial6_T1"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial6_S4_op2">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial6_T2"/>
+  <previous rdf:resource="#trial6_S4_op1"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial6_S4_op3">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial6_T3"/>
+  <previous rdf:resource="#trial6_S4_op2"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial6_S4_op4">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial6_T4"/>
+  <previous rdf:resource="#trial6_S4_op3"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial7_T1">
+  <rdf:type rdf:resource="#Revised"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial7_T2">
+  <rdf:type rdf:resource="#Cutter"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial7_T3">
+  <rdf:type rdf:resource="#Cutter"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial7_T4">
+  <rdf:type rdf:resource="#Revised"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial7_S1_op1">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial7_T3"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial7_S1_op2">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial7_T2"/>
+  <previous rdf:resource="#trial7_S1_op1"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial7_S2_op1">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial7_T3"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial7_S2_op2">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial7_T4"/>
+  <previous rdf:resource="#trial7_S2_op1"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial7_S2_op3">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial7_T2"/>
+  <previous rdf:resource="#trial7_S2_op2"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial7_S3_op1">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial7_T3"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial7_S3_op2">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial7_T2"/>
+  <previous rdf:resource="#trial7_S3_op1"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial7_S3_op3">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial7_T2"/>
+  <previous rdf:resource="#trial7_S3_op2"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial7_S3_op4">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial7_T2"/>
+  <previous rdf:resource="#trial7_S3_op3"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial7_S3_op5">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial7_T2"/>
+  <previous rdf:resource="#trial7_S3_op4"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial7_S4_op1">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial7_T1"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial7_S4_op2">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial7_T2"/>
+  <previous rdf:resource="#trial7_S4_op1"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial7_S4_op3">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial7_T3"/>
+  <previous rdf:resource="#trial7_S4_op2"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial7_S4_op4">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial7_T4"/>
+  <previous rdf:resource="#trial7_S4_op3"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial8_T1">
+  <rdf:type rdf:resource="#Cutter"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial8_T2">
+  <rdf:type rdf:resource="#Revised"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial8_T3">
+  <rdf:type rdf:resource="#Revised"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial8_T4">
+  <rdf:type rdf:resource="#Cutter"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial8_S1_op1">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial8_T3"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial8_S1_op2">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial8_T2"/>
+  <previous rdf:resource="#trial8_S1_op1"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial8_S2_op1">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial8_T3"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial8_S2_op2">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial8_T4"/>
+  <previous rdf:resource="#trial8_S2_op1"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial8_S2_op3">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial8_T2"/>
+  <previous rdf:resource="#trial8_S2_op2"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial8_S3_op1">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial8_T3"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial8_S3_op2">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial8_T2"/>
+  <previous rdf:resource="#trial8_S3_op1"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial8_S3_op3">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial8_T2"/>
+  <previous rdf:resource="#trial8_S3_op2"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial8_S3_op4">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial8_T2"/>
+  <previous rdf:resource="#trial8_S3_op3"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial8_S3_op5">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial8_T2"/>
+  <previous rdf:resource="#trial8_S3_op4"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial8_S4_op1">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial8_T1"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial8_S4_op2">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial8_T2"/>
+  <previous rdf:resource="#trial8_S4_op1"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial8_S4_op3">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial8_T3"/>
+  <previous rdf:resource="#trial8_S4_op2"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial8_S4_op4">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial8_T4"/>
+  <previous rdf:resource="#trial8_S4_op3"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial9_T1">
+  <rdf:type rdf:resource="#Cutter"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial9_T2">
+  <rdf:type rdf:resource="#Revised"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial9_T3">
+  <rdf:type rdf:resource="#Cutter"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial9_T4">
+  <rdf:type rdf:resource="#Revised"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial9_S1_op1">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial9_T3"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial9_S1_op2">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial9_T2"/>
+  <previous rdf:resource="#trial9_S1_op1"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial9_S2_op1">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial9_T3"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial9_S2_op2">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial9_T4"/>
+  <previous rdf:resource="#trial9_S2_op1"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial9_S2_op3">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial9_T2"/>
+  <previous rdf:resource="#trial9_S2_op2"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial9_S3_op1">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial9_T3"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial9_S3_op2">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial9_T2"/>
+  <previous rdf:resource="#trial9_S3_op1"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial9_S3_op3">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial9_T2"/>
+  <previous rdf:resource="#trial9_S3_op2"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial9_S3_op4">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial9_T2"/>
+  <previous rdf:resource="#trial9_S3_op3"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial9_S3_op5">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial9_T2"/>
+  <previous rdf:resource="#trial9_S3_op4"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial9_S4_op1">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial9_T1"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial9_S4_op2">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial9_T2"/>
+  <previous rdf:resource="#trial9_S4_op1"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial9_S4_op3">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial9_T3"/>
+  <previous rdf:resource="#trial9_S4_op2"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial9_S4_op4">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial9_T4"/>
+  <previous rdf:resource="#trial9_S4_op3"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial10_T1">
+  <rdf:type rdf:resource="#Cutter"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial10_T2">
+  <rdf:type rdf:resource="#Cutter"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial10_T3">
+  <rdf:type rdf:resource="#Revised"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial10_T4">
+  <rdf:type rdf:resource="#Revised"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial10_S1_op1">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial10_T3"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial10_S1_op2">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial10_T2"/>
+  <previous rdf:resource="#trial10_S1_op1"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial10_S2_op1">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial10_T3"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial10_S2_op2">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial10_T4"/>
+  <previous rdf:resource="#trial10_S2_op1"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial10_S2_op3">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial10_T2"/>
+  <previous rdf:resource="#trial10_S2_op2"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial10_S3_op1">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial10_T3"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial10_S3_op2">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial10_T2"/>
+  <previous rdf:resource="#trial10_S3_op1"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial10_S3_op3">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial10_T2"/>
+  <previous rdf:resource="#trial10_S3_op2"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial10_S3_op4">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial10_T2"/>
+  <previous rdf:resource="#trial10_S3_op3"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial10_S3_op5">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial10_T2"/>
+  <previous rdf:resource="#trial10_S3_op4"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial10_S4_op1">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial10_T1"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial10_S4_op2">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial10_T2"/>
+  <previous rdf:resource="#trial10_S4_op1"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial10_S4_op3">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial10_T3"/>
+  <previous rdf:resource="#trial10_S4_op2"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial10_S4_op4">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial10_T4"/>
+  <previous rdf:resource="#trial10_S4_op3"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial11_T1">
+  <rdf:type rdf:resource="#Revised"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial11_T2">
+  <rdf:type rdf:resource="#Revised"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial11_T3">
+  <rdf:type rdf:resource="#Revised"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial11_T4">
+  <rdf:type rdf:resource="#Cutter"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial11_S1_op1">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial11_T3"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial11_S1_op2">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial11_T2"/>
+  <previous rdf:resource="#trial11_S1_op1"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial11_S2_op1">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial11_T3"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial11_S2_op2">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial11_T4"/>
+  <previous rdf:resource="#trial11_S2_op1"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial11_S2_op3">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial11_T2"/>
+  <previous rdf:resource="#trial11_S2_op2"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial11_S3_op1">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial11_T3"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial11_S3_op2">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial11_T2"/>
+  <previous rdf:resource="#trial11_S3_op1"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial11_S3_op3">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial11_T2"/>
+  <previous rdf:resource="#trial11_S3_op2"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial11_S3_op4">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial11_T2"/>
+  <previous rdf:resource="#trial11_S3_op3"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial11_S3_op5">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial11_T2"/>
+  <previous rdf:resource="#trial11_S3_op4"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial11_S4_op1">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial11_T1"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial11_S4_op2">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial11_T2"/>
+  <previous rdf:resource="#trial11_S4_op1"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial11_S4_op3">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial11_T3"/>
+  <previous rdf:resource="#trial11_S4_op2"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial11_S4_op4">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial11_T4"/>
+  <previous rdf:resource="#trial11_S4_op3"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial12_T1">
+  <rdf:type rdf:resource="#Revised"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial12_T2">
+  <rdf:type rdf:resource="#Revised"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial12_T3">
+  <rdf:type rdf:resource="#Cutter"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial12_T4">
+  <rdf:type rdf:resource="#Revised"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial12_S1_op1">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial12_T3"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial12_S1_op2">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial12_T2"/>
+  <previous rdf:resource="#trial12_S1_op1"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial12_S2_op1">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial12_T3"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial12_S2_op2">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial12_T4"/>
+  <previous rdf:resource="#trial12_S2_op1"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial12_S2_op3">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial12_T2"/>
+  <previous rdf:resource="#trial12_S2_op2"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial12_S3_op1">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial12_T3"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial12_S3_op2">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial12_T2"/>
+  <previous rdf:resource="#trial12_S3_op1"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial12_S3_op3">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial12_T2"/>
+  <previous rdf:resource="#trial12_S3_op2"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial12_S3_op4">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial12_T2"/>
+  <previous rdf:resource="#trial12_S3_op3"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial12_S3_op5">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial12_T2"/>
+  <previous rdf:resource="#trial12_S3_op4"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial12_S4_op1">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial12_T1"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial12_S4_op2">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial12_T2"/>
+  <previous rdf:resource="#trial12_S4_op1"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial12_S4_op3">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial12_T3"/>
+  <previous rdf:resource="#trial12_S4_op2"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial12_S4_op4">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial12_T4"/>
+  <previous rdf:resource="#trial12_S4_op3"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial13_T1">
+  <rdf:type rdf:resource="#Revised"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial13_T2">
+  <rdf:type rdf:resource="#Cutter"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial13_T3">
+  <rdf:type rdf:resource="#Revised"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial13_T4">
+  <rdf:type rdf:resource="#Revised"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial13_S1_op1">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial13_T3"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial13_S1_op2">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial13_T2"/>
+  <previous rdf:resource="#trial13_S1_op1"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial13_S2_op1">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial13_T3"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial13_S2_op2">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial13_T4"/>
+  <previous rdf:resource="#trial13_S2_op1"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial13_S2_op3">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial13_T2"/>
+  <previous rdf:resource="#trial13_S2_op2"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial13_S3_op1">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial13_T3"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial13_S3_op2">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial13_T2"/>
+  <previous rdf:resource="#trial13_S3_op1"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial13_S3_op3">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial13_T2"/>
+  <previous rdf:resource="#trial13_S3_op2"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial13_S3_op4">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial13_T2"/>
+  <previous rdf:resource="#trial13_S3_op3"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial13_S3_op5">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial13_T2"/>
+  <previous rdf:resource="#trial13_S3_op4"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial13_S4_op1">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial13_T1"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial13_S4_op2">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial13_T2"/>
+  <previous rdf:resource="#trial13_S4_op1"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial13_S4_op3">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial13_T3"/>
+  <previous rdf:resource="#trial13_S4_op2"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial13_S4_op4">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial13_T4"/>
+  <previous rdf:resource="#trial13_S4_op3"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial14_T1">
+  <rdf:type rdf:resource="#Cutter"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial14_T2">
+  <rdf:type rdf:resource="#Revised"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial14_T3">
+  <rdf:type rdf:resource="#Revised"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial14_T4">
+  <rdf:type rdf:resource="#Revised"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial14_S1_op1">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial14_T3"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial14_S1_op2">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial14_T2"/>
+  <previous rdf:resource="#trial14_S1_op1"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial14_S2_op1">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial14_T3"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial14_S2_op2">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial14_T4"/>
+  <previous rdf:resource="#trial14_S2_op1"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial14_S2_op3">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial14_T2"/>
+  <previous rdf:resource="#trial14_S2_op2"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial14_S3_op1">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial14_T3"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial14_S3_op2">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial14_T2"/>
+  <previous rdf:resource="#trial14_S3_op1"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial14_S3_op3">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial14_T2"/>
+  <previous rdf:resource="#trial14_S3_op2"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial14_S3_op4">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial14_T2"/>
+  <previous rdf:resource="#trial14_S3_op3"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial14_S3_op5">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial14_T2"/>
+  <previous rdf:resource="#trial14_S3_op4"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial14_S4_op1">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial14_T1"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial14_S4_op2">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial14_T2"/>
+  <previous rdf:resource="#trial14_S4_op1"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial14_S4_op3">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial14_T3"/>
+  <previous rdf:resource="#trial14_S4_op2"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial14_S4_op4">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial14_T4"/>
+  <previous rdf:resource="#trial14_S4_op3"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial15_T1">
+  <rdf:type rdf:resource="#Revised"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial15_T2">
+  <rdf:type rdf:resource="#Revised"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial15_T3">
+  <rdf:type rdf:resource="#Revised"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial15_T4">
+  <rdf:type rdf:resource="#Revised"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial15_S1_op1">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial15_T3"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial15_S1_op2">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial15_T2"/>
+  <previous rdf:resource="#trial15_S1_op1"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial15_S2_op1">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial15_T3"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial15_S2_op2">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial15_T4"/>
+  <previous rdf:resource="#trial15_S2_op1"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial15_S2_op3">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial15_T2"/>
+  <previous rdf:resource="#trial15_S2_op2"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial15_S3_op1">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial15_T3"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial15_S3_op2">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial15_T2"/>
+  <previous rdf:resource="#trial15_S3_op1"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial15_S3_op3">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial15_T2"/>
+  <previous rdf:resource="#trial15_S3_op2"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial15_S3_op4">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial15_T2"/>
+  <previous rdf:resource="#trial15_S3_op3"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial15_S3_op5">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial15_T2"/>
+  <previous rdf:resource="#trial15_S3_op4"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial15_S4_op1">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial15_T1"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial15_S4_op2">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial15_T2"/>
+  <previous rdf:resource="#trial15_S4_op1"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial15_S4_op3">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial15_T3"/>
+  <previous rdf:resource="#trial15_S4_op2"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trial15_S4_op4">
+  <rdf:type rdf:resource="#Operation"/>
+  <uses rdf:resource="#trial15_T4"/>
+  <previous rdf:resource="#trial15_S4_op3"/>
+</owl:NamedIndividual>
+
+<swrl:Variable rdf:about="urn:swrl#x"/>
+
+<swrl:Variable rdf:about="urn:swrl#t"/>
+
+<swrl:Variable rdf:about="urn:swrl#y"/>
+
+
+</rdf:RDF>

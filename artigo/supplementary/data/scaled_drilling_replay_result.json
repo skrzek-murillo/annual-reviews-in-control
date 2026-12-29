@@ -1,0 +1,57 @@
+{
+  "scaled_part_mm": [
+    385.0,
+    224.0,
+    126.0
+  ],
+  "strategy_replay": "direct final-size drilling",
+  "tooling_replay": {
+    "id": "T4",
+    "diameter_mm": 10,
+    "point_angle_deg": 118
+  },
+  "parameter_evidence": {
+    "reported_max_rpm": 5000.0,
+    "reported_max_feed_mm_min": 1000.0
+  },
+  "bore_diameter_shortfall_mm": {
+    "Bore_01": "7.5",
+    "Bore_02": "28.5",
+    "Bore_03": "7.5",
+    "Bore_04": "7.5",
+    "Bore_05": "28.5"
+  },
+  "ontology_replay": {
+    "reasoner": "Pellet 2.3.1 via Owlready2 0.49",
+    "consistent": true,
+    "rules": [
+      "R36_UndersizedDrill",
+      "R37_BlockDrillingUndersize",
+      "R15_PointedDrill",
+      "R16_CounterboreBottomMismatch",
+      "R17_RequireFlatBottomTool"
+    ],
+    "candidate_classification": "BlockedByToolMismatch",
+    "diameter_conflicts": [
+      "Bore_01",
+      "Bore_02",
+      "Bore_03",
+      "Bore_04",
+      "Bore_05"
+    ],
+    "flat_floor_conflicts": [
+      "Counterbore_01",
+      "Counterbore_02",
+      "Counterbore_03",
+      "Counterbore_04",
+      "Counterbore_05"
+    ],
+    "replay_disposition": "Refer the direct final-size proposal for review. No effect on the historical route."
+  },
+  "fusion_s4_export": {
+    "operation_number": 4,
+    "tool": "T4",
+    "reported_seconds": 20
+  },
+  "scope": "Offline verification only; no historical face- or agent-level link established."
+}

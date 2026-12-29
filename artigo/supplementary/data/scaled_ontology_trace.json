@@ -1,0 +1,77 @@
+{
+  "case_id": "7188xx82yy_0xx",
+  "evidence_scope": "Anonymised observations for the experimental STEP model (7x). Bore IDs are local. The OWL output records the retrospective verification in the private model.",
+  "scale": 7,
+  "scaled_step_envelope_mm": [
+    385,
+    224,
+    126
+  ],
+  "tool_selection_threshold_mm": 0.01,
+  "tool": {
+    "id": "T4",
+    "diameter_mm": 10,
+    "point_angle_deg": 118
+  },
+  "features": [
+    {
+      "bore_id": "Bore_01",
+      "bore_mm": 17.5,
+      "counterbore_id": "Counterbore_01",
+      "counterbore_mm": 28.0
+    },
+    {
+      "bore_id": "Bore_02",
+      "bore_mm": 38.5,
+      "counterbore_id": "Counterbore_02",
+      "counterbore_mm": 70.0
+    },
+    {
+      "bore_id": "Bore_03",
+      "bore_mm": 17.5,
+      "counterbore_id": "Counterbore_03",
+      "counterbore_mm": 28.0
+    },
+    {
+      "bore_id": "Bore_04",
+      "bore_mm": 17.5,
+      "counterbore_id": "Counterbore_04",
+      "counterbore_mm": 28.0
+    },
+    {
+      "bore_id": "Bore_05",
+      "bore_mm": 38.5,
+      "counterbore_id": "Counterbore_05",
+      "counterbore_mm": 70.0
+    }
+  ],
+  "owl_output": {
+    "reasoner": "Pellet 2.3.1 via Owlready2 0.49",
+    "consistent": true,
+    "rules": [
+      "R36_UndersizedDrill",
+      "R37_BlockDrillingUndersize",
+      "R15_PointedDrill",
+      "R16_CounterboreBottomMismatch",
+      "R17_RequireFlatBottomTool"
+    ],
+    "candidate_classification": "BlockedByToolMismatch",
+    "diameter_conflicts": [
+      "Bore_01",
+      "Bore_02",
+      "Bore_03",
+      "Bore_04",
+      "Bore_05"
+    ],
+    "flat_floor_conflicts": [
+      "Counterbore_01",
+      "Counterbore_02",
+      "Counterbore_03",
+      "Counterbore_04",
+      "Counterbore_05"
+    ],
+    "replay_disposition": "Refer the direct final-size proposal for review. No effect on the historical route."
+  },
+  "historical_fusion_selected_faces": null,
+  "historical_agent_decision": null
+}

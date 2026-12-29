@@ -1,0 +1,257 @@
+state,T1,T2,T3,T4,eligible,catalogue,shared,optimal
+1,available,available,available,available,S1 S2 S3 S4,,,
+2,available,available,available,absent,S1 S3,,,
+3,available,available,available,available,S1 S2 S3 S4,T4,T4,T4
+3,available,available,available,absent,S1 S3,T4,T4,T4
+4,available,available,absent,available,,,,
+5,available,available,absent,absent,,,,
+6,available,available,absent,available,,,,
+6,available,available,absent,absent,,,,
+7,available,available,available,available,S1 S2 S3 S4,T3,T3,T3
+7,available,available,absent,available,,T3,T3,T3
+8,available,available,available,absent,S1 S3,T3,T3,T3
+8,available,available,absent,absent,,T3,T3,T3
+9,available,available,available,available,S1 S2 S3 S4,T3 T4,T3 T4,T3 T4
+9,available,available,available,absent,S1 S3,T3 T4,T3 T4,T3 T4
+9,available,available,absent,available,,T3,T3,T3
+9,available,available,absent,absent,,T3,T3,T3
+10,available,absent,available,available,,,,
+11,available,absent,available,absent,,,,
+12,available,absent,available,available,,,,
+12,available,absent,available,absent,,,,
+13,available,absent,absent,available,,,,
+14,available,absent,absent,absent,,,,
+15,available,absent,absent,available,,,,
+15,available,absent,absent,absent,,,,
+16,available,absent,available,available,,,,
+16,available,absent,absent,available,,,,
+17,available,absent,available,absent,,,,
+17,available,absent,absent,absent,,,,
+18,available,absent,available,available,,,,
+18,available,absent,available,absent,,,,
+18,available,absent,absent,available,,,,
+18,available,absent,absent,absent,,,,
+19,available,available,available,available,S1 S2 S3 S4,T2,T2,T2
+19,available,absent,available,available,,T2,T2,T2
+20,available,available,available,absent,S1 S3,T2,T2,T2
+20,available,absent,available,absent,,T2,T2,T2
+21,available,available,available,available,S1 S2 S3 S4,T2 T4,T2 T4,T2 T4
+21,available,available,available,absent,S1 S3,T2 T4,T2 T4,T2 T4
+21,available,absent,available,available,,T2,T2,T2
+21,available,absent,available,absent,,T2,T2,T2
+22,available,available,absent,available,,,,
+22,available,absent,absent,available,,,,
+23,available,available,absent,absent,,,,
+23,available,absent,absent,absent,,,,
+24,available,available,absent,available,,,,
+24,available,available,absent,absent,,,,
+24,available,absent,absent,available,,,,
+24,available,absent,absent,absent,,,,
+25,available,available,available,available,S1 S2 S3 S4,T2 T3,T2 T3,T2 T3
+25,available,available,absent,available,,T2 T3,T2 T3,T2 T3
+25,available,absent,available,available,,T2,T2,T2
+25,available,absent,absent,available,,T2,T2,T2
+26,available,available,available,absent,S1 S3,T2 T3,T2 T3,T2 T3
+26,available,available,absent,absent,,T2 T3,T2 T3,T2 T3
+26,available,absent,available,absent,,T2,T2,T2
+26,available,absent,absent,absent,,T2,T2,T2
+27,available,available,available,available,S1 S2 S3 S4,T2 T3 T4,T2 T3 T4,T2 T3 T4
+27,available,available,available,absent,S1 S3,T2 T3 T4,T2 T3 T4,T2 T3 T4
+27,available,available,absent,available,,T2 T3,T2 T3,T2 T3
+27,available,available,absent,absent,,T2 T3,T2 T3,T2 T3
+27,available,absent,available,available,,T2,T2,T2
+27,available,absent,available,absent,,T2,T2,T2
+27,available,absent,absent,available,,T2,T2,T2
+27,available,absent,absent,absent,,T2,T2,T2
+28,absent,available,available,available,S1 S2 S3,,,
+29,absent,available,available,absent,S1 S3,,,
+30,absent,available,available,available,S1 S2 S3,T4,T4,T4
+30,absent,available,available,absent,S1 S3,T4,T4,T4
+31,absent,available,absent,available,,,,
+32,absent,available,absent,absent,,,,
+33,absent,available,absent,available,,,,
+33,absent,available,absent,absent,,,,
+34,absent,available,available,available,S1 S2 S3,T3,T3,T3
+34,absent,available,absent,available,,T3,T3,T3
+35,absent,available,available,absent,S1 S3,T3,T3,T3
+35,absent,available,absent,absent,,T3,T3,T3
+36,absent,available,available,available,S1 S2 S3,T3 T4,T3 T4,T3 T4
+36,absent,available,available,absent,S1 S3,T3 T4,T3 T4,T3 T4
+36,absent,available,absent,available,,T3,T3,T3
+36,absent,available,absent,absent,,T3,T3,T3
+37,absent,absent,available,available,,,,
+38,absent,absent,available,absent,,,,
+39,absent,absent,available,available,,,,
+39,absent,absent,available,absent,,,,
+40,absent,absent,absent,available,,,,
+41,absent,absent,absent,absent,,,,
+42,absent,absent,absent,available,,,,
+42,absent,absent,absent,absent,,,,
+43,absent,absent,available,available,,,,
+43,absent,absent,absent,available,,,,
+44,absent,absent,available,absent,,,,
+44,absent,absent,absent,absent,,,,
+45,absent,absent,available,available,,,,
+45,absent,absent,available,absent,,,,
+45,absent,absent,absent,available,,,,
+45,absent,absent,absent,absent,,,,
+46,absent,available,available,available,S1 S2 S3,T2,T2,T2
+46,absent,absent,available,available,,T2,T2,T2
+47,absent,available,available,absent,S1 S3,T2,T2,T2
+47,absent,absent,available,absent,,T2,T2,T2
+48,absent,available,available,available,S1 S2 S3,T2 T4,T2 T4,T2 T4
+48,absent,available,available,absent,S1 S3,T2 T4,T2 T4,T2 T4
+48,absent,absent,available,available,,T2,T2,T2
+48,absent,absent,available,absent,,T2,T2,T2
+49,absent,available,absent,available,,,,
+49,absent,absent,absent,available,,,,
+50,absent,available,absent,absent,,,,
+50,absent,absent,absent,absent,,,,
+51,absent,available,absent,available,,,,
+51,absent,available,absent,absent,,,,
+51,absent,absent,absent,available,,,,
+51,absent,absent,absent,absent,,,,
+52,absent,available,available,available,S1 S2 S3,T2 T3,T2 T3,T2 T3
+52,absent,available,absent,available,,T2 T3,T2 T3,T2 T3
+52,absent,absent,available,available,,T2,T2,T2
+52,absent,absent,absent,available,,T2,T2,T2
+53,absent,available,available,absent,S1 S3,T2 T3,T2 T3,T2 T3
+53,absent,available,absent,absent,,T2 T3,T2 T3,T2 T3
+53,absent,absent,available,absent,,T2,T2,T2
+53,absent,absent,absent,absent,,T2,T2,T2
+54,absent,available,available,available,S1 S2 S3,T2 T3 T4,T2 T3 T4,T2 T3 T4
+54,absent,available,available,absent,S1 S3,T2 T3 T4,T2 T3 T4,T2 T3 T4
+54,absent,available,absent,available,,T2 T3,T2 T3,T2 T3
+54,absent,available,absent,absent,,T2 T3,T2 T3,T2 T3
+54,absent,absent,available,available,,T2,T2,T2
+54,absent,absent,available,absent,,T2,T2,T2
+54,absent,absent,absent,available,,T2,T2,T2
+54,absent,absent,absent,absent,,T2,T2,T2
+55,available,available,available,available,S1 S2 S3 S4,T1,T1,T1
+55,absent,available,available,available,S1 S2 S3,T1,T1,T1
+56,available,available,available,absent,S1 S3,,,
+56,absent,available,available,absent,S1 S3,,,
+57,available,available,available,available,S1 S2 S3 S4,T1 T4,T4 T1,T4 T1
+57,available,available,available,absent,S1 S3,T1 T4,T4,T4
+57,absent,available,available,available,S1 S2 S3,T1 T4,T4 T1,T4 T1
+57,absent,available,available,absent,S1 S3,T1 T4,T4,T4
+58,available,available,absent,available,,,,
+58,absent,available,absent,available,,,,
+59,available,available,absent,absent,,,,
+59,absent,available,absent,absent,,,,
+60,available,available,absent,available,,,,
+60,available,available,absent,absent,,,,
+60,absent,available,absent,available,,,,
+60,absent,available,absent,absent,,,,
+61,available,available,available,available,S1 S2 S3 S4,T1 T3,T3 T1,T3 T1
+61,available,available,absent,available,,T1 T3,T3,T3
+61,absent,available,available,available,S1 S2 S3,T1 T3,T3 T1,T3 T1
+61,absent,available,absent,available,,T1 T3,T3,T3
+62,available,available,available,absent,S1 S3,T3,T3,T3
+62,available,available,absent,absent,,T3,T3,T3
+62,absent,available,available,absent,S1 S3,T3,T3,T3
+62,absent,available,absent,absent,,T3,T3,T3
+63,available,available,available,available,S1 S2 S3 S4,T1 T3 T4,T3 T4 T1,T3 T4 T1
+63,available,available,available,absent,S1 S3,T1 T3 T4,T3 T4,T3 T4
+63,available,available,absent,available,,T1 T3,T3,T3
+63,available,available,absent,absent,,T1 T3,T3,T3
+63,absent,available,available,available,S1 S2 S3,T1 T3 T4,T3 T4 T1,T3 T4 T1
+63,absent,available,available,absent,S1 S3,T1 T3 T4,T3 T4,T3 T4
+63,absent,available,absent,available,,T1 T3,T3,T3
+63,absent,available,absent,absent,,T1 T3,T3,T3
+64,available,absent,available,available,,,,
+64,absent,absent,available,available,,,,
+65,available,absent,available,absent,,,,
+65,absent,absent,available,absent,,,,
+66,available,absent,available,available,,,,
+66,available,absent,available,absent,,,,
+66,absent,absent,available,available,,,,
+66,absent,absent,available,absent,,,,
+67,available,absent,absent,available,,,,
+67,absent,absent,absent,available,,,,
+68,available,absent,absent,absent,,,,
+68,absent,absent,absent,absent,,,,
+69,available,absent,absent,available,,,,
+69,available,absent,absent,absent,,,,
+69,absent,absent,absent,available,,,,
+69,absent,absent,absent,absent,,,,
+70,available,absent,available,available,,,,
+70,available,absent,absent,available,,,,
+70,absent,absent,available,available,,,,
+70,absent,absent,absent,available,,,,
+71,available,absent,available,absent,,,,
+71,available,absent,absent,absent,,,,
+71,absent,absent,available,absent,,,,
+71,absent,absent,absent,absent,,,,
+72,available,absent,available,available,,,,
+72,available,absent,available,absent,,,,
+72,available,absent,absent,available,,,,
+72,available,absent,absent,absent,,,,
+72,absent,absent,available,available,,,,
+72,absent,absent,available,absent,,,,
+72,absent,absent,absent,available,,,,
+72,absent,absent,absent,absent,,,,
+73,available,available,available,available,S1 S2 S3 S4,T1 T2,T2 T1,T2 T1
+73,available,absent,available,available,,T1 T2,T2,T2
+73,absent,available,available,available,S1 S2 S3,T1 T2,T2 T1,T2 T1
+73,absent,absent,available,available,,T1 T2,T2,T2
+74,available,available,available,absent,S1 S3,T2,T2,T2
+74,available,absent,available,absent,,T2,T2,T2
+74,absent,available,available,absent,S1 S3,T2,T2,T2
+74,absent,absent,available,absent,,T2,T2,T2
+75,available,available,available,available,S1 S2 S3 S4,T1 T2 T4,T2 T4 T1,T2 T4 T1
+75,available,available,available,absent,S1 S3,T1 T2 T4,T2 T4,T2 T4
+75,available,absent,available,available,,T1 T2,T2,T2
+75,available,absent,available,absent,,T1 T2,T2,T2
+75,absent,available,available,available,S1 S2 S3,T1 T2 T4,T2 T4 T1,T2 T4 T1
+75,absent,available,available,absent,S1 S3,T1 T2 T4,T2 T4,T2 T4
+75,absent,absent,available,available,,T1 T2,T2,T2
+75,absent,absent,available,absent,,T1 T2,T2,T2
+76,available,available,absent,available,,,,
+76,available,absent,absent,available,,,,
+76,absent,available,absent,available,,,,
+76,absent,absent,absent,available,,,,
+77,available,available,absent,absent,,,,
+77,available,absent,absent,absent,,,,
+77,absent,available,absent,absent,,,,
+77,absent,absent,absent,absent,,,,
+78,available,available,absent,available,,,,
+78,available,available,absent,absent,,,,
+78,available,absent,absent,available,,,,
+78,available,absent,absent,absent,,,,
+78,absent,available,absent,available,,,,
+78,absent,available,absent,absent,,,,
+78,absent,absent,absent,available,,,,
+78,absent,absent,absent,absent,,,,
+79,available,available,available,available,S1 S2 S3 S4,T1 T2 T3,T2 T3 T1,T2 T3 T1
+79,available,available,absent,available,,T1 T2 T3,T2 T3,T2 T3
+79,available,absent,available,available,,T1 T2,T2,T2
+79,available,absent,absent,available,,T1 T2,T2,T2
+79,absent,available,available,available,S1 S2 S3,T1 T2 T3,T2 T3 T1,T2 T3 T1
+79,absent,available,absent,available,,T1 T2 T3,T2 T3,T2 T3
+79,absent,absent,available,available,,T1 T2,T2,T2
+79,absent,absent,absent,available,,T1 T2,T2,T2
+80,available,available,available,absent,S1 S3,T2 T3,T2 T3,T2 T3
+80,available,available,absent,absent,,T2 T3,T2 T3,T2 T3
+80,available,absent,available,absent,,T2,T2,T2
+80,available,absent,absent,absent,,T2,T2,T2
+80,absent,available,available,absent,S1 S3,T2 T3,T2 T3,T2 T3
+80,absent,available,absent,absent,,T2 T3,T2 T3,T2 T3
+80,absent,absent,available,absent,,T2,T2,T2
+80,absent,absent,absent,absent,,T2,T2,T2
+81,available,available,available,available,S1 S2 S3 S4,T1 T2 T3 T4,T2 T3 T4 T1,T2 T3 T4 T1
+81,available,available,available,absent,S1 S3,T1 T2 T3 T4,T2 T3 T4,T2 T3 T4
+81,available,available,absent,available,,T1 T2 T3,T2 T3,T2 T3
+81,available,available,absent,absent,,T1 T2 T3,T2 T3,T2 T3
+81,available,absent,available,available,,T1 T2,T2,T2
+81,available,absent,available,absent,,T1 T2,T2,T2
+81,available,absent,absent,available,,T1 T2,T2,T2
+81,available,absent,absent,absent,,T1 T2,T2,T2
+81,absent,available,available,available,S1 S2 S3,T1 T2 T3 T4,T2 T3 T4 T1,T2 T3 T4 T1
+81,absent,available,available,absent,S1 S3,T1 T2 T3 T4,T2 T3 T4,T2 T3 T4
+81,absent,available,absent,available,,T1 T2 T3,T2 T3,T2 T3
+81,absent,available,absent,absent,,T1 T2 T3,T2 T3,T2 T3
+81,absent,absent,available,available,,T1 T2,T2,T2
+81,absent,absent,available,absent,,T1 T2,T2,T2
+81,absent,absent,absent,available,,T1 T2,T2,T2
+81,absent,absent,absent,absent,,T1 T2,T2,T2

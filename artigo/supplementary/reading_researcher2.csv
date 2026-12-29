@@ -1,0 +1,31 @@
+key,study,S,A,D,V,C,F,reader,version_read_pt,remarks_pt
+nassehi2006,Nassehi et al. (2006),p,y,p,p,p,n,Researcher 2,"Editora (Elsevier), cópia em Academia.edu",O texto disponibilizado intercala trechos das duas colunas da edição publicada.
+azab2007,Azab and ElMaraghy (2007),p,y,p,n,p,n,Researcher 2,Editora (CIRP Annals),
+maq2008,Ma et al. (2008),p,y,y,p,y,n,Researcher 2,"Editora (Elsevier), cópia da Universidade de Alberta",
+wangchange2013,Wang et al. (2013),p,y,y,p,p,n,Researcher 2,Editora (CAD Solutions),
+bergagard2013,Bergagård and Fabian (2013),p,p,y,n,y,y,Researcher 2,Editora (MDPI),Para C considerei a operação interrompida por falha. O diagnóstico e a correção física anterior ficam fora do método.
+danjou2017,Danjou et al. (2017),p,p,y,p,p,n,Researcher 2,Editora (Taylor & Francis),"No demonstrador, o NC Simul Machine 9 substitui a máquina CNC."
+liuli2019,Liu and Li (2019),y,p,p,n,y,n,Researcher 2,Editora (Elsevier),Interpretei a interrupção por indisponibilidade da ferramenta como recusa de continuar a operação vigente.
+leewc2019,Lee et al. (2019),y,p,p,y,p,n,Researcher 2,Editora (MDPI),O limite para ajuste de curvas é interno à geração. A causa física de cada desvio não é isolada.
+wu2021,Wu et al. (2021),p,p,p,n,p,n,Researcher 2,Editora (Elsevier),
+dahl2021,Dahl et al. (2021),p,y,y,n,y,y,Researcher 2,Editora (MDPI),A verificação é limitada ao modelo e ao horizonte de busca. A seção 6.2 admite repetição indefinida em falhas persistentes sem contador.
+dharmawardhana2021,Dharmawardhana et al. (2021),p,p,n,p,p,n,Researcher 2,Editora (MDPI),Em V considerei a precisão de posicionamento como verificação parcial do movimento.
+xin2022,Xin et al. (2022),y,p,y,y,p,n,Researcher 2,Editora (MDPI),A comparação dimensional integra a arquitetura. O ensaio compara imagens de desgaste real e simulado.
+zhao2022,Zhao et al. (2022),p,p,p,p,p,n,Researcher 2,"Editora (SpringerOpen, via PMC)",Considerei a posição na camada um indicador parcial da geometria. O ensaio usa somente simulação.
+denkena2023,Denkena et al. (2023),y,p,p,p,p,n,Researcher 2,"Editora (Springer), HTML",A simulação remove dexels da peça a cada passo e também considera a fronteira aço–alumínio.
+gllm2025,Abdelaal et al. (2025),p,p,y,p,y,n,Researcher 2,Preprint (arXiv v1),
+vinetti2025,Vinetti and Fabian (2025),p,y,y,n,p,y,Researcher 2,"IEEE, cópia do repositório Chalmers",O conflito e a intervenção ocorrem no modelo discreto. A gestão de exceções na execução é uma aplicação sugerida.
+caas2025,Zhang et al. (2025),p,p,p,p,p,n,Researcher 2,Editora (Elsevier),
+heide2025,Heide et al. (2025),y,p,p,y,p,n,Researcher 2,Editora (MDPI),A verificação refere-se à previsão de erro geométrico. O gráfico não documenta uma inspeção final independente.
+khanmap2026,Khan et al. (2026a),p,p,y,n,y,n,Researcher 2,Preprint (arXiv v2),A proposta avaliada é o vínculo entre anotação e feature. A decisão final cabe ao revisor.
+arch_kg4cut2026,Olarte Martinez et al. (2026),p,n,p,n,p,n,Researcher 2,"Editora (Springer, repositório Polimi)",
+lee2026,Lee (2026),y,p,y,p,y,y,Researcher 2,Preprint (arXiv v3),A prova se limita ao modelo. O texto declara uma condição de saída sem provar a convergência do gerador e prevê validação experimental futura.
+hoang2026,Hoang et al. (2026),p,y,y,y,y,n,Researcher 2,"Editora (Elsevier, cópia do autor)",A deriva é um indicador indireto de desgaste. O resíduo sistemático admite várias causas. A compensação foi avaliada em simulação.
+cncgen2026,Zhou et al. (2026),y,p,p,y,p,n,Researcher 2,Preprint (arXiv v1),"Os 800 registros reais são avaliados por simulação em grade de 4 mm, sem comprovar tolerâncias de fabricação."
+millbill2026,Savrasov et al. (2026),y,y,y,y,y,n,Researcher 2,Preprint (arXiv v2),"O ensaio é virtual. A seção 5 exclui a verificação de roscas, fixação e curso da máquina."
+verifycam2026,Hong and Lee (2026),y,p,y,y,y,n,Researcher 2,Preprint (arXiv v1),Os critérios geométricos atuam após a prévia. O controle prévio decorre da validação dos parâmetros na gramática aberta.
+campean2026,Campean and Pop (2026),p,p,n,y,p,n,Researcher 2,Editora (MDPI),O reparo manual é pontual. A rejeição documentada ocorre depois da usinagem.
+dai2026,Dai et al. (2026),p,p,p,n,p,n,Researcher 2,Editora (MDPI),"Para S, considerei o CAD do produto uma representação estática da peça acabada. A busca de C serve à preparação dos dados."
+langula2026,Langula and Brosius (2026),y,y,p,p,p,n,Researcher 2,Editora (MDPI),Considerei o bloqueio físico entre features um conflito. A triagem coletiva precede a escolha de uma operação.
+wangrz2026,Wang et al. (2026),p,n,p,n,p,n,Researcher 2,Editora (MDPI),
+zhangwx2026,Zhang and Wang (2026),p,p,p,y,p,n,Researcher 2,Editora (MDPI),O estado medido antecede o fresamento e não é atualizado entre passes.

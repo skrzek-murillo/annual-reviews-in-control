@@ -1,0 +1,38 @@
+\section{Research agenda}\label{sec:agenda}
+
+The review and the model lead to six open problems. Table~\ref{tab:agenda} states a testable outcome for each.
+
+\begin{table}[htbp]\centering\small
+\caption{Open problems for supervised plan revision.}\label{tab:agenda}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.24\linewidth}YY@{}}\toprule
+Problem & Why it is open & Testable outcome \\ \midrule
+1. Stock as an estimated state & Mesh and registration errors are rarely propagated into acceptance decisions & Bounds $u$ validated against measured parts, with rates of false release and unclear results \\ \addlinespace[2pt]
+2. Minimal observation & Full comparison is costly, and the review found no method for choosing the cheapest sufficient check & Smallest set of checks that preserves safe release for a class of features \\ \addlinespace[2pt]
+3. Attribution through the workpiece & Feature graphs and CAM validity flags omit dependencies carried by the stock, and bisection needs exact comparisons & Correct identification of the first offending cut with inexact comparisons and interacting features \\ \addlinespace[2pt]
+4. Many requirements at once & The model grows with the product of features, setups and operations & Compositional or local supervisors that preserve nonblocking behaviour for a complete part \\ \addlinespace[2pt]
+5. Unverified planners & Language models change with each version, and repeated runs differ & Guarantees that hold for any planner, with progress measured over repeated runs \\ \addlinespace[2pt]
+6. Human authority & Referral is treated as an exit, with little study of the workload it creates & Rate, cause and resolution time of referrals under realistic changes \\ \bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Estimation and choice of checks}
+Problems 1 and 2 are close to established topics in control. The hidden stock state suggests set-valued estimation, where the supervisor keeps every workpiece consistent with its observations. Choosing among a rule, a local section, a coarse simulation and a fine one resembles sensor activation \citep{sears2016}. That theory assumes sensors that report an event correctly when switched on. A geometric check instead has a price that grows with its resolution and may return \ev{unclear}. Table~\ref{tab:runs} shows that the order of the checks matters too. A useful answer would specify, for a class of features and a rate of faults, which check can be omitted and which stock should be compared first. Online methods with limited lookahead \citep{moulton2022} are a natural candidate, because the plan changes while it is being checked.
+
+\paragraph{Scale}
+A part with 100 features cannot be supervised by composing 100 copies of the route model. Many features do not interact, however, and geometric independence is computable. Compositional synthesis \citep{malik2023} could exploit it if swept volumes were used to decide which supervisors share events. The same analysis would show where a change can stop propagating.
+
+\paragraph{Learning planners and people}
+The propositions protect release whatever the planner proposes and make revision end. Neither ensures that a good plan is found, and a poor planner produces a safe loop that refers everything. Reports should therefore give the safety of released plans and the rate of release separately, with the dispersion over repeated runs, which \citet{moradzadeh2026} found in only 31 of 164 studies. Shielding \citep{alshiekh2018} and learning methods for DES \citep{ren2026} offer starting points, provided that the abstraction includes the stock. For the engineer who receives a referral, the reason for an operation matters as much as its geometry. Eliciting such reasons is a task in itself \citep{fenoglio2022}.
+
+\subsection{Recommended reporting}
+Studies of CAM agents would be easier to compare if they reported:
+\begin{enumerate}
+\item the states and events that the supervisor observes, and the level of each check (syntax, path, stock, machine or physical part);
+\item the bound on the comparison error and the treatment of results inside it;
+\item the fraction of faulty proposals $p$, the fraction caught before geometry $s$ and the rate of false rejection $a$;
+\item the rule for rejection, including the stock from which a revision restarts and the budget after which the loop ends;
+\item validity, warnings, geometry and collisions of the CAM system as separate records;
+\item all attempts, including referrals and failures, with dispersion over repeated runs;
+\item a baseline with the same tools and checks but without agents.
+\end{enumerate}
+

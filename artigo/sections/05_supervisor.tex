@@ -1,0 +1,171 @@
+\section{A discrete-event model of plan revision}\label{sec:supervisor}
+
+This section builds the model in two steps. The first covers one requirement, such as a finished bore, and one cut at a time, which is enough to contain the difficulty found in the review. The second extends it to a route of several cuts and an incoming stock that may be damaged (Section~\ref{sec:route}). Both are executable, and the scripts in the supplement reproduce the results given here. The propositions apply standard arguments on partial observation and finite runs to this plant. They serve the tutorial and are not offered as new general results on DES.
+
+\subsection{Plant, events and specification}
+Let the plant be $G=(Q,\Sigma,\delta,q_0,Q_m)$ with event set $\Sigma=\Sigma_c\cup\Sigma_{uc}$, divided into controllable and uncontrollable events. A state has three parts: the phase of the revision, the true condition of the simulated workpiece and the latest evidence. The condition of the workpiece is defined by two depths over the whole requirement: $e^{+}\ge 0$, the largest depth of material left beyond the nominal surface, and $e^{-}\ge 0$, the largest depth removed below it. With acceptance limits $\tau^{+}$ and $\tau^{-}$, the stock is
+\begin{equation}\label{eq:states}
+\begin{cases}
+L\ \text{(lost)} & e^{-}>\tau^{-},\\
+F\ \text{(finished)} & e^{-}\le\tau^{-}\ \text{and}\ e^{+}\le\tau^{+},\\
+U\ \text{(unfinished)} & e^{-}\le\tau^{-}\ \text{and}\ e^{+}>\tau^{+}.
+\end{cases}
+\end{equation}
+Each bore of a part has its own requirement and its own condition. The plant starts in state $U$, before any proposal, so it assumes an incoming stock without damage. Table~\ref{tab:events} lists the events. The outcome of a cut belongs to $\Sigma_{uc}$ and is \emph{unobservable} at the time of cutting. The supervisor knows that the simulation has run but not whether the material is right. Marked states $Q_m$ are a released plan and a proposal referred to the engineer.
+
+\begin{table}[htbp]\centering\small
+\caption{Events in the plan revision model.}\label{tab:events}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.30\linewidth}ccY@{}}\toprule
+Event & Controllable & Observable & Meaning \\ \midrule
+\ev{propose}, \ev{edit} & yes & yes & Submit a proposal, or withdraw it for revision \\ \addlinespace[2pt]
+\ev{pass}, \ev{conflict}, \ev{missing} & no & yes & Result of the rule-based screen \\ \addlinespace[2pt]
+\ev{execute} & yes & yes & Generate the path and cut the virtual stock \\ \addlinespace[2pt]
+\ev{finish}, \ev{short}, \ev{over} & no & no & True effect on the stock: $F$, $U$ or $L$ \\ \addlinespace[2pt]
+\ev{compare} & yes & yes & Compare the stock with the target \\ \addlinespace[2pt]
+\ev{match}, \ev{excess}, \ev{loss} & no & yes & Result of that comparison \\ \addlinespace[2pt]
+\ev{restart} & yes & yes & Discard the branch and return to the last valid stock \\ \addlinespace[2pt]
+\ev{refer}, \ev{release} & yes & yes & Ask the engineer, or accept the plan \\ \addlinespace[2pt]
+\ev{change}, \ev{supply} & no & yes & Revision of part, tool or setup, or new information \\ \bottomrule
+\end{tabularx}
+\end{table}
+
+The state $L$ is absorbing for cuts. Let $S_k$ be the stock after cut $k$, $W_k$ the volume it sweeps and $T$ the material that must remain, that is, the target less a layer of depth $\tau^{-}$. Then
+\begin{equation}\label{eq:loss}
+S_k=S_{k-1}\setminus W_k \quad\Longrightarrow\quad T\setminus S_{k-1}\subseteq T\setminus S_k,
+\end{equation}
+because a subtractive process can only shrink the stock. Lost material can be recovered only by \ev{restart}, which abandons the branch. On a physical part there is no such event, and a loss calls for inspection and a disposition decision.
+
+The specification has four requirements.
+\begin{description}[leftmargin=2.2em,labelwidth=1.7em]
+\item[E1] A cut is executed only after the current proposal has passed the screen.
+\item[E2] No cut is executed on a stock in state $L$. (Section~\ref{sec:route} relaxes this for virtual cuts.)
+\item[E3] A plan is released only if its stock is in state $F$.
+\item[E4] After the supervisor has observed $B$ failed checks without new information, no further proposal is made.
+\end{description}
+A failed check is any result other than \ev{pass} or \ev{match}. E4 counts the failures that the supervisor \emph{observes}. The supplement also reports the case in which all failures count, which changes the size of the model and not what can be released.
+All four disable controllable events only, so no uncontrollable event can violate them. For $B=3$ the plant has 75 states and the composition with the specification has 140. The fixed-point synthesis removes none of them, so under full observation the specification itself is controllable and nonblocking. The option \ev{refer} is essential to this result. If it is removed, the budget in E4 creates states from which neither release nor any other completion can be reached. A limit on iterations must therefore be paired with an exit.
+
+Nonblocking means that release or referral always \emph{remains reachable}. It does not mean that either will occur, because a supervisor could compare the same stock for ever. A fifth requirement removes this possibility.
+\begin{description}[leftmargin=2.2em,labelwidth=1.7em]
+\item[E5] Between two inputs from outside (\ev{change} or \ev{supply}), \ev{propose}, \ev{compare} and, in the route model of Section~\ref{sec:route}, \ev{restart} and \ev{replace} are used at most $K$ times in total.
+\end{description}
+
+\begin{figure}[htbp]\centering
+\scalebox{.95}{\input{figures/automaton}}
+\caption{Simplified view of the supervised revision cycle.}\label{fig:automaton}
+\end{figure}
+
+\subsection{What the supervisor must observe}
+Full observation is unrealistic, since E2 and E3 refer to the hidden stock. Let $P$ be the projection that erases unobservable events. A supervisor under partial observation makes the same decision after any two strings with the same projection \citep{linwonham1988}.
+
+\begin{proposition}\label{prop:screen}
+Suppose the results of \ev{compare} are not observed. Suppose also that every executed cut can have the effect \ev{over}, or that the stock from which the current branch started can already be in state $L$ without this being observed. Then every supervisor that satisfies E3 never enables \ev{release}.
+\end{proposition}
+\begin{proof}
+Suppose \ev{release} is enabled after a string $w$. The plant permits \ev{release} only after a cut, so $w$ contains a last \ev{execute}, followed by an unobservable outcome. Under the first assumption, obtain $w'$ from $w$ by replacing that outcome by \ev{over}. Under the second, replace the condition of the stock that starts the last branch, after the last \ev{restart}, \ev{replace} or \ev{change} if there is one, by $L$. In both cases set any later comparison result to \ev{loss}. By assumption $w'$ is possible, and since only unobserved events differ, $P(w')=P(w)$. The supervisor must therefore also enable \ev{release} after $w'$. The stock is then in state $L$, in the second case by Eq.~\eqref{eq:loss}, because only cuts separate it from the start of the branch. This violates E3.
+\end{proof}
+
+The second assumption does not occur in the plant above, which starts each branch in $U$. It belongs to the route model. In the shortest instance of the first, both runs are observed as \ev{propose}, \ev{pass}, \ev{execute}. The hidden effect is \ev{finish} in one and \ev{over} in the other, and E3 allows release only in the first. Section~\ref{sec:b05} gives an instance with a trajectory from a CAM system. The proposition concerns any screen, however detailed, that leaves the effect of the cut undetermined. It does not make screens useless. It states what they cannot certify. If a screen proves that the swept volumes respect the target and also knows the incoming stock, the assumption fails, but such a screen has become a geometric verification.
+
+\begin{proposition}\label{prop:sound}
+Suppose \ev{match} occurs only if the stock is in state $F$. A policy that enables \ev{release} only when the latest event is \ev{match} satisfies E3.
+\end{proposition}
+\begin{proof}
+When the latest event is \ev{match}, the stock was in state $F$ at the comparison. No cut, restart or change has occurred since, so the stock is still in state $F$.
+\end{proof}
+
+The condition is sufficient and not necessary. A policy based on the set of states consistent with the observations keeps \ev{release} enabled after \ev{match}, \ev{compare}, \ev{unclear}, because a comparison removes no material. After a \ev{change}, both withdraw the earlier result.
+
+\begin{proposition}\label{prop:end}
+Let $K\ge 1$, let the supervisor obey E5 and let its policy keep \ev{refer} enabled in every unmarked phase in which the supervisor decides. Then, in the model above and in the route model, every sequence of events without \ev{change} or \ev{supply} is finite, and one that cannot be continued ends in release or referral.
+\end{proposition}
+\begin{proof}
+Exclude \ev{change} and \ev{supply}. In the one-cut model, a proposal can be repeated only through \ev{propose} and the phase after a cut only through \ev{compare}, so every cycle contains one of them. In the route model, \ev{execute} moves to the next cut, and only \ev{restart} and \ev{replace} move back. A cycle therefore contains one of these two, or it stays at one cut and contains \ev{compare} or \ev{propose}. E5 allows $K$ such events in total, so the sequence is finite. In a phase that waits for the plant, an uncontrollable or unobservable event is possible. In every other unmarked phase the policy keeps \ev{refer} enabled. E1 to E5 allow this, because none of them disables the event. A sequence that cannot be continued is therefore in a marked state.
+\end{proof}
+
+An exhaustive search confirms the proposition for $K=2$, 4, 6 and 8, in the one-cut model and in routes of one to three cuts. Without E5 it returns cycles such as \ev{compare}, \ev{match}. The result guarantees an end and not a released plan: a loop that always refers also satisfies it.
+
+We computed the policy that enables an event only if it is legal in every state consistent with the observations. It works online, since each decision needs only the current state estimate \citep{moulton2022}. Table~\ref{tab:synthesis} gives the outcome. With an exact comparison, the policy releases only finished stocks and is nonblocking. If the results of the comparison are hidden, it is still nonblocking, but only because every proposal can be referred. The loop is safe and useless. The same holds if the comparison is \emph{tolerant}, that is, if it may report \ev{match} for an unfinished stock. The policy is safe but not claimed to be maximal. A maximally permissive one \citep{yin2016} could enable more events, but by Proposition~\ref{prop:screen} it could not enable \ev{release} without a comparison.
+
+\begin{table}[htbp]\centering\small
+\caption{Behaviour of the safe policy for different observations.}\label{tab:synthesis}
+\begin{tabularx}{\linewidth}{@{}Yrrll@{}}\toprule
+Information available & Plant states & Closed-loop states & Nonblocking & Stocks released \\ \midrule
+Screen, comparison results hidden & 75 & 173 & yes, by referral & none \\
+Screen and exact comparison & 75 & 287 & yes & $F$ \\
+Screen and tolerant comparison & 79 & 275 & yes, by referral & none \\
+Comparison with \ev{unclear} outcome & 87 & 357 & yes & $F$ \\
+Exact comparison, no referral & 60 & 178 & no & $F$ \\ \bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Comparison with finite accuracy}\label{sec:guard}
+No comparison is exact. Mesh export, registration and discretisation introduce an error. Let $\hat e^{\pm}$ be the estimates of the two depths and $u$ a bound with $|\hat e^{\pm}-e^{\pm}|\le u$. Proposition~\ref{prop:sound} applies if the comparison returns
+\begin{equation}\label{eq:guard}
+\begin{cases}
+\text{\ev{loss}} & \hat e^{-}> \tau^{-}+u,\\
+\text{\ev{match}} & \hat e^{-}\le \tau^{-}-u \ \text{ and }\ \hat e^{+}\le \tau^{+}-u,\\
+\text{\ev{excess}} & \hat e^{-}\le \tau^{-}-u \ \text{ and }\ \hat e^{+}> \tau^{+}+u,\\
+\text{\ev{unclear}} & \text{otherwise.}
+\end{cases}
+\end{equation}
+With Eq.~\eqref{eq:states}, each of the first three answers implies the matching state: \ev{loss} implies $L$, \ev{match} implies $F$ and \ev{excess} implies $U$. \ev{loss} takes precedence because an \ev{edit} can remove excess material but only a \ev{restart} can recover lost material. The added outcome \ev{unclear} is uncontrollable and observable, and leads to a finer comparison or a referral. This \emph{guarded} comparison restores the release of finished stocks (Table~\ref{tab:synthesis}). If $u>\tau^{\pm}$, no result can be a match and the resolution has to be improved first. The bound $u$ needs its own justification, for example from the mesh tolerance or from an independent calculation.
+
+\subsection{From one cut to a route}\label{sec:route}
+The second model follows a route of $n$ cuts and keeps the stocks $S_0,\dots,S_n$, where $S_0$ is the incoming one. Its hidden state is the index $m$ of the first stock with a loss, if any, and whether the last surface is finished. The incoming stock is \ev{sound} or \ev{damaged}, and the supervisor does not see which. It may compare any stored stock, restart from a stored stock known to be free of loss, or replace the blank.
+
+\begin{proposition}\label{prop:first}
+Let the stocks $S_0,\dots,S_n$ be stored and let exact comparison show a loss in $S_n$. Then the first stock with a loss is found with at most $\lceil\log_2(n+1)\rceil$ further comparisons.
+\end{proposition}
+\begin{proof}
+By Eq.~\eqref{eq:loss}, a stock has a loss if and only if its index is at least $m$, with $m\in\{0,\dots,n\}$. A comparison of $S_j$ therefore tells whether $m\le j$, and bisection over $n+1$ candidates gives the bound.
+\end{proof}
+
+If $m=0$ the blank was damaged, and otherwise cut $m$ made the first loss. This is a form of active diagnosis \citep{sampath1998}, made simple because loss is absorbing. It finds only the first cause: a second one appears when the revised route is run.
+
+Table~\ref{tab:route} gives the safe policy for two cuts. E2 separates two uses. For a physical part it must hold strictly, so every stock is compared before it is cut. For a virtual cut, a damaged branch costs only computing time, and E2 can be relaxed. The supervisor may then run the whole route, compare the last stock once and search the stored stocks only after a loss. Safety of release does not depend on this choice.
+
+\begin{table}[htbp]\centering\small
+\caption{Safe policy for a route of two cuts with a possibly damaged incoming stock.}\label{tab:route}
+\begin{tabularx}{\linewidth}{@{}lYccccc@{}}\toprule
+E2 & Stocks that can be compared & Cut 1 & Cut 2 & Release & Comparisons to release & To find the first loss \\ \midrule
+Strict & none, or only the last & no & no & no & -- & -- \\
+Strict & all & yes & yes & yes & 3 & 2 \\ \addlinespace[2pt]
+Relaxed & none & yes & yes & no & -- & -- \\
+Relaxed & only the last & yes & yes & yes & 1 & not possible \\
+Relaxed & all & yes & yes & yes & 1 & 2 \\ \bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Propagation of a change}
+The event \ev{change} has a different effect in the two models. The one-cut model has no memory of earlier cuts, so \ev{change} returns to the blank. This is safe but discards valid results. In the route model, a change of cut $j$ returns to $S_{j-1}$ and keeps what is known of $S_0,\dots,S_{j-1}$. The reason is that cut $k$ depends only on its own data and on the stock left by cut $k-1$, so its evidence remains valid if none of the first $k$ cuts uses changed data. The rule needs only the order of the operations. It can be relaxed if a comparison shows that the intermediate stock is unchanged wherever later cutters and holders pass. Applied to every combination of four tool revisions in the industrial routes, it marks 159 decisions for review. Checking only the operations that use a revised tool would overlook 47 of them.
+
+\subsection{Cost of screening and geometric verification}\label{sec:cost}
+A screen cannot replace geometric comparison, but it can reduce the number of comparisons. Consider $N$ proposals of which a fraction $p$ would fail, and assume that one revision repairs a failing proposal. Without a screen, $N(1+p)$ comparisons are needed. A screen that catches a fraction $s$ of the failing proposals and wrongly rejects none requires $N(1+p(1-s))$. The relative saving is
+\begin{equation}\label{eq:saving}
+\eta=\frac{ps}{1+p}\le\frac12 .
+\end{equation}
+E1 demands that revised proposals are screened as well, so there are $N(1+p)$ screenings. Let a comparison, including path generation, cost $c_v$, a screening cost $c_s$, and a wrongly rejected sound proposal cost $c_r$, including its second screening. If this happens to a fraction $a$ of the sound proposals, the screen reduces total cost when
+\begin{equation}\label{eq:breakeven}
+p\,s\,c_v > (1+p)\,c_s+(1-p)\,a\,c_r .
+\end{equation}
+With $a=0$ this reads $c_s/c_v<\eta$. The fraction of comparisons that a screen saves is also the largest price, relative to a comparison, at which it pays.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.62\linewidth]{figures/screening_saving.pdf}
+\caption{Geometric comparisons saved by a screen, Eq.~\eqref{eq:saving}.}\label{fig:saving}
+\end{figure}
+
+Figure~\ref{fig:saving} shows that a reported saving is mainly a statement about the test set. With one failing proposal in ten, even a perfect screen saves 9.1\%. Comparisons between systems should therefore report $p$, $s$ and $a$ separately.
+
+\subsection{Implementation around a CAM system}\label{sec:architecture}
+Figure~\ref{fig:architecture} maps the model to an architecture for agent-assisted CAM. It builds on our earlier work on knowledge integration, parameter reconfiguration and cost estimation \citep{jiii,skrzek2026knowledge,skrzek2025reconfiguration,afr}. Three planning roles share a set of reference ontologies: strategy selects the operation and its purpose, tooling selects the assembly, and parameter sets the cutting conditions. The supervisor is separate from all three. It is deterministic, records the version of every input and is the only component that can release a plan.
+
+\begin{figure}[htbp]\centering
+\scalebox{.84}{\input{figures/architecture}}
+\caption{Reference architecture for supervised, agent-assisted CAM.}\label{fig:architecture}
+\end{figure}
+
+The CAM system provides several of the observations. In Autodesk Fusion, the programming interface reports whether a toolpath is valid with respect to its current inputs \citep{fusionvalid} and can regenerate paths \citep{fusiongeneration}, and the simulation displays the distance between stock and model \citep{fusioncompare}. A valid path is neither a \ev{pass} nor a \ev{match}, and it need not reflect a change in the incoming stock (Section~\ref{sec:native}). A warning on a valid path should count as an observation that requests verification. The supervisor therefore stores validity, warnings, geometry and collisions as four separate records.
+
+The propositions constrain the events, whoever proposes them. This is the main advantage of placing the guarantee in the supervisor: the planner can be replaced, including by a newer language model, without repeating the analysis.

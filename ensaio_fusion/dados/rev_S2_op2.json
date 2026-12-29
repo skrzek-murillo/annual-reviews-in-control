@@ -1,0 +1,1 @@
+{"route": "S2", "edited_op": 2, "old_mm": 10.0, "new_mm": 9.0, "strategies": ["adaptive", "drill", "contour3d"], "flags_after_edit": [true, false, true], "flags_after_regeneration": [true, true, true], "seconds": 6.8, "posted": true}

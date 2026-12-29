@@ -1,0 +1,11 @@
+[
+ {
+  "route": "S1",
+  "revised_op": 1,
+  "later_op": 2,
+  "strategy": "adaptive",
+  "input_stock_change_cm3": 15.058,
+  "flag_after_edit": true,
+  "flag_after_regeneration": false
+ }
+]

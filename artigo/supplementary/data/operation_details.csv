@@ -1,0 +1,15 @@
+scenario,source_file,operation_order,operation_name_pt,strategy_pt,strategy_en,tool,tool_type_pt,diameter_mm,cutting_edges,reported_tool_length_mm,max_rpm,max_feed_mm_min,cutting_distance_mm,rapid_distance_mm,estimated_time_s,tolerance_mm,stock_to_leave_mm,max_stepdown_mm,optimal_load_mm,max_stepover_mm,min_z_mm,max_z_mm,time_hms,share_of_total_pct
+S1,S1.html,1,Desbaste adaptativo 3D1,Adaptativo,3D adaptive,T3,Fresagem da face,40.0,4,150.0,5000.0,1000.0,18420.25,11133.05,1733,0.1,0.5,97.5,16.0,,-126.5,15.0,00:28:53,33.68318756073858
+S1,S1.html,2,Desbaste adaptativo 3D2,Adaptativo,3D adaptive,T2,fresa de topo plana,10.0,4,150.0,5000.0,1000.0,23988.09,34312.09,3382,0.1,0.5,25.0,4.0,,-126.5,15.0,00:56:22,65.73372206025267
+S2,S2.html,1,Desbaste adaptativo 3D2,Adaptativo,3D adaptive,T3,Fresagem da face,40.0,4,150.0,5000.0,1000.0,18420.25,11133.05,1733,0.1,0.5,97.5,16.0,,-126.5,15.0,00:28:53,30.489092188599578
+S2,S2.html,2,Furação2,Furação,Drilling,T4,perfurar,10.0,2,150.0,5000.0,1000.0,167.6,806.66,20,0.01,0.0,,,,-127.0,15.0,00:00:20,0.3518648838845883
+S2,S2.html,3,Contorno 3D1,Contorno,3D contour,T2,fresa de topo plana,10.0,4,150.0,5000.0,1000.0,57690.4,35283.41,3886,0.01,0.0,1.0,,,-92.0,15.0,01:04:46,68.36734693877551
+S3,S3.html,1,Plano1,Plano,Flat (Plano1),T3,Fresagem da face,40.0,4,150.0,5000.0,1000.0,4581.1,4381.04,329,0.01,0.0,,,28.0,-92.0,15.0,00:05:29,3.164983164983165
+S3,S3.html,2,Espiral com transformação1,Espiral com transformação,Morph Spiral,T2,fresa de topo plana,10.0,4,150.0,5000.0,1000.0,115697.51,89.21,6946,0.01,0.0,,,2.5,-92.0,15.0,01:55:46,66.82058682058683
+S3,S3.html,3,Furação1,Furação,Drill cycle,T2,fresa de topo plana,10.0,4,150.0,5000.0,333.333,167.6,806.66,40,0.01,0.0,,,,-127.0,15.0,00:00:40,0.3848003848003848
+S3,S3.html,4,Circular1,Circular,Circular,T2,fresa de topo plana,10.0,4,150.0,5000.0,1000.0,11151.32,23668.31,953,,0.0,1.0,,,-127.0,15.0,00:15:53,9.167869167869167
+S3,S3.html,5,Desbaste adaptativo 3D1,Adaptativo,3D adaptive,T2,fresa de topo plana,10.0,4,150.0,5000.0,1000.0,17399.09,27601.05,2096,0.1,0.5,25.0,4.0,,-126.5,15.0,00:34:56,20.163540163540162
+S4,S4.html,1,Face1,Faceamento,Facing,T1,Fresagem da face,80.0,6,48.0,5000.0,1000.0,1175.79,165.6,73,0.01,,,,56.0,-1.0,15.0,00:01:13,1.6712454212454213
+S4,S4.html,2,Contorno 3D3,Contorno,3D contour,T2,fresa de topo plana,10.0,4,150.0,5000.0,1000.0,57690.4,35283.41,3886,0.01,0.0,1.0,,,-92.0,15.0,01:04:46,88.96520146520146
+S4,S4.html,3,Plano1,Plano,Flat (Plano1),T3,Fresagem da face,40.0,4,150.0,5000.0,1000.0,4593.5,4367.9,330,0.01,0.0,,,28.0,-92.0,15.0,00:05:30,7.554945054945055
+S4,S4.html,4,Furação1,Furação,Drilling,T4,perfurar,10.0,2,150.0,5000.0,1000.0,167.6,806.66,20,0.01,0.0,,,,-127.0,15.0,00:00:20,0.45787545787545786

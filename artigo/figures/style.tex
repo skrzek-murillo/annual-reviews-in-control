@@ -1,0 +1,71 @@
+% Shared colours, node styles and pictograms of Figs. 1, 2 and 4.
+% The colours are those of the data plots. Every pictogram is drawn in a box of about 8 mm.
+\definecolor{fInk}{HTML}{191919}\definecolor{fSec}{HTML}{5A6470}\definecolor{fLine}{HTML}{B4BDC8}
+\definecolor{fDeep}{HTML}{0F4A96}\definecolor{fBlue}{HTML}{257DE0}\definecolor{fPale}{HTML}{E9F1FC}
+\definecolor{fOrange}{HTML}{C8500F}\definecolor{fOrangeL}{HTML}{F47230}\definecolor{fPeach}{HTML}{FDEEE5}
+\definecolor{fGreen}{HTML}{1B7F3B}\definecolor{fMint}{HTML}{E6F4EA}
+\definecolor{fGrey}{HTML}{F3F5F7}\definecolor{fSteel}{HTML}{CDD4DB}
+\tikzset{
+ fig/.style={font=\sffamily\footnotesize,text=fInk,>={Latex[length=2.1mm,width=1.7mm]},line cap=round,line join=round},
+ shade below/.style={preaction={fill=black!9,transform canvas={xshift=.55mm,yshift=-.55mm}}},
+ card/.style={shade below,draw=fLine,line width=.6pt,rounded corners=1.6mm,fill=white},
+ flow/.style={->,line width=1.1pt,draw=fDeep},
+ back/.style={->,line width=1.1pt,draw=fOrange},
+ chip/.style={rounded corners=1.5mm,inner xsep=1.7mm,inner ysep=.9mm,font=\sffamily\scriptsize,text depth=.25ex},
+ ic/.style={x=1mm,y=1mm,line width=.75pt,draw=fDeep,line cap=round,line join=round},
+ % sheet with a toolpath
+ plan/.pic={\begin{scope}[ic]\draw[fill=white](-3,-4)--(-3,4)--(1.4,4)--(3,2.4)--(3,-4)--cycle;\draw(1.4,4)--(1.4,2.4)--(3,2.4);
+  \draw[draw=fBlue](-1.9,1.2)--(1.7,1.2)--(1.7,-.1)--(-1.7,-.1)--(-1.7,-1.4)--(1.7,-1.4)--(1.7,-2.7)--(-1.2,-2.7);\fill[fBlue](-1.9,1.2)circle(.45);\end{scope}},
+ % sheet with a tick
+ released/.pic={\begin{scope}[ic,draw=fGreen]\draw[fill=white](-3,-4)--(-3,4)--(1.4,4)--(3,2.4)--(3,-4)--cycle;\draw(1.4,4)--(1.4,2.4)--(3,2.4);
+  \draw(-1.8,1.6)--(.2,1.6)(-1.8,.3)--(1.8,.3);\fill[fGreen](1.9,-2.7)circle(2.1);\draw[draw=white,line width=1pt](.9,-2.7)--(1.6,-3.4)--(2.9,-1.9);\end{scope}},
+ % shield with a stop bar
+ shield/.pic={\begin{scope}[ic]\draw[fill=fPale](0,4.2)..controls(1.4,3.3)and(2.6,3)..(3.6,3)..controls(3.8,-.6)and(2.6,-3)..(0,-4.3)..controls(-2.6,-3)and(-3.8,-.6)..(-3.6,3)..controls(-2.6,3)and(-1.4,3.3)..(0,4.2)--cycle;
+  \draw[line width=1.5pt](-.95,1.5)--(-.95,-1.5)(.95,1.5)--(.95,-1.5);\end{scope}},
+ % section of a pocket, dashed target, magnifier
+ verify/.pic={\begin{scope}[ic]\draw[fill=fSteel](-4.2,1.6)--(-2.2,1.6)--(-2.2,-1.2)--(1.6,-1.2)--(1.6,1.6)--(4,1.6)--(4,-3.8)--(-4.2,-3.8)--cycle;
+  \draw[draw=fOrangeL,densely dashed](-2.9,1.9)--(-2.9,-2)--(2.3,-2)--(2.3,1.9);
+  \draw[fill=white](1.4,1.8)circle(2);\draw[line width=1.3pt](2.85,.35)--(4.4,-1.2);\draw[draw=fSteel,line width=1.6pt](.2,1.1)--(1.4,1.1);\draw[draw=fOrangeL,densely dashed](1.9,3)--(1.9,.6);\end{scope}},
+ % one way in, tick or cross out
+ fork/.pic={\begin{scope}[ic]\draw(-4,0)--(-1.6,0)(-1.6,0)..controls(-.4,0)and(-.6,2.3)..(.5,2.3)(-1.6,0)..controls(-.4,0)and(-.6,-2.3)..(.5,-2.3);\fill(-1.6,0)[fDeep]circle(.55);
+  \fill[fGreen](2.4,2.3)circle(1.8);\draw[draw=white,line width=.95pt](1.6,2.3)--(2.2,1.7)--(3.2,2.9);
+  \fill[fOrange](2.4,-2.3)circle(1.8);\draw[draw=white,line width=.95pt](1.7,-3)--(3.1,-1.6)(1.7,-1.6)--(3.1,-3);\end{scope}},
+ % block with a pocket
+ stock/.pic={\begin{scope}[ic]\draw[fill=fSteel!55](-4.2,1.2)--(0,-.9)--(0,-4)--(-4.2,-1.9)--cycle;\draw[fill=fSteel](4.2,1.2)--(0,-.9)--(0,-4)--(4.2,-1.9)--cycle;
+  \draw[fill=white](0,3.3)--(4.2,1.2)--(0,-.9)--(-4.2,1.2)--cycle;\draw[draw=fBlue,fill=fPale](0,2.3)--(2.2,1.2)--(0,.1)--(-2.2,1.2)--cycle;\draw[draw=fBlue](-1.5,1.2)--(0,.45)--(1.5,1.2)(0,.45)--(0,.1);\end{scope}},
+ % list of cuts with one of them marked
+ attribute/.pic={\begin{scope}[ic]\foreach\y in{2.6,-2.6}{\draw[fill=fSteel!55,rounded corners=.3mm](-4,\y-.8)rectangle(1.6,\y+.8);}
+  \draw[draw=fOrange,fill=fOrangeL!45,rounded corners=.3mm](-4,-.8)rectangle(1.6,.8);\draw[draw=fOrange,->,>={Latex[length=1.6mm]}](4.4,0)--(2,0);\end{scope}},
+ % end mill
+ mill/.pic={\begin{scope}[ic]\draw[fill=white](-1.3,4.2)rectangle(1.3,.8);\draw[fill=fSteel](-1.8,.8)rectangle(1.8,-4.1);
+  \draw(-1.8,-.9)--(1.8,.6)(-1.8,-2.6)--(1.8,-1.1)(-1.8,-4.1)--(1.8,-2.8);\end{scope}},
+ % end mill between turning arrows
+ change/.pic={\begin{scope}[ic]\begin{scope}[scale=.72]\draw[fill=white](-1.2,4.2)rectangle(1.2,.8);\draw[fill=fSteel](-1.7,.8)rectangle(1.7,-4.1);\draw(-1.7,-.9)--(1.7,.6)(-1.7,-2.6)--(1.7,-1.1)(-1.7,-4.1)--(1.7,-2.8);\end{scope}
+  \draw[draw=fOrange,->,>={Latex[length=1.5mm]}](2.2,-3.4)arc(-57:50:4.1);\draw[draw=fOrange,->,>={Latex[length=1.5mm]}](-2.2,3.4)arc(123:230:4.1);\end{scope}},
+ % linked concepts
+ ontology/.pic={\begin{scope}[ic]\draw(0,2.8)--(-3,-.2)--(-1.2,-3.1)(0,2.8)--(3,-.2)(-3,-.2)--(3,-.2)(3,-.2)--(1.9,-3.1);
+  \foreach\p in{(0,2.8),(3,-.2),(-1.2,-3.1)}{\draw[fill=white]\p circle(1);}\foreach\p in{(-3,-.2),(1.9,-3.1)}{\draw[fill=fBlue!45]\p circle(1);}\end{scope}},
+ % dimensioned drawing
+ drawing/.pic={\begin{scope}[ic]\draw[fill=white](-4.2,-3.3)rectangle(4.2,3.3);\draw[fill=fSteel!55](-2.7,-1.6)rectangle(1.6,1.1);\draw[fill=white](-.6,-.25)circle(.8);
+  \draw[draw=fBlue,line width=.5pt](-2.7,2.2)--(1.6,2.2)(-2.7,1.8)--(-2.7,2.6)(1.6,1.8)--(1.6,2.6)(2.7,-1.6)--(2.7,1.1)(2.3,-1.6)--(3.1,-1.6)(2.3,1.1)--(3.1,1.1);\end{scope}},
+ % toolpath from start to end
+ route/.pic={\begin{scope}[ic]\draw[draw=fBlue](-3.4,2.8)--(2.6,2.8)arc(90:-90:1.4)--(-2.2,0)arc(90:270:1.4)--(2.4,-2.8);\draw[fill=white](-3.4,2.8)circle(.9);\fill[fDeep](2.4,-3.7)rectangle(4.2,-1.9);\end{scope}},
+ % three sliders
+ sliders/.pic={\begin{scope}[ic]\foreach\y/\x in{2.6/1.6,0/-1.6,-2.6/.4}{\draw(-4,\y)--(4,\y);\draw[fill=fBlue!45](\x,\y)circle(1);}\end{scope}},
+ % screen with a toolpath
+ cam/.pic={\begin{scope}[ic]\draw[fill=white,rounded corners=.5mm](-4.4,-1.9)rectangle(4.4,3.9);\draw(-1,-1.9)--(-1.4,-3.7)(1,-1.9)--(1.4,-3.7)(-2.4,-3.7)--(2.4,-3.7);
+  \draw[draw=fBlue](-3,2.4)--(2.6,2.4)--(2.6,1)--(-2.6,1)--(-2.6,-.4)--(1.6,-.4);\fill[fOrangeL](1.6,-.4)circle(.6);\end{scope}},
+ % person with a hard hat
+ engineer/.pic={\begin{scope}[ic]\draw[fill=fSteel!55](-3.8,-4)..controls(-3.8,-1.2)and(-2,-.9)..(0,-.9)..controls(2,-.9)and(3.8,-1.2)..(3.8,-4)--cycle;\draw[fill=white](-1.7,1.6)..controls(-1.7,-.8)and(1.7,-.8)..(1.7,1.6);
+  \draw[fill=fOrangeL!55](-2.1,1.6)..controls(-2.1,4.6)and(2.1,4.6)..(2.1,1.6)--cycle;\draw(-2.7,1.6)--(2.7,1.6);\end{scope}},
+ % through bore in section: #1 half width of the cut
+ bore/.pic={\begin{scope}[ic,line width=.5pt,draw=fInk]\draw[fill=white](-3,-2.2)rectangle(3,2.2);\draw[fill=fSteel!85!fSec](-3,-2.2)rectangle(-#1,2.2);\draw[fill=fSteel!85!fSec](#1,-2.2)rectangle(3,2.2);
+  \draw[draw=fOrangeL,densely dashed,line width=.9pt](-1.35,2.8)--(-1.35,-2.7)(1.35,2.8)--(1.35,-2.7);\end{scope}}}
+% Grey set for Figs. 1 and 4, used inside a tikzpicture so that it stays local.
+\newcommand{\greyset}{%
+ \definecolor{fDeep}{HTML}{3A3A3A}\definecolor{fBlue}{HTML}{6E6E6E}\definecolor{fPale}{HTML}{EFEFEF}%
+ \definecolor{fSec}{HTML}{555555}\definecolor{fLine}{HTML}{9A9A9A}\definecolor{fGrey}{HTML}{F2F2F2}\definecolor{fSteel}{HTML}{CFCFCF}%
+ \definecolor{fGreen}{HTML}{3A3A3A}\definecolor{fMint}{HTML}{FFFFFF}%
+ \tikzset{shade below/.style={},card/.style={draw=fLine,line width=.6pt,rounded corners=.7mm,fill=white},
+  chip/.append style={rounded corners=.6mm},
+  back/.style={-{Latex[open,length=2.4mm,width=2.1mm]},line width=.9pt,draw=fOrange}}}

@@ -1,0 +1,60 @@
+\documentclass[preprint,3p,11pt,authoryear]{elsarticle}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,graphicx,booktabs,array,tabularx,longtable}
+\usepackage{enumitem,xcolor,caption}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit}
+\input{figures/style}
+\usepackage{placeins}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage{xurl}
+\urlstyle{same}
+\input{generated/corpus_counts}
+\captionsetup{font=small,labelfont=bf}
+\setlist{noitemsep,topsep=4pt}
+\setlength{\emergencystretch}{3em}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newtheorem{proposition}{Proposition}
+\newcommand{\ev}[1]{\textsf{#1}}
+\newcommand{\yes}{$\bullet$}
+\newcommand{\parti}{$\circ$}
+\newcommand{\noo}{--}
+\newcommand{\authorinput}[1]{\textcolor{red!70!black}{[To be completed by the authors: #1]}}
+\addtolength{\textheight}{2\baselineskip}
+\journal{Annual Reviews in Control}
+\hypersetup{pdftitle={Supervising the revision of machining process plans: A review and tutorial from discrete-event control to agent-assisted CAM},
+ pdfauthor={Murillo Skrzek, Leonardo C. Hernandes, Joao P. J. Prioli, Anderson L. Szejka}}
+\renewcommand{\topfraction}{.88}\renewcommand{\bottomfraction}{.6}
+\renewcommand{\textfraction}{.08}\renewcommand{\floatpagefraction}{.8}\setcounter{totalnumber}{5}
+\begin{document}
+\begin{frontmatter}
+\title{Supervising the revision of machining process plans: A review and tutorial from discrete-event control to agent-assisted CAM}
+\author[pucpr,sevilla]{Murillo Skrzek}
+\author[pucpr,sevilla]{Leonardo C. Hernandes}
+\author[ncat]{Jo\~ao P. J. Prioli}
+\author[pucpr]{Anderson L. Szejka}
+\affiliation[pucpr]{organization={Industrial and Systems Engineering Graduate Program (PPGEPS), Pontifical Catholic University of Paran\'a},city={Curitiba},country={Brazil}}
+\affiliation[sevilla]{organization={Mechanical and Manufacturing Engineering, University of Seville},city={Seville},country={Spain}}
+\affiliation[ncat]{organization={Department of Industrial and Systems Engineering, North Carolina A\&T State University},city={Greensboro},country={United States}}
+\begin{abstract}
+Software agents can now propose machining operations, call computer-aided manufacturing (CAM) tools and revise a plan after a simulation. Deciding which proposals to execute, which results survive a change and when to release a plan is a supervisory control problem. This article reviews machining research through five supervisory functions: observing the workpiece, attributing a departure, withholding a proposal, verifying geometry and handling rejection. In the \NStudies{} coded studies, use of the workpiece and proved properties rarely meet, and we found none that also compares the part with its target. The tutorial part models plan revision as a partially observed discrete-event system. When a successful cut and an irreversible loss look the same, the supervisor must withhold release. A comparison that certifies conformance enables it. A budget on proposals, comparisons and restarts makes revision end if referral to an engineer stays enabled. Because lost material never returns, the first offending cut in a route is found by bisection over stored stocks. The model is applied to an industrial part and to a test plate programmed in a commercial CAM system. Three bores passed a finishing rule but kept the roughing profile. One trajectory on two incoming stocks gave identical records and required opposite decisions. The CAM system reported valid toolpaths for all 45 faulty plans of the plate. We derive when a screen is worth its price and set out open problems for the control community.
+\end{abstract}
+\begin{keyword}
+Supervisory control \sep Discrete-event systems \sep Process planning \sep Computer-aided manufacturing \sep Multi-agent systems \sep Runtime assurance
+\end{keyword}
+\end{frontmatter}
+\input{sections/01_introduction}
+\input{sections/02_method}
+\input{sections/03_foundations}
+\input{sections/04_review}
+\input{sections/05_supervisor}
+\input{sections/06_examples}
+\input{sections/07_agenda}
+\input{sections/08_conclusion}
+\FloatBarrier
+\input{sections/09_declarations}
+{\footnotesize\setlength{\bibsep}{1pt plus 1pt}
+\bibliographystyle{elsarticle-harv}
+\bibliography{references}}
+\end{document}

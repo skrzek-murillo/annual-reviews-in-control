@@ -1,0 +1,5 @@
+pitch_mm,sound_plans,faulty_plans,largest_error_sound_pct,smallest_error_faulty_pct,agree_below_0p1_pct,agree_up_to_0p3_pct,agree_up_to_0p001_mm3
+0.125,15,45,0.055,0.809,60,60,54
+0.1,15,45,0.053,0.807,60,60,54
+0.05,15,45,0.022,0.807,60,60,54
+0.025,15,45,0.036,0.807,60,60,54

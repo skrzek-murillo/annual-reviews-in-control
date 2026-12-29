@@ -1,0 +1,25 @@
+key,study,code,both_researchers,reconciled_from_models
+maq2008,Ma et al. (2008),S,p,n
+maq2008,Ma et al. (2008),V,p,n
+wangchange2013,Wang et al. (2013),D,y,p
+wangchange2013,Wang et al. (2013),V,p,n
+wangchange2013,Wang et al. (2013),C,p,n
+danjou2017,Danjou et al. (2017),S,p,n
+leewc2019,Lee et al. (2019),A,p,y
+wu2021,Wu et al. (2021),D,p,y
+xin2022,Xin et al. (2022),D,y,n
+zhao2022,Zhao et al. (2022),S,p,y
+denkena2023,Denkena et al. (2023),D,p,n
+gllm2025,Abdelaal et al. (2025),S,p,n
+gllm2025,Abdelaal et al. (2025),C,y,p
+vinetti2025,Vinetti and Fabian (2025),A,y,p
+khanmap2026,Khan et al. (2026a),S,p,n
+arch_kg4cut2026,Olarte Martinez et al. (2026),S,p,n
+arch_kg4cut2026,Olarte Martinez et al. (2026),D,p,y
+lee2026,Lee (2026),C,y,p
+campean2026,Campean and Pop (2026),C,p,n
+dai2026,Dai et al. (2026),S,p,n
+dai2026,Dai et al. (2026),C,p,n
+langula2026,Langula and Brosius (2026),D,p,y
+wangrz2026,Wang et al. (2026),D,p,y
+zhangwx2026,Zhang and Wang (2026),S,p,y

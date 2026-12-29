@@ -1,0 +1,253 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+                      "http://www.w3.org/TR/1999/REC-html401-19991224/loose.dtd">
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><style type="text/css">/**
+  Copyright (C) 2012-2018 by Autodesk, Inc.
+  http://www.autodesk.com
+  All rights reserved
+*/
+
+body {
+  background-color: White;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+h1 {
+  font-size: 15pt;
+  text-align: center;
+}
+
+h2 {
+  font-size: 13pt;
+}
+
+h3 {
+  font-size: 11pt;
+}
+
+h3.section {
+  text-decoration: underline;
+}
+
+table {
+  border: none;
+  border-spacing: 0;
+}
+
+table.jobhead {
+  width: 18cm;
+}
+
+table.job, table.sheet {
+  width: 18cm;
+  border: thin solid Gray;
+}
+
+th {
+  background-color: #e0e0e0;
+  border-bottom: 1px solid Gray;
+}
+
+tr.space td {
+  border-bottom: 1px solid Gray;
+  height: 1px;
+  font-size: 1px;
+}
+
+table.info {
+  padding-top: 0.1cm;
+}
+
+table.info td {
+  padding-left: 0.1cm;
+}
+
+.job td {
+  padding: 0.1cm 0.1cm 0.1cm 0.1cm;
+}
+
+.model img {
+  width: 12cm;
+  border: 2px solid Black;
+}
+
+.preview img {
+  border: 2px solid Black;
+}
+
+tr {
+  border: 1 solid Black;
+  page-break-inside: avoid;
+  padding-top: 30px;
+  padding-bottom: 20px;
+  white-space: nowrap;
+}
+
+.even td {
+  background-color: White;
+}
+
+.odd td {
+  background-color: #f0f0f0;
+}
+
+.jobhead td {
+  font-size: 12pt;
+  vertical-align: top;
+}
+
+td {
+  font-size: 9pt;
+  vertical-align: top;
+}
+
+.toolimage {
+  vertical-align: middle;
+}
+
+td.image {
+  text-align: right;
+}
+
+.notes {
+  white-space: normal;
+}
+
+pre {
+  padding-left: 0.5cm;
+  font-size: 8pt;
+}
+
+p {
+  white-space: nowrap;
+  font-size: 12pt;
+  text-indent: 1cm;
+  display: block;
+}
+
+.jobhead td .description {
+  display: inline;
+  font-variant: small-caps;
+}
+
+td .description {
+  font-size: 8pt;
+  display: inline;
+  font-variant: small-caps;
+}
+
+.value {
+  display: inline;
+  font-family: Geneva, sans-serif;
+  color: #606060;
+}
+
+td .percentage {
+  display: inline;
+  font-size: 7pt;
+}
+
+.longtext {
+  white-space: normal;
+}
+
+img.logo {
+  height: 0.75cm;
+  vertical-align: middle;
+  margin-right: 1em;
+}
+
+.footer {
+  font-size: 9pt;
+  color: Silver;
+  text-align: center;
+}
+
+line {
+  stroke-width: 1px;
+  vector-effect:non-scaling-stroke;
+}
+
+path.holder {
+  stroke-width: 0.5px;
+  vector-effect: non-scaling-stroke;
+}
+
+path.cutter {
+  stroke-width: 1px;
+  vector-effect:non-scaling-stroke;
+}
+
+path.holderIE {
+  stroke-width: 0; // non-scaling not worker
+}
+
+path.cutterIE {
+  stroke-width: 0; // non-scaling not worker
+}
+</style><style type="text/css">.preview img {width: 8cm;}</style><script type="text/javascript">function detectIE() {
+  var ua = window.navigator.userAgent;
+  var msie = ua.indexOf('MSIE ');
+  if (msie > 0) {
+    // IE 10 or older => return version number
+    return parseInt(ua.substring(msie + 5, ua.indexOf('.', msie)), 10);
+  }
+  var trident = ua.indexOf('Trident/');
+  if (trident > 0) {
+    // IE 11 => return version number
+    var rv = ua.indexOf('rv:');
+    return parseInt(ua.substring(rv + 3, ua.indexOf('.', rv)), 10);
+  }
+  var edge = ua.indexOf('Edge/');
+  if (edge > 0) {
+    // Edge (IE 12+) => return version number
+    return parseInt(ua.substring(edge + 5, ua.indexOf('.', edge)), 10);
+  }
+  return false;
+}
+
+function onLoad() {
+  if (detectIE()) {
+    var paths = document.getElementsByTagName("path")
+    for (var i in paths) {
+      var path = paths[i];
+      if (path.getAttribute("class") == "holder") {
+        path.setAttribute("class", "holderIE"); 
+      } else if (path.getAttribute("class") == "cutter") {
+        path.setAttribute("class", "cutterIE"); 
+      }
+    }
+  }
+}
+</script><title>Setup Sheet for Program 1001</title></head><body onload="onLoad()"><h1>Setup Sheet for Program 1001</h1><table class="jobhead" align="center"><tr><td><div class="description" style="display: inline;">Job Description: </div><div class="value" style="display: inline;">Configuração1</div></td></tr><tr><td><div class="description" style="display: inline;">Document Path: </div><div class="value" style="display: inline;">7188xx82yy_0xx_2</div></td></tr></table><br>
+
+<table class="job" cellspacing="0" align="center"><tr><th colspan="2">Configuração</th></tr><tr><td><table class="info" cellspacing="0"><tr><td><div class="description" style="display: inline;">WCS</div>: #0</td></tr><tr><td><div class="description" style="display: inline;">Bloco</div>: <br>&nbsp;&nbsp;<div class="value" style="display: inline;">DX: 387mm</div><br>&nbsp;&nbsp;<div class="value" style="display: inline;">DY: 226mm</div><br>&nbsp;&nbsp;<div class="value" style="display: inline;">DZ: 127mm</div></td></tr><tr><td><div class="description" style="display: inline;">Peça</div>: <br>&nbsp;&nbsp;<div class="value" style="display: inline;">DX: 385mm<br>&nbsp;&nbsp;<div class="value" style="display: inline;">DY: 224mm</div><br>&nbsp;&nbsp;<div class="value" style="display: inline;">DZ: 126mm</div></div></td></tr><tr><td><div class="description" style="display: inline;">Stock Lower in WCS #0</div>: <br>&nbsp;&nbsp;<div class="value" style="display: inline;">X: -193.5mm</div><br>&nbsp;&nbsp;<div class="value" style="display: inline;">Y: -113mm</div><br>&nbsp;&nbsp;<div class="value" style="display: inline;">Z: -127mm</div></td></tr><tr><td><div class="description" style="display: inline;">Stock Upper in WCS #0</div>: <br>&nbsp;&nbsp;<div class="value" style="display: inline;">X: 193.5mm</div><br>&nbsp;&nbsp;<div class="value" style="display: inline;">Y: 113mm</div><br>&nbsp;&nbsp;<div class="value" style="display: inline;">Z: 0mm</div></td></tr></table></td><td class="model" align="right"><img src="#redacted-embedded-report-image"/></td></tr></table><br>
+
+<table class="sheet" cellspacing="0" align="center">
+<tr><th>Total</th></tr><tr class="info"><td valign="top"><table class="info" cellspacing="0"><tr><td><div class="description" style="display: inline;">Number Of Operations: </div><div class="value" style="display: inline;">5</div></td></tr><tr><td><div class="description" style="display: inline;">Number Of Tools: </div><div class="value" style="display: inline;">2</div></td></tr><tr><td><div class="description" style="display: inline;">Ferramentas: </div><div class="value" style="display: inline; white-space: normal;"><b>T2</b> <b>T3</b></div></td></tr><tr><td><div class="description" style="display: inline;">Maximum Z: </div><div class="value" style="display: inline;">15mm</div></td></tr><tr><td><div class="description" style="display: inline;">Minimum Z: </div><div class="value" style="display: inline;">-127mm</div></td></tr><tr><td><div class="description" style="display: inline;">Maximum Feedrate: </div><div class="value" style="display: inline;">1000mm/min</div></td></tr><tr><td><div class="description" style="display: inline;">Velocidade máxima de rotação: </div><div class="value" style="display: inline;">5000rpm</div></td></tr><tr><td><div class="description" style="display: inline;">Cutting Distance: </div><div class="value" style="display: inline;">148996.62mm</div></td></tr><tr><td><div class="description" style="display: inline;">Distância rápida: </div><div class="value" style="display: inline;">56546.27mm</div></td></tr><tr><td><div class="description" style="display: inline;">Estimated Cycle Time: </div><div class="value" style="display: inline;">2h:53m:15s</div></td></tr></table></td></tr></table>
+
+<br>
+
+<table class="sheet" cellspacing="0" align="center">
+<colgroup span="3"><col width="1*"/><col width="1*"/><col width="120"/></colgroup><tr><th colspan="4">Ferramentas</th></tr>
+<tr class="info"><td valign="top"><table class="info"><tr><td><b>T2</b> D2 L2</td></tr><tr><td><div class="description" style="display: inline;">Tipo: </div><div class="value" style="display: inline;">fresa de topo plana</div></td></tr><tr><td><div class="description" style="display: inline;">Diâmetro: </div><div class="value" style="display: inline;">10mm</div></td></tr><tr><td><div class="description" style="display: inline;">Comprimento: </div><div class="value" style="display: inline;">150mm</div></td></tr><tr><td><div class="description" style="display: inline;">Flutes: </div><div class="value" style="display: inline;">4</div></td></tr><tr><td><div class="description" style="display: inline;">Descrição: </div><div class="value" style="display: inline;">Milling Tool</div></td></tr><tr><td><div class="description" style="display: inline;">Fornecedor: </div><div class="value" style="display: inline;">VH</div></td></tr><tr><td><div class="description" style="display: inline;">Product: </div><div class="value" style="display: inline;">4321</div></td></tr></table></td><td valign="top"><table class="info"><tr><td>&nbsp;</td></tr><tr><td><div class="description" style="display: inline;">Minimum Z: </div><div class="value" style="display: inline;">-127mm</div></td></tr><tr><td><div class="description" style="display: inline;">Maximum Feedrate: </div><div class="value" style="display: inline;">1000mm/min</div></td></tr><tr><td><div class="description" style="display: inline;">Velocidade máxima de rotação: </div><div class="value" style="display: inline;">5000rpm</div></td></tr><tr><td><div class="description" style="display: inline;">Cutting Distance: </div><div class="value" style="display: inline;">144415.52mm</div></td></tr><tr><td><div class="description" style="display: inline;">Distância rápida: </div><div class="value" style="display: inline;">52165.23mm</div></td></tr><tr><td><div class="description" style="display: inline;">Estimated Cycle Time: </div><div class="value" style="display: inline;">2h:47m:15s <div class="percentage">(96.5%)</div></div></td></tr></table></td><td valign="top"><table class="info"><tr><td>&nbsp;</td></tr></table></td><td class="toolimage" valign="center" align="center"><svg class="toolimage" width="30mm" height="35mm" viewBox="-6 -1 12 152" style="background:#ffffff"><defs><linearGradient id='holderGrad' x1='0%' y1='0%' x2='100%' y2='0%'><stop offset='0%' style='stop-color:rgb(120,120,120);stop-opacity:1'/><stop offset='50%' style='stop-color:rgb(180,180,180);stop-opacity:0.5'/><stop offset='100%' style='stop-color:rgb(150,150,150);stop-opacity:1'/></linearGradient><linearGradient id='cutterGrad' x1='0%' y1='0%' x2='100%' y2='0%'><stop offset='0%' style='stop-color:rgb(228,175,52);stop-opacity:1'/><stop offset='50%' style='stop-color:rgb(240,240,240);stop-opacity:1'/><stop offset='100%' style='stop-color:rgb(228,175,52);stop-opacity:1'/></linearGradient></defs><g transform="translate(0, 150)"><g transform="scale(1, -1)"><path class="holder" d="M0 150 L0 150 L-0 150 Z" style="fill:url(#holderGrad);vector-effect:non-scaling-stroke;stroke:black;stroke-opacity:0.9"/><path class="cutter" d="M0 0 L5 0 L5 125 L5 125 L5 130 L5 130 L5 150 L0 150 L-5 150 L-5 130 L-5 130 L-5 125 L-5 125 L-5 0 L-0 0 Z" style="fill:url(#cutterGrad);vector-effect:non-scaling-stroke;stroke:black;fill-opacity:1.0;stroke-opacity:0.9"/></g></g></svg></td></tr><tr class="space"><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+
+
+<tr class="info"><td valign="top"><table class="info"><tr><td><b>T3</b> D3 L3</td></tr><tr><td><div class="description" style="display: inline;">Tipo: </div><div class="value" style="display: inline;">Fresagem da face</div></td></tr><tr><td><div class="description" style="display: inline;">Diâmetro: </div><div class="value" style="display: inline;">40mm</div></td></tr><tr><td><div class="description" style="display: inline;">Comprimento: </div><div class="value" style="display: inline;">150mm</div></td></tr><tr><td><div class="description" style="display: inline;">Flutes: </div><div class="value" style="display: inline;">4</div></td></tr><tr><td><div class="description" style="display: inline;">Descrição: </div><div class="value" style="display: inline;">Cabeçote de Desbaste</div></td></tr></table></td><td valign="top"><table class="info"><tr><td>&nbsp;</td></tr><tr><td><div class="description" style="display: inline;">Minimum Z: </div><div class="value" style="display: inline;">-92mm</div></td></tr><tr><td><div class="description" style="display: inline;">Maximum Feedrate: </div><div class="value" style="display: inline;">1000mm/min</div></td></tr><tr><td><div class="description" style="display: inline;">Velocidade máxima de rotação: </div><div class="value" style="display: inline;">5000rpm</div></td></tr><tr><td><div class="description" style="display: inline;">Cutting Distance: </div><div class="value" style="display: inline;">4581.1mm</div></td></tr><tr><td><div class="description" style="display: inline;">Distância rápida: </div><div class="value" style="display: inline;">4381.04mm</div></td></tr><tr><td><div class="description" style="display: inline;">Estimated Cycle Time: </div><div class="value" style="display: inline;">5m:29s <div class="percentage">(3.2%)</div></div></td></tr></table></td><td valign="top"><table class="info"><tr><td>&nbsp;</td></tr></table></td><td class="toolimage" valign="center" align="center"><svg class="toolimage" width="30mm" height="35mm" viewBox="-21 -1 42 152" style="background:#ffffff"><defs><linearGradient id='holderGrad' x1='0%' y1='0%' x2='100%' y2='0%'><stop offset='0%' style='stop-color:rgb(120,120,120);stop-opacity:1'/><stop offset='50%' style='stop-color:rgb(180,180,180);stop-opacity:0.5'/><stop offset='100%' style='stop-color:rgb(150,150,150);stop-opacity:1'/></linearGradient><linearGradient id='cutterGrad' x1='0%' y1='0%' x2='100%' y2='0%'><stop offset='0%' style='stop-color:rgb(228,175,52);stop-opacity:1'/><stop offset='50%' style='stop-color:rgb(240,240,240);stop-opacity:1'/><stop offset='100%' style='stop-color:rgb(228,175,52);stop-opacity:1'/></linearGradient></defs><g transform="translate(0, 150)"><g transform="scale(1, -1)"><path class="holder" d="M0 150 L0 150 L-0 150 Z" style="fill:url(#holderGrad);vector-effect:non-scaling-stroke;stroke:black;stroke-opacity:0.9"/><path class="cutter" d="M0 0 L20 0 L20 130 L20 130 L20 140 L16 140 L16 150 L0 150 L-16 150 L-16 140 L-20 140 L-20 130 L-20 130 L-20 0 L-0 0 Z" style="fill:url(#cutterGrad);vector-effect:non-scaling-stroke;stroke:black;fill-opacity:1.0;stroke-opacity:0.9"/></g></g></svg></td></tr>
+
+</table>
+
+<br>
+
+<table class="sheet" cellspacing="0" align="center">
+<colgroup span="4"><col width="1*"/><col width="1*"/><col width="120"/></colgroup><tr><th colspan="5">Operações</th></tr><tr class="info"><td valign="top"><table class="info" cellspacing="0"><tr><td><div class="value" style="display: inline;">Operação 1/5</div></td></tr><tr><td><div class="description" style="display: inline;">Descrição: </div><div class="value" style="display: inline;">Plano1</div></td></tr><tr><td><div class="description" style="display: inline;">WCS: </div><div class="value" style="display: inline;">#0</div></td></tr><tr><td><div class="description" style="display: inline;">Tolerância: </div><div class="value" style="display: inline;">0.01mm</div></td></tr><tr><td><div class="description" style="display: inline;">Bloco a ser deixado: </div><div class="value" style="display: inline;">0mm</div></td></tr><tr><td><div class="description" style="display: inline;">Passo lateral máximo: </div><div class="value" style="display: inline;">28mm</div></td></tr></table></td><td valign="top"><table class="info" cellspacing="0"><tr><td><div class="value" style="display: inline;">&nbsp;</div></td></tr><tr><td><div class="description" style="display: inline;">Maximum Z: </div><div class="value" style="display: inline;">15mm</div></td></tr><tr><td><div class="description" style="display: inline;">Minimum Z: </div><div class="value" style="display: inline;">-92mm</div></td></tr><tr><td><div class="description" style="display: inline;">Velocidade máxima de rotação: </div><div class="value" style="display: inline;">5000rpm</div></td></tr><tr><td><div class="description" style="display: inline;">Maximum Feedrate: </div><div class="value" style="display: inline;">1000mm/min</div></td></tr><tr><td><div class="description" style="display: inline;">Cutting Distance: </div><div class="value" style="display: inline;">4581.1mm</div></td></tr><tr><td><div class="description" style="display: inline;">Distância rápida: </div><div class="value" style="display: inline;">4381.04mm</div></td></tr><tr><td><div class="description" style="display: inline;">Estimated Cycle Time: </div><div class="value" style="display: inline;">5m:29s <div class="percentage">(3.2%)</div></div></td></tr><tr><td><div class="description" style="display: inline;">Refrigeração: </div><div class="value" style="display: inline;">Água</div></td></tr></table></td><td valign="top"><table class="info"><tr><td><b>T3</b> D3 L3</td></tr><tr><td><div class="description" style="display: inline;">Tipo: </div><div class="value" style="display: inline;">Fresagem da face</div></td></tr><tr><td><div class="description" style="display: inline;">Diâmetro: </div><div class="value" style="display: inline;">40mm</div></td></tr><tr><td><div class="description" style="display: inline;">Comprimento: </div><div class="value" style="display: inline;">150mm</div></td></tr><tr><td><div class="description" style="display: inline;">Flutes: </div><div class="value" style="display: inline;">4</div></td></tr><tr><td><div class="description" style="display: inline;">Descrição: </div><div class="value" style="display: inline;">Cabeçote de Desbaste</div></td></tr></table></td><td class="toolimage" align="center"><svg class="toolimage" width="30mm" height="35mm" viewBox="-21 -1 42 152" style="background:#ffffff"><defs><linearGradient id='holderGrad' x1='0%' y1='0%' x2='100%' y2='0%'><stop offset='0%' style='stop-color:rgb(120,120,120);stop-opacity:1'/><stop offset='50%' style='stop-color:rgb(180,180,180);stop-opacity:0.5'/><stop offset='100%' style='stop-color:rgb(150,150,150);stop-opacity:1'/></linearGradient><linearGradient id='cutterGrad' x1='0%' y1='0%' x2='100%' y2='0%'><stop offset='0%' style='stop-color:rgb(228,175,52);stop-opacity:1'/><stop offset='50%' style='stop-color:rgb(240,240,240);stop-opacity:1'/><stop offset='100%' style='stop-color:rgb(228,175,52);stop-opacity:1'/></linearGradient></defs><g transform="translate(0, 150)"><g transform="scale(1, -1)"><path class="holder" d="M0 150 L0 150 L-0 150 Z" style="fill:url(#holderGrad);vector-effect:non-scaling-stroke;stroke:black;stroke-opacity:0.9"/><path class="cutter" d="M0 0 L20 0 L20 130 L20 130 L20 140 L16 140 L16 150 L0 150 L-16 150 L-16 140 L-20 140 L-20 130 L-20 130 L-20 0 L-0 0 Z" style="fill:url(#cutterGrad);vector-effect:non-scaling-stroke;stroke:black;fill-opacity:1.0;stroke-opacity:0.9"/></g></g></svg></td></tr><tr class="space"><td colspan="5">&nbsp;</td></tr>
+
+<tr class="info"><td valign="top"><table class="info" cellspacing="0"><tr><td><div class="value" style="display: inline;">Operação 2/5</div></td></tr><tr><td><div class="description" style="display: inline;">Descrição: </div><div class="value" style="display: inline;">Espiral com transformação1</div></td></tr><tr><td><div class="description" style="display: inline;">Operação: </div><div class="value" style="display: inline;">Espiral com transformação</div></td></tr><tr><td><div class="description" style="display: inline;">WCS: </div><div class="value" style="display: inline;">#0</div></td></tr><tr><td><div class="description" style="display: inline;">Tolerância: </div><div class="value" style="display: inline;">0.01mm</div></td></tr><tr><td><div class="description" style="display: inline;">Bloco a ser deixado: </div><div class="value" style="display: inline;">0mm</div></td></tr><tr><td><div class="description" style="display: inline;">Passo lateral máximo: </div><div class="value" style="display: inline;">2.5mm</div></td></tr></table></td><td valign="top"><table class="info" cellspacing="0"><tr><td><div class="value" style="display: inline;">&nbsp;</div></td></tr><tr><td><div class="description" style="display: inline;">Maximum Z: </div><div class="value" style="display: inline;">15mm</div></td></tr><tr><td><div class="description" style="display: inline;">Minimum Z: </div><div class="value" style="display: inline;">-92mm</div></td></tr><tr><td><div class="description" style="display: inline;">Velocidade máxima de rotação: </div><div class="value" style="display: inline;">5000rpm</div></td></tr><tr><td><div class="description" style="display: inline;">Maximum Feedrate: </div><div class="value" style="display: inline;">1000mm/min</div></td></tr><tr><td><div class="description" style="display: inline;">Cutting Distance: </div><div class="value" style="display: inline;">115697.51mm</div></td></tr><tr><td><div class="description" style="display: inline;">Distância rápida: </div><div class="value" style="display: inline;">89.21mm</div></td></tr><tr><td><div class="description" style="display: inline;">Estimated Cycle Time: </div><div class="value" style="display: inline;">1h:55m:46s <div class="percentage">(66.8%)</div></div></td></tr><tr><td><div class="description" style="display: inline;">Refrigeração: </div><div class="value" style="display: inline;">Água</div></td></tr></table></td><td valign="top"><table class="info"><tr><td><b>T2</b> D2 L2</td></tr><tr><td><div class="description" style="display: inline;">Tipo: </div><div class="value" style="display: inline;">fresa de topo plana</div></td></tr><tr><td><div class="description" style="display: inline;">Diâmetro: </div><div class="value" style="display: inline;">10mm</div></td></tr><tr><td><div class="description" style="display: inline;">Comprimento: </div><div class="value" style="display: inline;">150mm</div></td></tr><tr><td><div class="description" style="display: inline;">Flutes: </div><div class="value" style="display: inline;">4</div></td></tr><tr><td><div class="description" style="display: inline;">Descrição: </div><div class="value" style="display: inline;">Milling Tool</div></td></tr><tr><td><div class="description" style="display: inline;">Fornecedor: </div><div class="value" style="display: inline;">VH</div></td></tr><tr><td><div class="description" style="display: inline;">Product: </div><div class="value" style="display: inline;">4321</div></td></tr></table></td><td class="toolimage" align="center"><svg class="toolimage" width="30mm" height="35mm" viewBox="-6 -1 12 152" style="background:#ffffff"><defs><linearGradient id='holderGrad' x1='0%' y1='0%' x2='100%' y2='0%'><stop offset='0%' style='stop-color:rgb(120,120,120);stop-opacity:1'/><stop offset='50%' style='stop-color:rgb(180,180,180);stop-opacity:0.5'/><stop offset='100%' style='stop-color:rgb(150,150,150);stop-opacity:1'/></linearGradient><linearGradient id='cutterGrad' x1='0%' y1='0%' x2='100%' y2='0%'><stop offset='0%' style='stop-color:rgb(228,175,52);stop-opacity:1'/><stop offset='50%' style='stop-color:rgb(240,240,240);stop-opacity:1'/><stop offset='100%' style='stop-color:rgb(228,175,52);stop-opacity:1'/></linearGradient></defs><g transform="translate(0, 150)"><g transform="scale(1, -1)"><path class="holder" d="M0 150 L0 150 L-0 150 Z" style="fill:url(#holderGrad);vector-effect:non-scaling-stroke;stroke:black;stroke-opacity:0.9"/><path class="cutter" d="M0 0 L5 0 L5 125 L5 125 L5 130 L5 130 L5 150 L0 150 L-5 150 L-5 130 L-5 130 L-5 125 L-5 125 L-5 0 L-0 0 Z" style="fill:url(#cutterGrad);vector-effect:non-scaling-stroke;stroke:black;fill-opacity:1.0;stroke-opacity:0.9"/></g></g></svg></td></tr><tr class="space"><td colspan="5">&nbsp;</td></tr>
+
+<tr class="info"><td valign="top"><table class="info" cellspacing="0"><tr><td><div class="value" style="display: inline;">Operação 3/5</div></td></tr><tr><td><div class="description" style="display: inline;">Descrição: </div><div class="value" style="display: inline;">Furação1</div></td></tr><tr><td><div class="description" style="display: inline;">Operação: </div><div class="value" style="display: inline;">Furação</div></td></tr><tr><td><div class="description" style="display: inline;">WCS: </div><div class="value" style="display: inline;">#0</div></td></tr><tr><td><div class="description" style="display: inline;">Tolerância: </div><div class="value" style="display: inline;">0.01mm</div></td></tr><tr><td><div class="description" style="display: inline;">Bloco a ser deixado: </div><div class="value" style="display: inline;">0mm</div></td></tr></table></td><td valign="top"><table class="info" cellspacing="0"><tr><td><div class="value" style="display: inline;">&nbsp;</div></td></tr><tr><td><div class="description" style="display: inline;">Maximum Z: </div><div class="value" style="display: inline;">15mm</div></td></tr><tr><td><div class="description" style="display: inline;">Minimum Z: </div><div class="value" style="display: inline;">-127mm</div></td></tr><tr><td><div class="description" style="display: inline;">Velocidade máxima de rotação: </div><div class="value" style="display: inline;">5000rpm</div></td></tr><tr><td><div class="description" style="display: inline;">Maximum Feedrate: </div><div class="value" style="display: inline;">333.333mm/min</div></td></tr><tr><td><div class="description" style="display: inline;">Cutting Distance: </div><div class="value" style="display: inline;">167.6mm</div></td></tr><tr><td><div class="description" style="display: inline;">Distância rápida: </div><div class="value" style="display: inline;">806.66mm</div></td></tr><tr><td><div class="description" style="display: inline;">Estimated Cycle Time: </div><div class="value" style="display: inline;">40s <div class="percentage">(0.4%)</div></div></td></tr><tr><td><div class="description" style="display: inline;">Refrigeração: </div><div class="value" style="display: inline;">Água</div></td></tr></table></td><td valign="top"><table class="info"><tr><td><b>T2</b> D2 L2</td></tr><tr><td><div class="description" style="display: inline;">Tipo: </div><div class="value" style="display: inline;">fresa de topo plana</div></td></tr><tr><td><div class="description" style="display: inline;">Diâmetro: </div><div class="value" style="display: inline;">10mm</div></td></tr><tr><td><div class="description" style="display: inline;">Comprimento: </div><div class="value" style="display: inline;">150mm</div></td></tr><tr><td><div class="description" style="display: inline;">Flutes: </div><div class="value" style="display: inline;">4</div></td></tr><tr><td><div class="description" style="display: inline;">Descrição: </div><div class="value" style="display: inline;">Milling Tool</div></td></tr><tr><td><div class="description" style="display: inline;">Fornecedor: </div><div class="value" style="display: inline;">VH</div></td></tr><tr><td><div class="description" style="display: inline;">Product: </div><div class="value" style="display: inline;">4321</div></td></tr></table></td><td class="toolimage" align="center"><svg class="toolimage" width="30mm" height="35mm" viewBox="-6 -1 12 152" style="background:#ffffff"><defs><linearGradient id='holderGrad' x1='0%' y1='0%' x2='100%' y2='0%'><stop offset='0%' style='stop-color:rgb(120,120,120);stop-opacity:1'/><stop offset='50%' style='stop-color:rgb(180,180,180);stop-opacity:0.5'/><stop offset='100%' style='stop-color:rgb(150,150,150);stop-opacity:1'/></linearGradient><linearGradient id='cutterGrad' x1='0%' y1='0%' x2='100%' y2='0%'><stop offset='0%' style='stop-color:rgb(228,175,52);stop-opacity:1'/><stop offset='50%' style='stop-color:rgb(240,240,240);stop-opacity:1'/><stop offset='100%' style='stop-color:rgb(228,175,52);stop-opacity:1'/></linearGradient></defs><g transform="translate(0, 150)"><g transform="scale(1, -1)"><path class="holder" d="M0 150 L0 150 L-0 150 Z" style="fill:url(#holderGrad);vector-effect:non-scaling-stroke;stroke:black;stroke-opacity:0.9"/><path class="cutter" d="M0 0 L5 0 L5 125 L5 125 L5 130 L5 130 L5 150 L0 150 L-5 150 L-5 130 L-5 130 L-5 125 L-5 125 L-5 0 L-0 0 Z" style="fill:url(#cutterGrad);vector-effect:non-scaling-stroke;stroke:black;fill-opacity:1.0;stroke-opacity:0.9"/></g></g></svg></td></tr><tr class="space"><td colspan="5">&nbsp;</td></tr>
+
+<tr class="info"><td valign="top"><table class="info" cellspacing="0"><tr><td><div class="value" style="display: inline;">Operação 4/5</div></td></tr><tr><td><div class="description" style="display: inline;">Descrição: </div><div class="value" style="display: inline;">Circular1</div></td></tr><tr><td><div class="description" style="display: inline;">Operação: </div><div class="value" style="display: inline;">Circular</div></td></tr><tr><td><div class="description" style="display: inline;">WCS: </div><div class="value" style="display: inline;">#0</div></td></tr><tr><td><div class="description" style="display: inline;">Bloco a ser deixado: </div><div class="value" style="display: inline;">0mm</div></td></tr><tr><td><div class="description" style="display: inline;">Incremento máximo: </div><div class="value" style="display: inline;">1mm</div></td></tr></table></td><td valign="top"><table class="info" cellspacing="0"><tr><td><div class="value" style="display: inline;">&nbsp;</div></td></tr><tr><td><div class="description" style="display: inline;">Maximum Z: </div><div class="value" style="display: inline;">15mm</div></td></tr><tr><td><div class="description" style="display: inline;">Minimum Z: </div><div class="value" style="display: inline;">-127mm</div></td></tr><tr><td><div class="description" style="display: inline;">Velocidade máxima de rotação: </div><div class="value" style="display: inline;">5000rpm</div></td></tr><tr><td><div class="description" style="display: inline;">Maximum Feedrate: </div><div class="value" style="display: inline;">1000mm/min</div></td></tr><tr><td><div class="description" style="display: inline;">Cutting Distance: </div><div class="value" style="display: inline;">11151.32mm</div></td></tr><tr><td><div class="description" style="display: inline;">Distância rápida: </div><div class="value" style="display: inline;">23668.31mm</div></td></tr><tr><td><div class="description" style="display: inline;">Estimated Cycle Time: </div><div class="value" style="display: inline;">15m:53s <div class="percentage">(9.2%)</div></div></td></tr><tr><td><div class="description" style="display: inline;">Refrigeração: </div><div class="value" style="display: inline;">Água</div></td></tr></table></td><td valign="top"><table class="info"><tr><td><b>T2</b> D2 L2</td></tr><tr><td><div class="description" style="display: inline;">Tipo: </div><div class="value" style="display: inline;">fresa de topo plana</div></td></tr><tr><td><div class="description" style="display: inline;">Diâmetro: </div><div class="value" style="display: inline;">10mm</div></td></tr><tr><td><div class="description" style="display: inline;">Comprimento: </div><div class="value" style="display: inline;">150mm</div></td></tr><tr><td><div class="description" style="display: inline;">Flutes: </div><div class="value" style="display: inline;">4</div></td></tr><tr><td><div class="description" style="display: inline;">Descrição: </div><div class="value" style="display: inline;">Milling Tool</div></td></tr><tr><td><div class="description" style="display: inline;">Fornecedor: </div><div class="value" style="display: inline;">VH</div></td></tr><tr><td><div class="description" style="display: inline;">Product: </div><div class="value" style="display: inline;">4321</div></td></tr></table></td><td class="toolimage" align="center"><svg class="toolimage" width="30mm" height="35mm" viewBox="-6 -1 12 152" style="background:#ffffff"><defs><linearGradient id='holderGrad' x1='0%' y1='0%' x2='100%' y2='0%'><stop offset='0%' style='stop-color:rgb(120,120,120);stop-opacity:1'/><stop offset='50%' style='stop-color:rgb(180,180,180);stop-opacity:0.5'/><stop offset='100%' style='stop-color:rgb(150,150,150);stop-opacity:1'/></linearGradient><linearGradient id='cutterGrad' x1='0%' y1='0%' x2='100%' y2='0%'><stop offset='0%' style='stop-color:rgb(228,175,52);stop-opacity:1'/><stop offset='50%' style='stop-color:rgb(240,240,240);stop-opacity:1'/><stop offset='100%' style='stop-color:rgb(228,175,52);stop-opacity:1'/></linearGradient></defs><g transform="translate(0, 150)"><g transform="scale(1, -1)"><path class="holder" d="M0 150 L0 150 L-0 150 Z" style="fill:url(#holderGrad);vector-effect:non-scaling-stroke;stroke:black;stroke-opacity:0.9"/><path class="cutter" d="M0 0 L5 0 L5 125 L5 125 L5 130 L5 130 L5 150 L0 150 L-5 150 L-5 130 L-5 130 L-5 125 L-5 125 L-5 0 L-0 0 Z" style="fill:url(#cutterGrad);vector-effect:non-scaling-stroke;stroke:black;fill-opacity:1.0;stroke-opacity:0.9"/></g></g></svg></td></tr><tr class="space"><td colspan="5">&nbsp;</td></tr>
+
+<tr class="info"><td valign="top"><table class="info" cellspacing="0"><tr><td><div class="value" style="display: inline;">Operação 5/5</div></td></tr><tr><td><div class="description" style="display: inline;">Descrição: </div><div class="value" style="display: inline;">Desbaste adaptativo 3D1</div></td></tr><tr><td><div class="description" style="display: inline;">Operação: </div><div class="value" style="display: inline;">Adaptativo</div></td></tr><tr><td><div class="description" style="display: inline;">WCS: </div><div class="value" style="display: inline;">#0</div></td></tr><tr><td><div class="description" style="display: inline;">Tolerância: </div><div class="value" style="display: inline;">0.1mm</div></td></tr><tr><td><div class="description" style="display: inline;">Bloco a ser deixado: </div><div class="value" style="display: inline;">0.5mm</div></td></tr><tr><td><div class="description" style="display: inline;">Incremento máximo: </div><div class="value" style="display: inline;">25mm</div></td></tr><tr><td><div class="description" style="display: inline;">Carga ideal: </div><div class="value" style="display: inline;">4mm</div></td></tr><tr><td><div class="description" style="display: inline;">Desvio de carga: </div><div class="value" style="display: inline;">0.4mm</div></td></tr></table></td><td valign="top"><table class="info" cellspacing="0"><tr><td><div class="value" style="display: inline;">&nbsp;</div></td></tr><tr><td><div class="description" style="display: inline;">Maximum Z: </div><div class="value" style="display: inline;">15mm</div></td></tr><tr><td><div class="description" style="display: inline;">Minimum Z: </div><div class="value" style="display: inline;">-126.5mm</div></td></tr><tr><td><div class="description" style="display: inline;">Velocidade máxima de rotação: </div><div class="value" style="display: inline;">5000rpm</div></td></tr><tr><td><div class="description" style="display: inline;">Maximum Feedrate: </div><div class="value" style="display: inline;">1000mm/min</div></td></tr><tr><td><div class="description" style="display: inline;">Cutting Distance: </div><div class="value" style="display: inline;">17399.09mm</div></td></tr><tr><td><div class="description" style="display: inline;">Distância rápida: </div><div class="value" style="display: inline;">27601.05mm</div></td></tr><tr><td><div class="description" style="display: inline;">Estimated Cycle Time: </div><div class="value" style="display: inline;">34m:56s <div class="percentage">(20.2%)</div></div></td></tr><tr><td><div class="description" style="display: inline;">Refrigeração: </div><div class="value" style="display: inline;">Água</div></td></tr></table></td><td valign="top"><table class="info"><tr><td><b>T2</b> D2 L2</td></tr><tr><td><div class="description" style="display: inline;">Tipo: </div><div class="value" style="display: inline;">fresa de topo plana</div></td></tr><tr><td><div class="description" style="display: inline;">Diâmetro: </div><div class="value" style="display: inline;">10mm</div></td></tr><tr><td><div class="description" style="display: inline;">Comprimento: </div><div class="value" style="display: inline;">150mm</div></td></tr><tr><td><div class="description" style="display: inline;">Flutes: </div><div class="value" style="display: inline;">4</div></td></tr><tr><td><div class="description" style="display: inline;">Descrição: </div><div class="value" style="display: inline;">Milling Tool</div></td></tr><tr><td><div class="description" style="display: inline;">Fornecedor: </div><div class="value" style="display: inline;">VH</div></td></tr><tr><td><div class="description" style="display: inline;">Product: </div><div class="value" style="display: inline;">4321</div></td></tr></table></td><td class="toolimage" align="center"><svg class="toolimage" width="30mm" height="35mm" viewBox="-6 -1 12 152" style="background:#ffffff"><defs><linearGradient id='holderGrad' x1='0%' y1='0%' x2='100%' y2='0%'><stop offset='0%' style='stop-color:rgb(120,120,120);stop-opacity:1'/><stop offset='50%' style='stop-color:rgb(180,180,180);stop-opacity:0.5'/><stop offset='100%' style='stop-color:rgb(150,150,150);stop-opacity:1'/></linearGradient><linearGradient id='cutterGrad' x1='0%' y1='0%' x2='100%' y2='0%'><stop offset='0%' style='stop-color:rgb(228,175,52);stop-opacity:1'/><stop offset='50%' style='stop-color:rgb(240,240,240);stop-opacity:1'/><stop offset='100%' style='stop-color:rgb(228,175,52);stop-opacity:1'/></linearGradient></defs><g transform="translate(0, 150)"><g transform="scale(1, -1)"><path class="holder" d="M0 150 L0 150 L-0 150 Z" style="fill:url(#holderGrad);vector-effect:non-scaling-stroke;stroke:black;stroke-opacity:0.9"/><path class="cutter" d="M0 0 L5 0 L5 125 L5 125 L5 130 L5 130 L5 150 L0 150 L-5 150 L-5 130 L-5 130 L-5 125 L-5 125 L-5 0 L-0 0 Z" style="fill:url(#cutterGrad);vector-effect:non-scaling-stroke;stroke:black;fill-opacity:1.0;stroke-opacity:0.9"/></g></g></svg></td></tr>
+
+</table>
+<br><div class="footer">Gerado por <a href="http://cam.autodesk.com">Fusion CAM 2705.1.30</a> 14/10/2026 17:09:19</div</body></html>

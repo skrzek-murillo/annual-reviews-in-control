@@ -1,0 +1,37 @@
+[
+  {
+    "label": "S1",
+    "project_path": "supplementary/reports/S1.html",
+    "source_sha256": "037492d4510c85494853e218d55263ce68734f8a98d18a49a61a091bfca1a52b",
+    "project_sha256": "edfebc751b6810fb9c300f5404ad0e957e0872b15421f17b78fcdf600680df9f",
+    "transformation": "embedded screenshot omitted; report numerical and operation data unchanged"
+  },
+  {
+    "label": "S2",
+    "project_path": "supplementary/reports/S2.html",
+    "source_sha256": "7e316fede6d7acf0d2a6674ec00058b346b6d0aba89d0faa6fc37d2ba66f0c62",
+    "project_sha256": "51e557af94eb5944b39dd61223304ca861325cd0fa9bac4331382cfa09a476f2",
+    "transformation": "embedded screenshot omitted; report numerical and operation data unchanged"
+  },
+  {
+    "label": "S3",
+    "project_path": "supplementary/reports/S3.html",
+    "source_sha256": "da235d22f84898bb1c4f9a690cc9bad1f7d30e872f570df67bb59f0b96c5ce56",
+    "project_sha256": "fe5be1088acf923954f527eda18638d0b350b60fda69ce5b61200ab9ca699127",
+    "transformation": "embedded screenshot omitted; report numerical and operation data unchanged"
+  },
+  {
+    "label": "S4",
+    "project_path": "supplementary/reports/S4.html",
+    "source_sha256": "0cf9b4cb240f617320f6c7212424d2931ebcbc449412cf75290f801b0fa32766",
+    "project_sha256": "b158993c4a20bf8507fdf224a913016c7e5947c9cc1adfd5946fceaed8f240e2",
+    "transformation": "embedded screenshot omitted; identifier masked in S4; report numerical and operation data unchanged"
+  },
+  {
+    "label": "S4 image",
+    "project_path": "figures/scenario_s4.png",
+    "source_sha256": "58395ff8b7c71f1bd9b480f59845fd04ba782202e07f3574e7543a9c0c7166a4",
+    "project_sha256": "58395ff8b7c71f1bd9b480f59845fd04ba782202e07f3574e7543a9c0c7166a4",
+    "transformation": "none"
+  }
+]

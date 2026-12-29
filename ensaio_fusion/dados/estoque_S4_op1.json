@@ -1,0 +1,29 @@
+[
+ {
+  "route": "S4",
+  "revised_op": 1,
+  "later_op": 2,
+  "strategy": "contour_new",
+  "input_stock_change_cm3": 6.433,
+  "flag_after_edit": true,
+  "flag_after_regeneration": true
+ },
+ {
+  "route": "S4",
+  "revised_op": 1,
+  "later_op": 3,
+  "strategy": "flat",
+  "input_stock_change_cm3": 4.766,
+  "flag_after_edit": true,
+  "flag_after_regeneration": true
+ },
+ {
+  "route": "S4",
+  "revised_op": 1,
+  "later_op": 4,
+  "strategy": "drill",
+  "input_stock_change_cm3": 0.0,
+  "flag_after_edit": true,
+  "flag_after_regeneration": true
+ }
+]

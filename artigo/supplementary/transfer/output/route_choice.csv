@@ -1,0 +1,8 @@
+limit_percent,retained,fastest,estimate_s,extra_vs_fastest_unconstrained_s
+0,,,,
+5,,,,
+10,,,,
+15.70626145618444,S3,S3,10395,6027
+16.15548188581436,S1 S3,S1,5145,777
+20,S1 S3,S1,5145,777
+100,S4 S1 S2 S3,S4,4368,0

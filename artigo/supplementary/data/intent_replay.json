@@ -1,0 +1,50 @@
+[
+  {
+    "version": 0,
+    "context": "PilotContext",
+    "bore": "Bore_01",
+    "bore_um": 17500,
+    "intent": "pilot",
+    "tool_record": "T4_reported",
+    "tool_um": 10000,
+    "disposition": "outside final-size rule",
+    "next_action": "strategy: establish intent",
+    "cam_requested": false
+  },
+  {
+    "version": 1,
+    "context": "T4_Bore_01",
+    "bore": "Bore_01",
+    "bore_um": 17500,
+    "intent": "direct final size",
+    "tool_record": "T4_reported",
+    "tool_um": 10000,
+    "disposition": "revise",
+    "next_action": "tooling: request a different drill",
+    "cam_requested": false
+  },
+  {
+    "version": 2,
+    "context": "Missing_value_control",
+    "bore": "Bore_01",
+    "bore_um": 17500,
+    "intent": "direct final size",
+    "tool_record": "Diameter_unreported",
+    "tool_um": null,
+    "disposition": "defer",
+    "next_action": "operator: supply diameter",
+    "cam_requested": false
+  },
+  {
+    "version": 3,
+    "context": "Matched_control",
+    "bore": "Bore_01",
+    "bore_um": 17500,
+    "intent": "direct final size",
+    "tool_record": "Hypothetical_17500um",
+    "tool_um": 17500,
+    "disposition": "pass diameter only",
+    "next_action": "parameters: require independent qualification",
+    "cam_requested": false
+  }
+]

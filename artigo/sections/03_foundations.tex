@@ -1,0 +1,20 @@
+\section{Control concepts for plan revision}\label{sec:foundations}
+
+Four strands of control research bear on plan revision, and each contributes one question for a planning supervisor. Figure~\ref{fig:loop} relates their concepts to the five functions.
+
+\begin{figure}[htbp]\centering
+\input{figures/loop}
+\caption{Supervisory functions in plan revision and the control concepts.}\label{fig:loop}
+\end{figure}
+
+\paragraph{Supervision: which events may be disabled}
+\citet{ramadge1987} model a process as a generator of event sequences, some controllable and others not. A specification is enforceable under full observation if no uncontrollable event can leave it. Otherwise there is a largest controllable behaviour inside it. A supervisor should also be nonblocking, so that completion always remains reachable. \citet{wonham} trace these ideas over four decades and note few industrial deployments, with state explosion a persistent obstacle that compositional and symbolic methods address \citep{malik2023,fokkink2024}. The step to implemented logic controllers has been reviewed in this journal \citep{zaytoon2017} and explored for flexible workcells \citep{lauzon1997}. In planning, \citet{vinetti2025} synthesise a supervisor that admits every assembly sequence satisfying the precedence constraints, so that a replacement is available after a disruption. In machining, whether the next cut is admissible also depends on the material that earlier cuts left behind.
+
+\paragraph{Observation: what must be seen, and at what price}
+\citet{linwonham1988} show that a specification must also be observable: two histories that look the same must not require opposite decisions. When it is not, a supervisor must settle for less. Relative observability gives a largest sublanguage of that kind \citep{cai2015}, and \citet{yin2016} synthesise maximally permissive supervisors under partial observation. A fault is diagnosable if later observations reveal it within a bounded delay \citep{sampath1995,zaytoon2013}, and an active diagnoser chooses its actions so that faults can be told apart \citep{sampath1998}. In process monitoring, too, detecting a departure and finding its cause call for different information \citep{qinmonitor2012}. Observation has a price. Sensors can be switched on only when needed for control or diagnosis \citep{wangsensor2008,wangsensor2010,cassez2008}, a problem reviewed by \citet{sears2016}. For a machining plan the hidden fault is often lost material, and the sensor is a comparison of stock and target. Unlike the sensors of that literature, its resolution can be chosen and its answer may be inconclusive. Finally, each new part, tool or drawing changes the plant, so decisions are computed online \citep{moulton2022}.
+
+\paragraph{Reconfiguration and runtime assurance: how is an untrusted proposal contained}
+Reconfigurable fault-tolerant control separates fault detection, redesign and the switch between controllers \citep{zhangftc2008}. Plan revision has the same parts: finding the unsupported decision, proposing an alternative and restarting from a valid state. In runtime assurance, a monitor replaces an unsafe command of a controller whose behaviour has not been verified \citep{hobbs2023}. A shield does this for a learning agent, with a guarantee that holds only if the abstraction of the environment is correct \citep{alshiekh2018}. A check that abstracts the workpiece away cannot protect it.
+
+\paragraph{Authority: who decides}
+Automation can support information acquisition, analysis, decision selection and action to different degrees \citep{parasuraman2000}, and the same allocation arises in cyber-physical-human systems and supply chains \citep{hu2024,ivanovops2018,dolgui2026}. \citet{duchan2026} argue that a language model is safer as a slow supervisor of references than as a fast controller. In CAM the model is the proposer and needs supervision itself.

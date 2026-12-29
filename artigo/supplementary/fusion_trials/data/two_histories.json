@@ -1,0 +1,66 @@
+{
+ "pitch_mm": 0.05,
+ "analytic_loss_mm3": 395.8,
+ "histories": [
+  {
+   "history": "A",
+   "trajectory_sha256": "b932f417d0402f1c",
+   "tool_mm": 20.0,
+   "minimum_z_mm": -18.0,
+   "fusion_flag_read_once": {
+    "name": "B05_direct_0",
+    "valid": true,
+    "has": true,
+    "warning": "",
+    "error": ""
+   },
+   "incoming_state": "U",
+   "inside_plant_initial_state": true,
+   "record_without_stock": [
+    "propose",
+    "pass",
+    "execute"
+   ],
+   "comparison_result": "match",
+   "incoming_loss_mm3": 0.0,
+   "final_excess_mm3": 0.0,
+   "final_loss_mm3": 0.0,
+   "loss_added_by_pass_mm3": 0.0,
+   "final_state": "F",
+   "hypothetical_decisions": {
+    "final_comparison": "release",
+    "incoming_stock_observed": "execute"
+   }
+  },
+  {
+   "history": "B",
+   "trajectory_sha256": "b932f417d0402f1c",
+   "tool_mm": 20.0,
+   "minimum_z_mm": -18.0,
+   "fusion_flag_read_once": {
+    "name": "B05_direct_0",
+    "valid": true,
+    "has": true,
+    "warning": "",
+    "error": ""
+   },
+   "incoming_state": "L",
+   "inside_plant_initial_state": false,
+   "record_without_stock": [
+    "propose",
+    "pass",
+    "execute"
+   ],
+   "comparison_result": "loss",
+   "incoming_loss_mm3": 396.27,
+   "final_excess_mm3": 0.0,
+   "final_loss_mm3": 396.27,
+   "loss_added_by_pass_mm3": 0.0,
+   "final_state": "L",
+   "hypothetical_decisions": {
+    "final_comparison": "no release",
+    "incoming_stock_observed": "no cut, recovery decision needed"
+   }
+  }
+ ]
+}

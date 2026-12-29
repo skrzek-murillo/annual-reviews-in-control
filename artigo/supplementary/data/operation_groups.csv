@@ -1,0 +1,10 @@
+record,occurrences,count,distinct_travel_and_time,strategy_pt,tool,max_rpm,max_feed_mm_min,tolerance_mm,stock_to_leave_mm,max_stepdown_mm,optimal_load_mm,max_stepover_mm
+1,S1.1 S2.1,2,1,Adaptativo,T3,5000.0,1000.0,0.1,0.5,97.5,16.0,
+2,S1.2 S3.5,2,2,Adaptativo,T2,5000.0,1000.0,0.1,0.5,25.0,4.0,
+3,S2.2 S4.4,2,1,Furação,T4,5000.0,1000.0,0.01,0.0,,,
+4,S2.3 S4.2,2,1,Contorno,T2,5000.0,1000.0,0.01,0.0,1.0,,
+5,S3.1 S4.3,2,2,Plano,T3,5000.0,1000.0,0.01,0.0,,,28.0
+6,S3.2,1,1,Espiral com transformação,T2,5000.0,1000.0,0.01,0.0,,,2.5
+7,S3.3,1,1,Furação,T2,5000.0,333.333,0.01,0.0,,,
+8,S3.4,1,1,Circular,T2,5000.0,1000.0,,0.0,1.0,,
+9,S4.1,1,1,Faceamento,T1,5000.0,1000.0,0.01,,,,56.0

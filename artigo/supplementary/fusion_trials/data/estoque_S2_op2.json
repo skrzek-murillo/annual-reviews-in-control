@@ -1,0 +1,11 @@
+[
+ {
+  "route": "S2",
+  "revised_op": 2,
+  "later_op": 3,
+  "strategy": "contour_new",
+  "input_stock_change_cm3": 3.706,
+  "flag_after_edit": true,
+  "flag_after_regeneration": true
+ }
+]

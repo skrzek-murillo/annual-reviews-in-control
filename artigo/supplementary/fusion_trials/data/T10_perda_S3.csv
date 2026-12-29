@@ -1,0 +1,7 @@
+pitch_mm,reference,missing_mm3,max_vertical_mm,columns_vertical_gt_0p05,max_normal_mm,p99_normal_mm,columns_normal_gt_0p01,volume_where_normal_gt_0p01_mm3,volume_vertical_gt_1_mm3
+0.1,original mesh,4.657569,4.275675,57,0.00989,0.004907,0,0.0,0.114827
+0.1,refined mesh,4.260058,4.252809,52,0.00989,0.004939,0,0.0,0.11447
+0.125,original mesh,5.039711,14.629847,223,0.010191,0.004972,1,0.000162,0.301169
+0.125,refined mesh,4.670045,14.614199,216,0.010191,0.004999,1,0.000162,0.300924
+0.2,original mesh,4.965702,10.778875,26,0.00959,0.004942,0,0.0,0.431155
+0.2,refined mesh,4.614373,10.772365,22,0.00959,0.004966,0,0.0,0.430895

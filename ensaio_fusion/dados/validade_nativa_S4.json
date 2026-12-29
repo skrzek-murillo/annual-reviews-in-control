@@ -1,0 +1,578 @@
+[
+ {
+  "route": "S4",
+  "kind": "diameter",
+  "changed": "T1",
+  "tools": [
+   "T1",
+   "T2",
+   "T3",
+   "T4"
+  ],
+  "before": [
+   true,
+   true,
+   true,
+   true
+  ],
+  "after": [
+   false,
+   true,
+   true,
+   true
+  ],
+  "setup_valid": false,
+  "warn": [
+   "",
+   "",
+   "",
+   ""
+  ],
+  "err": [
+   "",
+   "",
+   "",
+   ""
+  ]
+ },
+ {
+  "route": "S4",
+  "kind": "diameter",
+  "changed": "T2",
+  "tools": [
+   "T1",
+   "T2",
+   "T3",
+   "T4"
+  ],
+  "before": [
+   true,
+   true,
+   true,
+   true
+  ],
+  "after": [
+   true,
+   false,
+   true,
+   true
+  ],
+  "setup_valid": false,
+  "warn": [
+   "",
+   "",
+   "",
+   ""
+  ],
+  "err": [
+   "",
+   "",
+   "",
+   ""
+  ]
+ },
+ {
+  "route": "S4",
+  "kind": "diameter",
+  "changed": "T3",
+  "tools": [
+   "T1",
+   "T2",
+   "T3",
+   "T4"
+  ],
+  "before": [
+   true,
+   true,
+   true,
+   true
+  ],
+  "after": [
+   true,
+   true,
+   false,
+   true
+  ],
+  "setup_valid": false,
+  "warn": [
+   "",
+   "",
+   "",
+   ""
+  ],
+  "err": [
+   "",
+   "",
+   "",
+   ""
+  ]
+ },
+ {
+  "route": "S4",
+  "kind": "diameter",
+  "changed": "T4",
+  "tools": [
+   "T1",
+   "T2",
+   "T3",
+   "T4"
+  ],
+  "before": [
+   true,
+   true,
+   true,
+   true
+  ],
+  "after": [
+   true,
+   true,
+   true,
+   false
+  ],
+  "setup_valid": false,
+  "warn": [
+   "",
+   "",
+   "",
+   ""
+  ],
+  "err": [
+   "",
+   "",
+   "",
+   ""
+  ]
+ },
+ {
+  "route": "S4",
+  "kind": "diameter",
+  "changed": "T1+T2",
+  "tools": [
+   "T1",
+   "T2",
+   "T3",
+   "T4"
+  ],
+  "before": [
+   true,
+   true,
+   true,
+   true
+  ],
+  "after": [
+   false,
+   false,
+   true,
+   true
+  ],
+  "setup_valid": false,
+  "warn": [
+   "",
+   "",
+   "",
+   ""
+  ],
+  "err": [
+   "",
+   "",
+   "",
+   ""
+  ]
+ },
+ {
+  "route": "S4",
+  "kind": "diameter",
+  "changed": "T1+T3",
+  "tools": [
+   "T1",
+   "T2",
+   "T3",
+   "T4"
+  ],
+  "before": [
+   true,
+   true,
+   true,
+   true
+  ],
+  "after": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "setup_valid": false,
+  "warn": [
+   "",
+   "",
+   "",
+   ""
+  ],
+  "err": [
+   "",
+   "",
+   "",
+   ""
+  ]
+ },
+ {
+  "route": "S4",
+  "kind": "diameter",
+  "changed": "T1+T4",
+  "tools": [
+   "T1",
+   "T2",
+   "T3",
+   "T4"
+  ],
+  "before": [
+   true,
+   true,
+   true,
+   true
+  ],
+  "after": [
+   false,
+   true,
+   true,
+   false
+  ],
+  "setup_valid": false,
+  "warn": [
+   "",
+   "",
+   "",
+   ""
+  ],
+  "err": [
+   "",
+   "",
+   "",
+   ""
+  ]
+ },
+ {
+  "route": "S4",
+  "kind": "diameter",
+  "changed": "T2+T3",
+  "tools": [
+   "T1",
+   "T2",
+   "T3",
+   "T4"
+  ],
+  "before": [
+   true,
+   true,
+   true,
+   true
+  ],
+  "after": [
+   true,
+   false,
+   false,
+   true
+  ],
+  "setup_valid": false,
+  "warn": [
+   "",
+   "",
+   "",
+   ""
+  ],
+  "err": [
+   "",
+   "",
+   "",
+   ""
+  ]
+ },
+ {
+  "route": "S4",
+  "kind": "diameter",
+  "changed": "T2+T4",
+  "tools": [
+   "T1",
+   "T2",
+   "T3",
+   "T4"
+  ],
+  "before": [
+   true,
+   true,
+   true,
+   true
+  ],
+  "after": [
+   true,
+   false,
+   true,
+   false
+  ],
+  "setup_valid": false,
+  "warn": [
+   "",
+   "",
+   "",
+   ""
+  ],
+  "err": [
+   "",
+   "",
+   "",
+   ""
+  ]
+ },
+ {
+  "route": "S4",
+  "kind": "diameter",
+  "changed": "T3+T4",
+  "tools": [
+   "T1",
+   "T2",
+   "T3",
+   "T4"
+  ],
+  "before": [
+   true,
+   true,
+   true,
+   true
+  ],
+  "after": [
+   true,
+   true,
+   false,
+   false
+  ],
+  "setup_valid": false,
+  "warn": [
+   "",
+   "",
+   "",
+   ""
+  ],
+  "err": [
+   "",
+   "",
+   "",
+   ""
+  ]
+ },
+ {
+  "route": "S4",
+  "kind": "diameter",
+  "changed": "T1+T2+T3",
+  "tools": [
+   "T1",
+   "T2",
+   "T3",
+   "T4"
+  ],
+  "before": [
+   true,
+   true,
+   true,
+   true
+  ],
+  "after": [
+   false,
+   false,
+   false,
+   true
+  ],
+  "setup_valid": false,
+  "warn": [
+   "",
+   "",
+   "",
+   ""
+  ],
+  "err": [
+   "",
+   "",
+   "",
+   ""
+  ]
+ },
+ {
+  "route": "S4",
+  "kind": "diameter",
+  "changed": "T1+T2+T4",
+  "tools": [
+   "T1",
+   "T2",
+   "T3",
+   "T4"
+  ],
+  "before": [
+   true,
+   true,
+   true,
+   true
+  ],
+  "after": [
+   false,
+   false,
+   true,
+   false
+  ],
+  "setup_valid": false,
+  "warn": [
+   "",
+   "",
+   "",
+   ""
+  ],
+  "err": [
+   "",
+   "",
+   "",
+   ""
+  ]
+ },
+ {
+  "route": "S4",
+  "kind": "diameter",
+  "changed": "T1+T3+T4",
+  "tools": [
+   "T1",
+   "T2",
+   "T3",
+   "T4"
+  ],
+  "before": [
+   true,
+   true,
+   true,
+   true
+  ],
+  "after": [
+   false,
+   true,
+   false,
+   false
+  ],
+  "setup_valid": false,
+  "warn": [
+   "",
+   "",
+   "",
+   ""
+  ],
+  "err": [
+   "",
+   "",
+   "",
+   ""
+  ]
+ },
+ {
+  "route": "S4",
+  "kind": "diameter",
+  "changed": "T2+T3+T4",
+  "tools": [
+   "T1",
+   "T2",
+   "T3",
+   "T4"
+  ],
+  "before": [
+   true,
+   true,
+   true,
+   true
+  ],
+  "after": [
+   true,
+   false,
+   false,
+   false
+  ],
+  "setup_valid": false,
+  "warn": [
+   "",
+   "",
+   "",
+   ""
+  ],
+  "err": [
+   "",
+   "",
+   "",
+   ""
+  ]
+ },
+ {
+  "route": "S4",
+  "kind": "diameter",
+  "changed": "T1+T2+T3+T4",
+  "tools": [
+   "T1",
+   "T2",
+   "T3",
+   "T4"
+  ],
+  "before": [
+   true,
+   true,
+   true,
+   true
+  ],
+  "after": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "setup_valid": false,
+  "warn": [
+   "",
+   "",
+   "",
+   ""
+  ],
+  "err": [
+   "",
+   "",
+   "",
+   ""
+  ]
+ },
+ {
+  "route": "S4",
+  "kind": "description",
+  "changed": "T1+T2+T3+T4",
+  "tools": [
+   "T1",
+   "T2",
+   "T3",
+   "T4"
+  ],
+  "before": [
+   true,
+   true,
+   true,
+   true
+  ],
+  "after": [
+   true,
+   true,
+   true,
+   true
+  ],
+  "setup_valid": true,
+  "warn": [
+   "",
+   "",
+   "",
+   ""
+  ],
+  "err": [
+   "",
+   "",
+   "",
+   ""
+  ]
+ }
+]

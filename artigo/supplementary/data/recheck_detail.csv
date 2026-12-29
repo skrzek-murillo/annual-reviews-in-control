@@ -1,0 +1,225 @@
+changed,route,step,tool,local,reference,procedural,pellet,reason
+none,S1,1,T3,0,0,0,0,unchanged prefix
+none,S1,2,T2,0,0,0,0,unchanged prefix
+none,S2,1,T3,0,0,0,0,unchanged prefix
+none,S2,2,T4,0,0,0,0,unchanged prefix
+none,S2,3,T2,0,0,0,0,unchanged prefix
+none,S3,1,T3,0,0,0,0,unchanged prefix
+none,S3,2,T2,0,0,0,0,unchanged prefix
+none,S3,3,T2,0,0,0,0,unchanged prefix
+none,S3,4,T2,0,0,0,0,unchanged prefix
+none,S3,5,T2,0,0,0,0,unchanged prefix
+none,S4,1,T1,0,0,0,0,unchanged prefix
+none,S4,2,T2,0,0,0,0,unchanged prefix
+none,S4,3,T3,0,0,0,0,unchanged prefix
+none,S4,4,T4,0,0,0,0,unchanged prefix
+T1,S1,1,T3,0,0,0,0,unchanged prefix
+T1,S1,2,T2,0,0,0,0,unchanged prefix
+T1,S2,1,T3,0,0,0,0,unchanged prefix
+T1,S2,2,T4,0,0,0,0,unchanged prefix
+T1,S2,3,T2,0,0,0,0,unchanged prefix
+T1,S3,1,T3,0,0,0,0,unchanged prefix
+T1,S3,2,T2,0,0,0,0,unchanged prefix
+T1,S3,3,T2,0,0,0,0,unchanged prefix
+T1,S3,4,T2,0,0,0,0,unchanged prefix
+T1,S3,5,T2,0,0,0,0,unchanged prefix
+T1,S4,1,T1,1,1,1,1,tool
+T1,S4,2,T2,0,1,1,1,preceding stock
+T1,S4,3,T3,0,1,1,1,preceding stock
+T1,S4,4,T4,0,1,1,1,preceding stock
+T2,S1,1,T3,0,0,0,0,unchanged prefix
+T2,S1,2,T2,1,1,1,1,tool
+T2,S2,1,T3,0,0,0,0,unchanged prefix
+T2,S2,2,T4,0,0,0,0,unchanged prefix
+T2,S2,3,T2,1,1,1,1,tool
+T2,S3,1,T3,0,0,0,0,unchanged prefix
+T2,S3,2,T2,1,1,1,1,tool
+T2,S3,3,T2,1,1,1,1,tool
+T2,S3,4,T2,1,1,1,1,tool
+T2,S3,5,T2,1,1,1,1,tool
+T2,S4,1,T1,0,0,0,0,unchanged prefix
+T2,S4,2,T2,1,1,1,1,tool
+T2,S4,3,T3,0,1,1,1,preceding stock
+T2,S4,4,T4,0,1,1,1,preceding stock
+T3,S1,1,T3,1,1,1,1,tool
+T3,S1,2,T2,0,1,1,1,preceding stock
+T3,S2,1,T3,1,1,1,1,tool
+T3,S2,2,T4,0,1,1,1,preceding stock
+T3,S2,3,T2,0,1,1,1,preceding stock
+T3,S3,1,T3,1,1,1,1,tool
+T3,S3,2,T2,0,1,1,1,preceding stock
+T3,S3,3,T2,0,1,1,1,preceding stock
+T3,S3,4,T2,0,1,1,1,preceding stock
+T3,S3,5,T2,0,1,1,1,preceding stock
+T3,S4,1,T1,0,0,0,0,unchanged prefix
+T3,S4,2,T2,0,0,0,0,unchanged prefix
+T3,S4,3,T3,1,1,1,1,tool
+T3,S4,4,T4,0,1,1,1,preceding stock
+T4,S1,1,T3,0,0,0,0,unchanged prefix
+T4,S1,2,T2,0,0,0,0,unchanged prefix
+T4,S2,1,T3,0,0,0,0,unchanged prefix
+T4,S2,2,T4,1,1,1,1,tool
+T4,S2,3,T2,0,1,1,1,preceding stock
+T4,S3,1,T3,0,0,0,0,unchanged prefix
+T4,S3,2,T2,0,0,0,0,unchanged prefix
+T4,S3,3,T2,0,0,0,0,unchanged prefix
+T4,S3,4,T2,0,0,0,0,unchanged prefix
+T4,S3,5,T2,0,0,0,0,unchanged prefix
+T4,S4,1,T1,0,0,0,0,unchanged prefix
+T4,S4,2,T2,0,0,0,0,unchanged prefix
+T4,S4,3,T3,0,0,0,0,unchanged prefix
+T4,S4,4,T4,1,1,1,1,tool
+T1+T2,S1,1,T3,0,0,0,0,unchanged prefix
+T1+T2,S1,2,T2,1,1,1,1,tool
+T1+T2,S2,1,T3,0,0,0,0,unchanged prefix
+T1+T2,S2,2,T4,0,0,0,0,unchanged prefix
+T1+T2,S2,3,T2,1,1,1,1,tool
+T1+T2,S3,1,T3,0,0,0,0,unchanged prefix
+T1+T2,S3,2,T2,1,1,1,1,tool
+T1+T2,S3,3,T2,1,1,1,1,tool
+T1+T2,S3,4,T2,1,1,1,1,tool
+T1+T2,S3,5,T2,1,1,1,1,tool
+T1+T2,S4,1,T1,1,1,1,1,tool
+T1+T2,S4,2,T2,1,1,1,1,tool
+T1+T2,S4,3,T3,0,1,1,1,preceding stock
+T1+T2,S4,4,T4,0,1,1,1,preceding stock
+T1+T3,S1,1,T3,1,1,1,1,tool
+T1+T3,S1,2,T2,0,1,1,1,preceding stock
+T1+T3,S2,1,T3,1,1,1,1,tool
+T1+T3,S2,2,T4,0,1,1,1,preceding stock
+T1+T3,S2,3,T2,0,1,1,1,preceding stock
+T1+T3,S3,1,T3,1,1,1,1,tool
+T1+T3,S3,2,T2,0,1,1,1,preceding stock
+T1+T3,S3,3,T2,0,1,1,1,preceding stock
+T1+T3,S3,4,T2,0,1,1,1,preceding stock
+T1+T3,S3,5,T2,0,1,1,1,preceding stock
+T1+T3,S4,1,T1,1,1,1,1,tool
+T1+T3,S4,2,T2,0,1,1,1,preceding stock
+T1+T3,S4,3,T3,1,1,1,1,tool
+T1+T3,S4,4,T4,0,1,1,1,preceding stock
+T1+T4,S1,1,T3,0,0,0,0,unchanged prefix
+T1+T4,S1,2,T2,0,0,0,0,unchanged prefix
+T1+T4,S2,1,T3,0,0,0,0,unchanged prefix
+T1+T4,S2,2,T4,1,1,1,1,tool
+T1+T4,S2,3,T2,0,1,1,1,preceding stock
+T1+T4,S3,1,T3,0,0,0,0,unchanged prefix
+T1+T4,S3,2,T2,0,0,0,0,unchanged prefix
+T1+T4,S3,3,T2,0,0,0,0,unchanged prefix
+T1+T4,S3,4,T2,0,0,0,0,unchanged prefix
+T1+T4,S3,5,T2,0,0,0,0,unchanged prefix
+T1+T4,S4,1,T1,1,1,1,1,tool
+T1+T4,S4,2,T2,0,1,1,1,preceding stock
+T1+T4,S4,3,T3,0,1,1,1,preceding stock
+T1+T4,S4,4,T4,1,1,1,1,tool
+T2+T3,S1,1,T3,1,1,1,1,tool
+T2+T3,S1,2,T2,1,1,1,1,tool
+T2+T3,S2,1,T3,1,1,1,1,tool
+T2+T3,S2,2,T4,0,1,1,1,preceding stock
+T2+T3,S2,3,T2,1,1,1,1,tool
+T2+T3,S3,1,T3,1,1,1,1,tool
+T2+T3,S3,2,T2,1,1,1,1,tool
+T2+T3,S3,3,T2,1,1,1,1,tool
+T2+T3,S3,4,T2,1,1,1,1,tool
+T2+T3,S3,5,T2,1,1,1,1,tool
+T2+T3,S4,1,T1,0,0,0,0,unchanged prefix
+T2+T3,S4,2,T2,1,1,1,1,tool
+T2+T3,S4,3,T3,1,1,1,1,tool
+T2+T3,S4,4,T4,0,1,1,1,preceding stock
+T2+T4,S1,1,T3,0,0,0,0,unchanged prefix
+T2+T4,S1,2,T2,1,1,1,1,tool
+T2+T4,S2,1,T3,0,0,0,0,unchanged prefix
+T2+T4,S2,2,T4,1,1,1,1,tool
+T2+T4,S2,3,T2,1,1,1,1,tool
+T2+T4,S3,1,T3,0,0,0,0,unchanged prefix
+T2+T4,S3,2,T2,1,1,1,1,tool
+T2+T4,S3,3,T2,1,1,1,1,tool
+T2+T4,S3,4,T2,1,1,1,1,tool
+T2+T4,S3,5,T2,1,1,1,1,tool
+T2+T4,S4,1,T1,0,0,0,0,unchanged prefix
+T2+T4,S4,2,T2,1,1,1,1,tool
+T2+T4,S4,3,T3,0,1,1,1,preceding stock
+T2+T4,S4,4,T4,1,1,1,1,tool
+T3+T4,S1,1,T3,1,1,1,1,tool
+T3+T4,S1,2,T2,0,1,1,1,preceding stock
+T3+T4,S2,1,T3,1,1,1,1,tool
+T3+T4,S2,2,T4,1,1,1,1,tool
+T3+T4,S2,3,T2,0,1,1,1,preceding stock
+T3+T4,S3,1,T3,1,1,1,1,tool
+T3+T4,S3,2,T2,0,1,1,1,preceding stock
+T3+T4,S3,3,T2,0,1,1,1,preceding stock
+T3+T4,S3,4,T2,0,1,1,1,preceding stock
+T3+T4,S3,5,T2,0,1,1,1,preceding stock
+T3+T4,S4,1,T1,0,0,0,0,unchanged prefix
+T3+T4,S4,2,T2,0,0,0,0,unchanged prefix
+T3+T4,S4,3,T3,1,1,1,1,tool
+T3+T4,S4,4,T4,1,1,1,1,tool
+T1+T2+T3,S1,1,T3,1,1,1,1,tool
+T1+T2+T3,S1,2,T2,1,1,1,1,tool
+T1+T2+T3,S2,1,T3,1,1,1,1,tool
+T1+T2+T3,S2,2,T4,0,1,1,1,preceding stock
+T1+T2+T3,S2,3,T2,1,1,1,1,tool
+T1+T2+T3,S3,1,T3,1,1,1,1,tool
+T1+T2+T3,S3,2,T2,1,1,1,1,tool
+T1+T2+T3,S3,3,T2,1,1,1,1,tool
+T1+T2+T3,S3,4,T2,1,1,1,1,tool
+T1+T2+T3,S3,5,T2,1,1,1,1,tool
+T1+T2+T3,S4,1,T1,1,1,1,1,tool
+T1+T2+T3,S4,2,T2,1,1,1,1,tool
+T1+T2+T3,S4,3,T3,1,1,1,1,tool
+T1+T2+T3,S4,4,T4,0,1,1,1,preceding stock
+T1+T2+T4,S1,1,T3,0,0,0,0,unchanged prefix
+T1+T2+T4,S1,2,T2,1,1,1,1,tool
+T1+T2+T4,S2,1,T3,0,0,0,0,unchanged prefix
+T1+T2+T4,S2,2,T4,1,1,1,1,tool
+T1+T2+T4,S2,3,T2,1,1,1,1,tool
+T1+T2+T4,S3,1,T3,0,0,0,0,unchanged prefix
+T1+T2+T4,S3,2,T2,1,1,1,1,tool
+T1+T2+T4,S3,3,T2,1,1,1,1,tool
+T1+T2+T4,S3,4,T2,1,1,1,1,tool
+T1+T2+T4,S3,5,T2,1,1,1,1,tool
+T1+T2+T4,S4,1,T1,1,1,1,1,tool
+T1+T2+T4,S4,2,T2,1,1,1,1,tool
+T1+T2+T4,S4,3,T3,0,1,1,1,preceding stock
+T1+T2+T4,S4,4,T4,1,1,1,1,tool
+T1+T3+T4,S1,1,T3,1,1,1,1,tool
+T1+T3+T4,S1,2,T2,0,1,1,1,preceding stock
+T1+T3+T4,S2,1,T3,1,1,1,1,tool
+T1+T3+T4,S2,2,T4,1,1,1,1,tool
+T1+T3+T4,S2,3,T2,0,1,1,1,preceding stock
+T1+T3+T4,S3,1,T3,1,1,1,1,tool
+T1+T3+T4,S3,2,T2,0,1,1,1,preceding stock
+T1+T3+T4,S3,3,T2,0,1,1,1,preceding stock
+T1+T3+T4,S3,4,T2,0,1,1,1,preceding stock
+T1+T3+T4,S3,5,T2,0,1,1,1,preceding stock
+T1+T3+T4,S4,1,T1,1,1,1,1,tool
+T1+T3+T4,S4,2,T2,0,1,1,1,preceding stock
+T1+T3+T4,S4,3,T3,1,1,1,1,tool
+T1+T3+T4,S4,4,T4,1,1,1,1,tool
+T2+T3+T4,S1,1,T3,1,1,1,1,tool
+T2+T3+T4,S1,2,T2,1,1,1,1,tool
+T2+T3+T4,S2,1,T3,1,1,1,1,tool
+T2+T3+T4,S2,2,T4,1,1,1,1,tool
+T2+T3+T4,S2,3,T2,1,1,1,1,tool
+T2+T3+T4,S3,1,T3,1,1,1,1,tool
+T2+T3+T4,S3,2,T2,1,1,1,1,tool
+T2+T3+T4,S3,3,T2,1,1,1,1,tool
+T2+T3+T4,S3,4,T2,1,1,1,1,tool
+T2+T3+T4,S3,5,T2,1,1,1,1,tool
+T2+T3+T4,S4,1,T1,0,0,0,0,unchanged prefix
+T2+T3+T4,S4,2,T2,1,1,1,1,tool
+T2+T3+T4,S4,3,T3,1,1,1,1,tool
+T2+T3+T4,S4,4,T4,1,1,1,1,tool
+T1+T2+T3+T4,S1,1,T3,1,1,1,1,tool
+T1+T2+T3+T4,S1,2,T2,1,1,1,1,tool
+T1+T2+T3+T4,S2,1,T3,1,1,1,1,tool
+T1+T2+T3+T4,S2,2,T4,1,1,1,1,tool
+T1+T2+T3+T4,S2,3,T2,1,1,1,1,tool
+T1+T2+T3+T4,S3,1,T3,1,1,1,1,tool
+T1+T2+T3+T4,S3,2,T2,1,1,1,1,tool
+T1+T2+T3+T4,S3,3,T2,1,1,1,1,tool
+T1+T2+T3+T4,S3,4,T2,1,1,1,1,tool
+T1+T2+T3+T4,S3,5,T2,1,1,1,1,tool
+T1+T2+T3+T4,S4,1,T1,1,1,1,1,tool
+T1+T2+T3+T4,S4,2,T2,1,1,1,1,tool
+T1+T2+T3+T4,S4,3,T3,1,1,1,1,tool
+T1+T2+T3+T4,S4,4,T4,1,1,1,1,tool

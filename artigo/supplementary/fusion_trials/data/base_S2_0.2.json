@@ -1,0 +1,167 @@
+[
+ {
+  "route": "S2",
+  "pitch": 0.2,
+  "op": 1,
+  "strategy": "adaptive",
+  "tool": 3,
+  "d": 40.0,
+  "zmin": -126.49999,
+  "rapid_cm3": 0.0,
+  "feed_cm3": 3301.6535863226054,
+  "stock_cm3": 7806.0204087624,
+  "excess_cm3": 386.06046479657823,
+  "missing_cm3": 0.0,
+  "max_gouge_mm": 0.0,
+  "bore_columns_cm3": 190.28205616160005,
+  "elsewhere_cm3": 195.77840863497818,
+  "band_cm3": 103.69651221244679,
+  "bores": [
+   {
+    "bore": "Bore_01",
+    "band_occ_pct": 100.0,
+    "sec110_occ_pct": 100.0,
+    "column_mm3": 23243.980056000004,
+    "open_through_pct": 0.0
+   },
+   {
+    "bore": "Bore_02",
+    "band_occ_pct": 100.0,
+    "sec110_occ_pct": 100.0,
+    "column_mm3": 80443.46764160001,
+    "open_through_pct": 0.0
+   },
+   {
+    "bore": "Bore_03",
+    "band_occ_pct": 100.0,
+    "sec110_occ_pct": 100.0,
+    "column_mm3": 17336.53041120001,
+    "open_through_pct": 0.0
+   },
+   {
+    "bore": "Bore_04",
+    "band_occ_pct": 100.0,
+    "sec110_occ_pct": 100.0,
+    "column_mm3": 17336.53041120001,
+    "open_through_pct": 0.0
+   },
+   {
+    "bore": "Bore_05",
+    "band_occ_pct": 100.0,
+    "sec110_occ_pct": 100.0,
+    "column_mm3": 51921.54764160001,
+    "open_through_pct": 0.0
+   }
+  ]
+ },
+ {
+  "route": "S2",
+  "pitch": 0.2,
+  "op": 2,
+  "strategy": "drill",
+  "tool": 4,
+  "d": 10.0,
+  "zmin": -127.0,
+  "rapid_cm3": 5.261895825104951,
+  "feed_cm3": 13.247103999998874,
+  "stock_cm3": 7787.511408937295,
+  "excess_cm3": 367.55146497147314,
+  "missing_cm3": 0.0,
+  "max_gouge_mm": 0.0,
+  "bore_columns_cm3": 171.7730563364951,
+  "elsewhere_cm3": 195.77840863497804,
+  "band_cm3": 96.12946441643263,
+  "bores": [
+   {
+    "bore": "Bore_01",
+    "band_occ_pct": 69.15673632401351,
+    "sec110_occ_pct": 67.21964167219642,
+    "column_mm3": 15783.32467323169,
+    "open_through_pct": 0.0
+   },
+   {
+    "bore": "Bore_02",
+    "band_occ_pct": 100.0,
+    "sec110_occ_pct": 100.0,
+    "column_mm3": 80443.46764160001,
+    "open_through_pct": 0.0
+   },
+   {
+    "bore": "Bore_03",
+    "band_occ_pct": 69.15673632401351,
+    "sec110_occ_pct": 67.21964167219642,
+    "column_mm3": 11812.358190031691,
+    "open_through_pct": 0.0
+   },
+   {
+    "bore": "Bore_04",
+    "band_occ_pct": 69.15673632401351,
+    "sec110_occ_pct": 67.21964167219642,
+    "column_mm3": 11812.358190031691,
+    "open_through_pct": 0.0
+   },
+   {
+    "bore": "Bore_05",
+    "band_occ_pct": 100.0,
+    "sec110_occ_pct": 100.0,
+    "column_mm3": 51921.54764160001,
+    "open_through_pct": 0.0
+   }
+  ]
+ },
+ {
+  "route": "S2",
+  "pitch": 0.2,
+  "op": 3,
+  "strategy": "contour_new",
+  "tool": 2,
+  "d": 10.0,
+  "zmin": -92.0,
+  "rapid_cm3": 0.0,
+  "feed_cm3": 117.43436110878551,
+  "stock_cm3": 7670.077047824119,
+  "excess_cm3": 250.11714847645013,
+  "missing_cm3": 4.4618152539594276e-05,
+  "max_gouge_mm": 0.02081332862441343,
+  "bore_columns_cm3": 157.5748369908951,
+  "elsewhere_cm3": 92.54231148555502,
+  "band_cm3": 96.12946441643263,
+  "bores": [
+   {
+    "bore": "Bore_01",
+    "band_occ_pct": 69.15673632401351,
+    "sec110_occ_pct": 67.21964167219642,
+    "column_mm3": 11050.58056923169,
+    "open_through_pct": 0.0
+   },
+   {
+    "bore": "Bore_02",
+    "band_occ_pct": 100.0,
+    "sec110_occ_pct": 100.0,
+    "column_mm3": 80443.46764160001,
+    "open_through_pct": 0.0
+   },
+   {
+    "bore": "Bore_03",
+    "band_occ_pct": 69.15673632401351,
+    "sec110_occ_pct": 67.21964167219642,
+    "column_mm3": 7079.620569231687,
+    "open_through_pct": 0.0
+   },
+   {
+    "bore": "Bore_04",
+    "band_occ_pct": 69.15673632401351,
+    "sec110_occ_pct": 67.21964167219642,
+    "column_mm3": 7079.620569231687,
+    "open_through_pct": 0.0
+   },
+   {
+    "bore": "Bore_05",
+    "band_occ_pct": 100.0,
+    "sec110_occ_pct": 100.0,
+    "column_mm3": 51921.54764160001,
+    "open_through_pct": 0.0
+   }
+  ]
+ }
+]

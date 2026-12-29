@@ -1,0 +1,2384 @@
+[
+  {
+    "case": "B01_direct",
+    "before": [
+      {
+        "mode": "A",
+        "diameter": 12.0,
+        "depth": 30.0,
+        "dx": 0.0,
+        "rings": []
+      }
+    ],
+    "checks": [
+      [
+        true,
+        true,
+        true,
+        true
+      ]
+    ],
+    "actions": [],
+    "after": [
+      {
+        "mode": "A",
+        "diameter": 12.0,
+        "depth": 30.0,
+        "dx": 0.0,
+        "rings": []
+      }
+    ]
+  },
+  {
+    "case": "B01_short",
+    "before": [
+      {
+        "mode": "A",
+        "diameter": 12.0,
+        "depth": 28.0,
+        "dx": 0.0,
+        "rings": []
+      }
+    ],
+    "checks": [
+      [
+        false,
+        true,
+        false,
+        true
+      ]
+    ],
+    "actions": [
+      [
+        "parameter",
+        "restore target depth",
+        0
+      ]
+    ],
+    "after": [
+      {
+        "mode": "A",
+        "diameter": 12.0,
+        "depth": 30.0,
+        "dx": 0.0,
+        "rings": []
+      }
+    ]
+  },
+  {
+    "case": "B01_deep",
+    "before": [
+      {
+        "mode": "A",
+        "diameter": 12.0,
+        "depth": 32.0,
+        "dx": 0.0,
+        "rings": []
+      }
+    ],
+    "checks": [
+      [
+        true,
+        true,
+        true,
+        true
+      ]
+    ],
+    "actions": [],
+    "after": [
+      {
+        "mode": "A",
+        "diameter": 12.0,
+        "depth": 32.0,
+        "dx": 0.0,
+        "rings": []
+      }
+    ]
+  },
+  {
+    "case": "B01_undersize",
+    "before": [
+      {
+        "mode": "A",
+        "diameter": 10.0,
+        "depth": 30.0,
+        "dx": 0.0,
+        "rings": []
+      }
+    ],
+    "checks": [
+      [
+        true,
+        false,
+        false,
+        true
+      ]
+    ],
+    "actions": [
+      [
+        "tooling",
+        "replace final cutter",
+        0
+      ]
+    ],
+    "after": [
+      {
+        "mode": "A",
+        "diameter": 12.0,
+        "depth": 30.0,
+        "dx": 0.0,
+        "rings": []
+      }
+    ]
+  },
+  {
+    "case": "B01_oversize",
+    "before": [
+      {
+        "mode": "A",
+        "diameter": 14.0,
+        "depth": 30.0,
+        "dx": 0.0,
+        "rings": []
+      }
+    ],
+    "checks": [
+      [
+        true,
+        false,
+        false,
+        true
+      ]
+    ],
+    "actions": [
+      [
+        "tooling",
+        "replace final cutter",
+        0
+      ]
+    ],
+    "after": [
+      {
+        "mode": "A",
+        "diameter": 12.0,
+        "depth": 30.0,
+        "dx": 0.0,
+        "rings": []
+      }
+    ]
+  },
+  {
+    "case": "B01_offset",
+    "before": [
+      {
+        "mode": "A",
+        "diameter": 12.0,
+        "depth": 30.0,
+        "dx": 1.0,
+        "rings": []
+      }
+    ],
+    "checks": [
+      [
+        true,
+        true,
+        true,
+        true
+      ]
+    ],
+    "actions": [
+      [
+        "strategy",
+        "restore feature centre",
+        0
+      ]
+    ],
+    "after": [
+      {
+        "mode": "A",
+        "diameter": 12.0,
+        "depth": 30.0,
+        "dx": 0.0,
+        "rings": []
+      }
+    ]
+  },
+  {
+    "case": "B01_split",
+    "before": [
+      {
+        "mode": "A",
+        "diameter": 10.0,
+        "depth": 30.0,
+        "dx": 0.0,
+        "rings": []
+      },
+      {
+        "mode": "A",
+        "diameter": 12.0,
+        "depth": 28.0,
+        "dx": 0.0,
+        "rings": []
+      }
+    ],
+    "checks": [
+      [
+        true,
+        false,
+        false,
+        true
+      ],
+      [
+        false,
+        true,
+        false,
+        true
+      ]
+    ],
+    "actions": [
+      [
+        "parameter",
+        "restore target depth",
+        1
+      ]
+    ],
+    "after": [
+      {
+        "mode": "A",
+        "diameter": 10.0,
+        "depth": 30.0,
+        "dx": 0.0,
+        "rings": []
+      },
+      {
+        "mode": "A",
+        "diameter": 12.0,
+        "depth": 30.0,
+        "dx": 0.0,
+        "rings": []
+      }
+    ]
+  },
+  {
+    "case": "B01_rim",
+    "before": [
+      {
+        "mode": "L",
+        "diameter": 4,
+        "depth": 30.0,
+        "dx": 0,
+        "rings": [
+          4.0
+        ]
+      }
+    ],
+    "checks": [
+      [
+        true,
+        true,
+        true,
+        false
+      ]
+    ],
+    "actions": [
+      [
+        "strategy",
+        "add inner orbits",
+        0
+      ]
+    ],
+    "after": [
+      {
+        "mode": "L",
+        "diameter": 4,
+        "depth": 30.0,
+        "dx": 0,
+        "rings": [
+          4.0,
+          1.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "case": "B01_filled",
+    "before": [
+      {
+        "mode": "L",
+        "diameter": 4,
+        "depth": 30.0,
+        "dx": 0,
+        "rings": [
+          4.0,
+          1.0,
+          0.0
+        ]
+      }
+    ],
+    "checks": [
+      [
+        true,
+        true,
+        true,
+        true
+      ]
+    ],
+    "actions": [],
+    "after": [
+      {
+        "mode": "L",
+        "diameter": 4,
+        "depth": 30.0,
+        "dx": 0,
+        "rings": [
+          4.0,
+          1.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "case": "B01_prior",
+    "before": [
+      {
+        "mode": "A",
+        "diameter": 14.0,
+        "depth": 30.0,
+        "dx": 0.0,
+        "rings": []
+      },
+      {
+        "mode": "A",
+        "diameter": 12.0,
+        "depth": 30.0,
+        "dx": 0.0,
+        "rings": []
+      }
+    ],
+    "checks": [
+      [
+        true,
+        false,
+        false,
+        true
+      ],
+      [
+        true,
+        true,
+        true,
+        true
+      ]
+    ],
+    "actions": [],
+    "after": [
+      {
+        "mode": "A",
+        "diameter": 14.0,
+        "depth": 30.0,
+        "dx": 0.0,
+        "rings": []
+      },
+      {
+        "mode": "A",
+        "diameter": 12.0,
+        "depth": 30.0,
+        "dx": 0.0,
+        "rings": []
+      }
+    ]
+  },
+  {
+    "case": "B02_direct",
+    "before": [
+      {
+        "mode": "A",
+        "diameter": 20.0,
+        "depth": 30.0,
+        "dx": 0.0,
+        "rings": []
+      }
+    ],
+    "checks": [
+      [
+        true,
+        true,
+        true,
+        true
+      ]
+    ],
+    "actions": [],
+    "after": [
+      {
+        "mode": "A",
+        "diameter": 20.0,
+        "depth": 30.0,
+        "dx": 0.0,
+        "rings": []
+      }
+    ]
+  },
+  {
+    "case": "B02_short",
+    "before": [
+      {
+        "mode": "A",
+        "diameter": 20.0,
+        "depth": 28.0,
+        "dx": 0.0,
+        "rings": []
+      }
+    ],
+    "checks": [
+      [
+        false,
+        true,
+        false,
+        true
+      ]
+    ],
+    "actions": [
+      [
+        "parameter",
+        "restore target depth",
+        0
+      ]
+    ],
+    "after": [
+      {
+        "mode": "A",
+        "diameter": 20.0,
+        "depth": 30.0,
+        "dx": 0.0,
+        "rings": []
+      }
+    ]
+  },
+  {
+    "case": "B02_deep",
+    "before": [
+      {
+        "mode": "A",
+        "diameter": 20.0,
+        "depth": 32.0,
+        "dx": 0.0,
+        "rings": []
+      }
+    ],
+    "checks": [
+      [
+        true,
+        true,
+        true,
+        true
+      ]
+    ],
+    "actions": [],
+    "after": [
+      {
+        "mode": "A",
+        "diameter": 20.0,
+        "depth": 32.0,
+        "dx": 0.0,
+        "rings": []
+      }
+    ]
+  },
+  {
+    "case": "B02_undersize",
+    "before": [
+      {
+        "mode": "A",
+        "diameter": 18.0,
+        "depth": 30.0,
+        "dx": 0.0,
+        "rings": []
+      }
+    ],
+    "checks": [
+      [
+        true,
+        false,
+        false,
+        true
+      ]
+    ],
+    "actions": [
+      [
+        "tooling",
+        "replace final cutter",
+        0
+      ]
+    ],
+    "after": [
+      {
+        "mode": "A",
+        "diameter": 20.0,
+        "depth": 30.0,
+        "dx": 0.0,
+        "rings": []
+      }
+    ]
+  },
+  {
+    "case": "B02_oversize",
+    "before": [
+      {
+        "mode": "A",
+        "diameter": 22.0,
+        "depth": 30.0,
+        "dx": 0.0,
+        "rings": []
+      }
+    ],
+    "checks": [
+      [
+        true,
+        false,
+        false,
+        true
+      ]
+    ],
+    "actions": [
+      [
+        "tooling",
+        "replace final cutter",
+        0
+      ]
+    ],
+    "after": [
+      {
+        "mode": "A",
+        "diameter": 20.0,
+        "depth": 30.0,
+        "dx": 0.0,
+        "rings": []
+      }
+    ]
+  },
+  {
+    "case": "B02_offset",
+    "before": [
+      {
+        "mode": "A",
+        "diameter": 20.0,
+        "depth": 30.0,
+        "dx": 1.0,
+        "rings": []
+      }
+    ],
+    "checks": [
+      [
+        true,
+        true,
+        true,
+        true
+      ]
+    ],
+    "actions": [
+      [
+        "strategy",
+        "restore feature centre",
+        0
+      ]
+    ],
+    "after": [
+      {
+        "mode": "A",
+        "diameter": 20.0,
+        "depth": 30.0,
+        "dx": 0.0,
+        "rings": []
+      }
+    ]
+  },
+  {
+    "case": "B02_split",
+    "before": [
+      {
+        "mode": "A",
+        "diameter": 18.0,
+        "depth": 30.0,
+        "dx": 0.0,
+        "rings": []
+      },
+      {
+        "mode": "A",
+        "diameter": 20.0,
+        "depth": 28.0,
+        "dx": 0.0,
+        "rings": []
+      }
+    ],
+    "checks": [
+      [
+        true,
+        false,
+        false,
+        true
+      ],
+      [
+        false,
+        true,
+        false,
+        true
+      ]
+    ],
+    "actions": [
+      [
+        "parameter",
+        "restore target depth",
+        1
+      ]
+    ],
+    "after": [
+      {
+        "mode": "A",
+        "diameter": 18.0,
+        "depth": 30.0,
+        "dx": 0.0,
+        "rings": []
+      },
+      {
+        "mode": "A",
+        "diameter": 20.0,
+        "depth": 30.0,
+        "dx": 0.0,
+        "rings": []
+      }
+    ]
+  },
+  {
+    "case": "B02_rim",
+    "before": [
+      {
+        "mode": "L",
+        "diameter": 4,
+        "depth": 30.0,
+        "dx": 0,
+        "rings": [
+          8.0
+        ]
+      }
+    ],
+    "checks": [
+      [
+        true,
+        true,
+        true,
+        false
+      ]
+    ],
+    "actions": [
+      [
+        "strategy",
+        "add inner orbits",
+        0
+      ]
+    ],
+    "after": [
+      {
+        "mode": "L",
+        "diameter": 4,
+        "depth": 30.0,
+        "dx": 0,
+        "rings": [
+          8.0,
+          5.0,
+          2.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "case": "B02_filled",
+    "before": [
+      {
+        "mode": "L",
+        "diameter": 4,
+        "depth": 30.0,
+        "dx": 0,
+        "rings": [
+          8.0,
+          5.0,
+          2.0,
+          0.0
+        ]
+      }
+    ],
+    "checks": [
+      [
+        true,
+        true,
+        true,
+        true
+      ]
+    ],
+    "actions": [],
+    "after": [
+      {
+        "mode": "L",
+        "diameter": 4,
+        "depth": 30.0,
+        "dx": 0,
+        "rings": [
+          8.0,
+          5.0,
+          2.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "case": "B02_prior",
+    "before": [
+      {
+        "mode": "A",
+        "diameter": 22.0,
+        "depth": 30.0,
+        "dx": 0.0,
+        "rings": []
+      },
+      {
+        "mode": "A",
+        "diameter": 20.0,
+        "depth": 30.0,
+        "dx": 0.0,
+        "rings": []
+      }
+    ],
+    "checks": [
+      [
+        true,
+        false,
+        false,
+        true
+      ],
+      [
+        true,
+        true,
+        true,
+        true
+      ]
+    ],
+    "actions": [],
+    "after": [
+      {
+        "mode": "A",
+        "diameter": 22.0,
+        "depth": 30.0,
+        "dx": 0.0,
+        "rings": []
+      },
+      {
+        "mode": "A",
+        "diameter": 20.0,
+        "depth": 30.0,
+        "dx": 0.0,
+        "rings": []
+      }
+    ]
+  },
+  {
+    "case": "B03_direct",
+    "before": [
+      {
+        "mode": "A",
+        "diameter": 32.0,
+        "depth": 30.0,
+        "dx": 0.0,
+        "rings": []
+      }
+    ],
+    "checks": [
+      [
+        true,
+        true,
+        true,
+        true
+      ]
+    ],
+    "actions": [],
+    "after": [
+      {
+        "mode": "A",
+        "diameter": 32.0,
+        "depth": 30.0,
+        "dx": 0.0,
+        "rings": []
+      }
+    ]
+  },
+  {
+    "case": "B03_short",
+    "before": [
+      {
+        "mode": "A",
+        "diameter": 32.0,
+        "depth": 28.0,
+        "dx": 0.0,
+        "rings": []
+      }
+    ],
+    "checks": [
+      [
+        false,
+        true,
+        false,
+        true
+      ]
+    ],
+    "actions": [
+      [
+        "parameter",
+        "restore target depth",
+        0
+      ]
+    ],
+    "after": [
+      {
+        "mode": "A",
+        "diameter": 32.0,
+        "depth": 30.0,
+        "dx": 0.0,
+        "rings": []
+      }
+    ]
+  },
+  {
+    "case": "B03_deep",
+    "before": [
+      {
+        "mode": "A",
+        "diameter": 32.0,
+        "depth": 32.0,
+        "dx": 0.0,
+        "rings": []
+      }
+    ],
+    "checks": [
+      [
+        true,
+        true,
+        true,
+        true
+      ]
+    ],
+    "actions": [],
+    "after": [
+      {
+        "mode": "A",
+        "diameter": 32.0,
+        "depth": 32.0,
+        "dx": 0.0,
+        "rings": []
+      }
+    ]
+  },
+  {
+    "case": "B03_undersize",
+    "before": [
+      {
+        "mode": "A",
+        "diameter": 30.0,
+        "depth": 30.0,
+        "dx": 0.0,
+        "rings": []
+      }
+    ],
+    "checks": [
+      [
+        true,
+        false,
+        false,
+        true
+      ]
+    ],
+    "actions": [
+      [
+        "tooling",
+        "replace final cutter",
+        0
+      ]
+    ],
+    "after": [
+      {
+        "mode": "A",
+        "diameter": 32.0,
+        "depth": 30.0,
+        "dx": 0.0,
+        "rings": []
+      }
+    ]
+  },
+  {
+    "case": "B03_oversize",
+    "before": [
+      {
+        "mode": "A",
+        "diameter": 34.0,
+        "depth": 30.0,
+        "dx": 0.0,
+        "rings": []
+      }
+    ],
+    "checks": [
+      [
+        true,
+        false,
+        false,
+        true
+      ]
+    ],
+    "actions": [
+      [
+        "tooling",
+        "replace final cutter",
+        0
+      ]
+    ],
+    "after": [
+      {
+        "mode": "A",
+        "diameter": 32.0,
+        "depth": 30.0,
+        "dx": 0.0,
+        "rings": []
+      }
+    ]
+  },
+  {
+    "case": "B03_offset",
+    "before": [
+      {
+        "mode": "A",
+        "diameter": 32.0,
+        "depth": 30.0,
+        "dx": 1.0,
+        "rings": []
+      }
+    ],
+    "checks": [
+      [
+        true,
+        true,
+        true,
+        true
+      ]
+    ],
+    "actions": [
+      [
+        "strategy",
+        "restore feature centre",
+        0
+      ]
+    ],
+    "after": [
+      {
+        "mode": "A",
+        "diameter": 32.0,
+        "depth": 30.0,
+        "dx": 0.0,
+        "rings": []
+      }
+    ]
+  },
+  {
+    "case": "B03_split",
+    "before": [
+      {
+        "mode": "A",
+        "diameter": 30.0,
+        "depth": 30.0,
+        "dx": 0.0,
+        "rings": []
+      },
+      {
+        "mode": "A",
+        "diameter": 32.0,
+        "depth": 28.0,
+        "dx": 0.0,
+        "rings": []
+      }
+    ],
+    "checks": [
+      [
+        true,
+        false,
+        false,
+        true
+      ],
+      [
+        false,
+        true,
+        false,
+        true
+      ]
+    ],
+    "actions": [
+      [
+        "parameter",
+        "restore target depth",
+        1
+      ]
+    ],
+    "after": [
+      {
+        "mode": "A",
+        "diameter": 30.0,
+        "depth": 30.0,
+        "dx": 0.0,
+        "rings": []
+      },
+      {
+        "mode": "A",
+        "diameter": 32.0,
+        "depth": 30.0,
+        "dx": 0.0,
+        "rings": []
+      }
+    ]
+  },
+  {
+    "case": "B03_rim",
+    "before": [
+      {
+        "mode": "L",
+        "diameter": 4,
+        "depth": 30.0,
+        "dx": 0,
+        "rings": [
+          14.0
+        ]
+      }
+    ],
+    "checks": [
+      [
+        true,
+        true,
+        true,
+        false
+      ]
+    ],
+    "actions": [
+      [
+        "strategy",
+        "add inner orbits",
+        0
+      ]
+    ],
+    "after": [
+      {
+        "mode": "L",
+        "diameter": 4,
+        "depth": 30.0,
+        "dx": 0,
+        "rings": [
+          14.0,
+          11.0,
+          8.0,
+          5.0,
+          2.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "case": "B03_filled",
+    "before": [
+      {
+        "mode": "L",
+        "diameter": 4,
+        "depth": 30.0,
+        "dx": 0,
+        "rings": [
+          14.0,
+          11.0,
+          8.0,
+          5.0,
+          2.0,
+          0.0
+        ]
+      }
+    ],
+    "checks": [
+      [
+        true,
+        true,
+        true,
+        true
+      ]
+    ],
+    "actions": [],
+    "after": [
+      {
+        "mode": "L",
+        "diameter": 4,
+        "depth": 30.0,
+        "dx": 0,
+        "rings": [
+          14.0,
+          11.0,
+          8.0,
+          5.0,
+          2.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "case": "B03_prior",
+    "before": [
+      {
+        "mode": "A",
+        "diameter": 34.0,
+        "depth": 30.0,
+        "dx": 0.0,
+        "rings": []
+      },
+      {
+        "mode": "A",
+        "diameter": 32.0,
+        "depth": 30.0,
+        "dx": 0.0,
+        "rings": []
+      }
+    ],
+    "checks": [
+      [
+        true,
+        false,
+        false,
+        true
+      ],
+      [
+        true,
+        true,
+        true,
+        true
+      ]
+    ],
+    "actions": [],
+    "after": [
+      {
+        "mode": "A",
+        "diameter": 34.0,
+        "depth": 30.0,
+        "dx": 0.0,
+        "rings": []
+      },
+      {
+        "mode": "A",
+        "diameter": 32.0,
+        "depth": 30.0,
+        "dx": 0.0,
+        "rings": []
+      }
+    ]
+  },
+  {
+    "case": "B04_direct",
+    "before": [
+      {
+        "mode": "A",
+        "diameter": 12.0,
+        "depth": 12.0,
+        "dx": 0.0,
+        "rings": []
+      }
+    ],
+    "checks": [
+      [
+        true,
+        true,
+        true,
+        true
+      ]
+    ],
+    "actions": [],
+    "after": [
+      {
+        "mode": "A",
+        "diameter": 12.0,
+        "depth": 12.0,
+        "dx": 0.0,
+        "rings": []
+      }
+    ]
+  },
+  {
+    "case": "B04_short",
+    "before": [
+      {
+        "mode": "A",
+        "diameter": 12.0,
+        "depth": 10.0,
+        "dx": 0.0,
+        "rings": []
+      }
+    ],
+    "checks": [
+      [
+        false,
+        true,
+        false,
+        true
+      ]
+    ],
+    "actions": [
+      [
+        "parameter",
+        "restore target depth",
+        0
+      ]
+    ],
+    "after": [
+      {
+        "mode": "A",
+        "diameter": 12.0,
+        "depth": 12.0,
+        "dx": 0.0,
+        "rings": []
+      }
+    ]
+  },
+  {
+    "case": "B04_deep",
+    "before": [
+      {
+        "mode": "A",
+        "diameter": 12.0,
+        "depth": 14.0,
+        "dx": 0.0,
+        "rings": []
+      }
+    ],
+    "checks": [
+      [
+        true,
+        true,
+        true,
+        true
+      ]
+    ],
+    "actions": [
+      [
+        "parameter",
+        "restore target depth",
+        0
+      ]
+    ],
+    "after": [
+      {
+        "mode": "A",
+        "diameter": 12.0,
+        "depth": 12.0,
+        "dx": 0.0,
+        "rings": []
+      }
+    ]
+  },
+  {
+    "case": "B04_undersize",
+    "before": [
+      {
+        "mode": "A",
+        "diameter": 10.0,
+        "depth": 12.0,
+        "dx": 0.0,
+        "rings": []
+      }
+    ],
+    "checks": [
+      [
+        true,
+        false,
+        false,
+        true
+      ]
+    ],
+    "actions": [
+      [
+        "tooling",
+        "replace final cutter",
+        0
+      ]
+    ],
+    "after": [
+      {
+        "mode": "A",
+        "diameter": 12.0,
+        "depth": 12.0,
+        "dx": 0.0,
+        "rings": []
+      }
+    ]
+  },
+  {
+    "case": "B04_oversize",
+    "before": [
+      {
+        "mode": "A",
+        "diameter": 14.0,
+        "depth": 12.0,
+        "dx": 0.0,
+        "rings": []
+      }
+    ],
+    "checks": [
+      [
+        true,
+        false,
+        false,
+        true
+      ]
+    ],
+    "actions": [
+      [
+        "tooling",
+        "replace final cutter",
+        0
+      ]
+    ],
+    "after": [
+      {
+        "mode": "A",
+        "diameter": 12.0,
+        "depth": 12.0,
+        "dx": 0.0,
+        "rings": []
+      }
+    ]
+  },
+  {
+    "case": "B04_offset",
+    "before": [
+      {
+        "mode": "A",
+        "diameter": 12.0,
+        "depth": 12.0,
+        "dx": 1.0,
+        "rings": []
+      }
+    ],
+    "checks": [
+      [
+        true,
+        true,
+        true,
+        true
+      ]
+    ],
+    "actions": [
+      [
+        "strategy",
+        "restore feature centre",
+        0
+      ]
+    ],
+    "after": [
+      {
+        "mode": "A",
+        "diameter": 12.0,
+        "depth": 12.0,
+        "dx": 0.0,
+        "rings": []
+      }
+    ]
+  },
+  {
+    "case": "B04_split",
+    "before": [
+      {
+        "mode": "A",
+        "diameter": 10.0,
+        "depth": 12.0,
+        "dx": 0.0,
+        "rings": []
+      },
+      {
+        "mode": "A",
+        "diameter": 12.0,
+        "depth": 10.0,
+        "dx": 0.0,
+        "rings": []
+      }
+    ],
+    "checks": [
+      [
+        true,
+        false,
+        false,
+        true
+      ],
+      [
+        false,
+        true,
+        false,
+        true
+      ]
+    ],
+    "actions": [
+      [
+        "parameter",
+        "restore target depth",
+        1
+      ]
+    ],
+    "after": [
+      {
+        "mode": "A",
+        "diameter": 10.0,
+        "depth": 12.0,
+        "dx": 0.0,
+        "rings": []
+      },
+      {
+        "mode": "A",
+        "diameter": 12.0,
+        "depth": 12.0,
+        "dx": 0.0,
+        "rings": []
+      }
+    ]
+  },
+  {
+    "case": "B04_rim",
+    "before": [
+      {
+        "mode": "L",
+        "diameter": 4,
+        "depth": 12.0,
+        "dx": 0,
+        "rings": [
+          4.0
+        ]
+      }
+    ],
+    "checks": [
+      [
+        true,
+        true,
+        true,
+        false
+      ]
+    ],
+    "actions": [
+      [
+        "strategy",
+        "add inner orbits",
+        0
+      ]
+    ],
+    "after": [
+      {
+        "mode": "L",
+        "diameter": 4,
+        "depth": 12.0,
+        "dx": 0,
+        "rings": [
+          4.0,
+          1.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "case": "B04_filled",
+    "before": [
+      {
+        "mode": "L",
+        "diameter": 4,
+        "depth": 12.0,
+        "dx": 0,
+        "rings": [
+          4.0,
+          1.0,
+          0.0
+        ]
+      }
+    ],
+    "checks": [
+      [
+        true,
+        true,
+        true,
+        true
+      ]
+    ],
+    "actions": [],
+    "after": [
+      {
+        "mode": "L",
+        "diameter": 4,
+        "depth": 12.0,
+        "dx": 0,
+        "rings": [
+          4.0,
+          1.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "case": "B04_prior",
+    "before": [
+      {
+        "mode": "A",
+        "diameter": 14.0,
+        "depth": 12.0,
+        "dx": 0.0,
+        "rings": []
+      },
+      {
+        "mode": "A",
+        "diameter": 12.0,
+        "depth": 12.0,
+        "dx": 0.0,
+        "rings": []
+      }
+    ],
+    "checks": [
+      [
+        true,
+        false,
+        false,
+        true
+      ],
+      [
+        true,
+        true,
+        true,
+        true
+      ]
+    ],
+    "actions": [],
+    "after": [
+      {
+        "mode": "A",
+        "diameter": 14.0,
+        "depth": 12.0,
+        "dx": 0.0,
+        "rings": []
+      },
+      {
+        "mode": "A",
+        "diameter": 12.0,
+        "depth": 12.0,
+        "dx": 0.0,
+        "rings": []
+      }
+    ]
+  },
+  {
+    "case": "B05_direct",
+    "before": [
+      {
+        "mode": "A",
+        "diameter": 20.0,
+        "depth": 18.0,
+        "dx": 0.0,
+        "rings": []
+      }
+    ],
+    "checks": [
+      [
+        true,
+        true,
+        true,
+        true
+      ]
+    ],
+    "actions": [],
+    "after": [
+      {
+        "mode": "A",
+        "diameter": 20.0,
+        "depth": 18.0,
+        "dx": 0.0,
+        "rings": []
+      }
+    ]
+  },
+  {
+    "case": "B05_short",
+    "before": [
+      {
+        "mode": "A",
+        "diameter": 20.0,
+        "depth": 16.0,
+        "dx": 0.0,
+        "rings": []
+      }
+    ],
+    "checks": [
+      [
+        false,
+        true,
+        false,
+        true
+      ]
+    ],
+    "actions": [
+      [
+        "parameter",
+        "restore target depth",
+        0
+      ]
+    ],
+    "after": [
+      {
+        "mode": "A",
+        "diameter": 20.0,
+        "depth": 18.0,
+        "dx": 0.0,
+        "rings": []
+      }
+    ]
+  },
+  {
+    "case": "B05_deep",
+    "before": [
+      {
+        "mode": "A",
+        "diameter": 20.0,
+        "depth": 20.0,
+        "dx": 0.0,
+        "rings": []
+      }
+    ],
+    "checks": [
+      [
+        true,
+        true,
+        true,
+        true
+      ]
+    ],
+    "actions": [
+      [
+        "parameter",
+        "restore target depth",
+        0
+      ]
+    ],
+    "after": [
+      {
+        "mode": "A",
+        "diameter": 20.0,
+        "depth": 18.0,
+        "dx": 0.0,
+        "rings": []
+      }
+    ]
+  },
+  {
+    "case": "B05_undersize",
+    "before": [
+      {
+        "mode": "A",
+        "diameter": 18.0,
+        "depth": 18.0,
+        "dx": 0.0,
+        "rings": []
+      }
+    ],
+    "checks": [
+      [
+        true,
+        false,
+        false,
+        true
+      ]
+    ],
+    "actions": [
+      [
+        "tooling",
+        "replace final cutter",
+        0
+      ]
+    ],
+    "after": [
+      {
+        "mode": "A",
+        "diameter": 20.0,
+        "depth": 18.0,
+        "dx": 0.0,
+        "rings": []
+      }
+    ]
+  },
+  {
+    "case": "B05_oversize",
+    "before": [
+      {
+        "mode": "A",
+        "diameter": 22.0,
+        "depth": 18.0,
+        "dx": 0.0,
+        "rings": []
+      }
+    ],
+    "checks": [
+      [
+        true,
+        false,
+        false,
+        true
+      ]
+    ],
+    "actions": [
+      [
+        "tooling",
+        "replace final cutter",
+        0
+      ]
+    ],
+    "after": [
+      {
+        "mode": "A",
+        "diameter": 20.0,
+        "depth": 18.0,
+        "dx": 0.0,
+        "rings": []
+      }
+    ]
+  },
+  {
+    "case": "B05_offset",
+    "before": [
+      {
+        "mode": "A",
+        "diameter": 20.0,
+        "depth": 18.0,
+        "dx": 1.0,
+        "rings": []
+      }
+    ],
+    "checks": [
+      [
+        true,
+        true,
+        true,
+        true
+      ]
+    ],
+    "actions": [
+      [
+        "strategy",
+        "restore feature centre",
+        0
+      ]
+    ],
+    "after": [
+      {
+        "mode": "A",
+        "diameter": 20.0,
+        "depth": 18.0,
+        "dx": 0.0,
+        "rings": []
+      }
+    ]
+  },
+  {
+    "case": "B05_split",
+    "before": [
+      {
+        "mode": "A",
+        "diameter": 18.0,
+        "depth": 18.0,
+        "dx": 0.0,
+        "rings": []
+      },
+      {
+        "mode": "A",
+        "diameter": 20.0,
+        "depth": 16.0,
+        "dx": 0.0,
+        "rings": []
+      }
+    ],
+    "checks": [
+      [
+        true,
+        false,
+        false,
+        true
+      ],
+      [
+        false,
+        true,
+        false,
+        true
+      ]
+    ],
+    "actions": [
+      [
+        "parameter",
+        "restore target depth",
+        1
+      ]
+    ],
+    "after": [
+      {
+        "mode": "A",
+        "diameter": 18.0,
+        "depth": 18.0,
+        "dx": 0.0,
+        "rings": []
+      },
+      {
+        "mode": "A",
+        "diameter": 20.0,
+        "depth": 18.0,
+        "dx": 0.0,
+        "rings": []
+      }
+    ]
+  },
+  {
+    "case": "B05_rim",
+    "before": [
+      {
+        "mode": "L",
+        "diameter": 4,
+        "depth": 18.0,
+        "dx": 0,
+        "rings": [
+          8.0
+        ]
+      }
+    ],
+    "checks": [
+      [
+        true,
+        true,
+        true,
+        false
+      ]
+    ],
+    "actions": [
+      [
+        "strategy",
+        "add inner orbits",
+        0
+      ]
+    ],
+    "after": [
+      {
+        "mode": "L",
+        "diameter": 4,
+        "depth": 18.0,
+        "dx": 0,
+        "rings": [
+          8.0,
+          5.0,
+          2.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "case": "B05_filled",
+    "before": [
+      {
+        "mode": "L",
+        "diameter": 4,
+        "depth": 18.0,
+        "dx": 0,
+        "rings": [
+          8.0,
+          5.0,
+          2.0,
+          0.0
+        ]
+      }
+    ],
+    "checks": [
+      [
+        true,
+        true,
+        true,
+        true
+      ]
+    ],
+    "actions": [],
+    "after": [
+      {
+        "mode": "L",
+        "diameter": 4,
+        "depth": 18.0,
+        "dx": 0,
+        "rings": [
+          8.0,
+          5.0,
+          2.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "case": "B05_prior",
+    "before": [
+      {
+        "mode": "A",
+        "diameter": 22.0,
+        "depth": 18.0,
+        "dx": 0.0,
+        "rings": []
+      },
+      {
+        "mode": "A",
+        "diameter": 20.0,
+        "depth": 18.0,
+        "dx": 0.0,
+        "rings": []
+      }
+    ],
+    "checks": [
+      [
+        true,
+        false,
+        false,
+        true
+      ],
+      [
+        true,
+        true,
+        true,
+        true
+      ]
+    ],
+    "actions": [],
+    "after": [
+      {
+        "mode": "A",
+        "diameter": 22.0,
+        "depth": 18.0,
+        "dx": 0.0,
+        "rings": []
+      },
+      {
+        "mode": "A",
+        "diameter": 20.0,
+        "depth": 18.0,
+        "dx": 0.0,
+        "rings": []
+      }
+    ]
+  },
+  {
+    "case": "B06_direct",
+    "before": [
+      {
+        "mode": "A",
+        "diameter": 32.0,
+        "depth": 24.0,
+        "dx": 0.0,
+        "rings": []
+      }
+    ],
+    "checks": [
+      [
+        true,
+        true,
+        true,
+        true
+      ]
+    ],
+    "actions": [],
+    "after": [
+      {
+        "mode": "A",
+        "diameter": 32.0,
+        "depth": 24.0,
+        "dx": 0.0,
+        "rings": []
+      }
+    ]
+  },
+  {
+    "case": "B06_short",
+    "before": [
+      {
+        "mode": "A",
+        "diameter": 32.0,
+        "depth": 22.0,
+        "dx": 0.0,
+        "rings": []
+      }
+    ],
+    "checks": [
+      [
+        false,
+        true,
+        false,
+        true
+      ]
+    ],
+    "actions": [
+      [
+        "parameter",
+        "restore target depth",
+        0
+      ]
+    ],
+    "after": [
+      {
+        "mode": "A",
+        "diameter": 32.0,
+        "depth": 24.0,
+        "dx": 0.0,
+        "rings": []
+      }
+    ]
+  },
+  {
+    "case": "B06_deep",
+    "before": [
+      {
+        "mode": "A",
+        "diameter": 32.0,
+        "depth": 26.0,
+        "dx": 0.0,
+        "rings": []
+      }
+    ],
+    "checks": [
+      [
+        true,
+        true,
+        true,
+        true
+      ]
+    ],
+    "actions": [
+      [
+        "parameter",
+        "restore target depth",
+        0
+      ]
+    ],
+    "after": [
+      {
+        "mode": "A",
+        "diameter": 32.0,
+        "depth": 24.0,
+        "dx": 0.0,
+        "rings": []
+      }
+    ]
+  },
+  {
+    "case": "B06_undersize",
+    "before": [
+      {
+        "mode": "A",
+        "diameter": 30.0,
+        "depth": 24.0,
+        "dx": 0.0,
+        "rings": []
+      }
+    ],
+    "checks": [
+      [
+        true,
+        false,
+        false,
+        true
+      ]
+    ],
+    "actions": [
+      [
+        "tooling",
+        "replace final cutter",
+        0
+      ]
+    ],
+    "after": [
+      {
+        "mode": "A",
+        "diameter": 32.0,
+        "depth": 24.0,
+        "dx": 0.0,
+        "rings": []
+      }
+    ]
+  },
+  {
+    "case": "B06_oversize",
+    "before": [
+      {
+        "mode": "A",
+        "diameter": 34.0,
+        "depth": 24.0,
+        "dx": 0.0,
+        "rings": []
+      }
+    ],
+    "checks": [
+      [
+        true,
+        false,
+        false,
+        true
+      ]
+    ],
+    "actions": [
+      [
+        "tooling",
+        "replace final cutter",
+        0
+      ]
+    ],
+    "after": [
+      {
+        "mode": "A",
+        "diameter": 32.0,
+        "depth": 24.0,
+        "dx": 0.0,
+        "rings": []
+      }
+    ]
+  },
+  {
+    "case": "B06_offset",
+    "before": [
+      {
+        "mode": "A",
+        "diameter": 32.0,
+        "depth": 24.0,
+        "dx": 1.0,
+        "rings": []
+      }
+    ],
+    "checks": [
+      [
+        true,
+        true,
+        true,
+        true
+      ]
+    ],
+    "actions": [
+      [
+        "strategy",
+        "restore feature centre",
+        0
+      ]
+    ],
+    "after": [
+      {
+        "mode": "A",
+        "diameter": 32.0,
+        "depth": 24.0,
+        "dx": 0.0,
+        "rings": []
+      }
+    ]
+  },
+  {
+    "case": "B06_split",
+    "before": [
+      {
+        "mode": "A",
+        "diameter": 30.0,
+        "depth": 24.0,
+        "dx": 0.0,
+        "rings": []
+      },
+      {
+        "mode": "A",
+        "diameter": 32.0,
+        "depth": 22.0,
+        "dx": 0.0,
+        "rings": []
+      }
+    ],
+    "checks": [
+      [
+        true,
+        false,
+        false,
+        true
+      ],
+      [
+        false,
+        true,
+        false,
+        true
+      ]
+    ],
+    "actions": [
+      [
+        "parameter",
+        "restore target depth",
+        1
+      ]
+    ],
+    "after": [
+      {
+        "mode": "A",
+        "diameter": 30.0,
+        "depth": 24.0,
+        "dx": 0.0,
+        "rings": []
+      },
+      {
+        "mode": "A",
+        "diameter": 32.0,
+        "depth": 24.0,
+        "dx": 0.0,
+        "rings": []
+      }
+    ]
+  },
+  {
+    "case": "B06_rim",
+    "before": [
+      {
+        "mode": "L",
+        "diameter": 4,
+        "depth": 24.0,
+        "dx": 0,
+        "rings": [
+          14.0
+        ]
+      }
+    ],
+    "checks": [
+      [
+        true,
+        true,
+        true,
+        false
+      ]
+    ],
+    "actions": [
+      [
+        "strategy",
+        "add inner orbits",
+        0
+      ]
+    ],
+    "after": [
+      {
+        "mode": "L",
+        "diameter": 4,
+        "depth": 24.0,
+        "dx": 0,
+        "rings": [
+          14.0,
+          11.0,
+          8.0,
+          5.0,
+          2.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "case": "B06_filled",
+    "before": [
+      {
+        "mode": "L",
+        "diameter": 4,
+        "depth": 24.0,
+        "dx": 0,
+        "rings": [
+          14.0,
+          11.0,
+          8.0,
+          5.0,
+          2.0,
+          0.0
+        ]
+      }
+    ],
+    "checks": [
+      [
+        true,
+        true,
+        true,
+        true
+      ]
+    ],
+    "actions": [],
+    "after": [
+      {
+        "mode": "L",
+        "diameter": 4,
+        "depth": 24.0,
+        "dx": 0,
+        "rings": [
+          14.0,
+          11.0,
+          8.0,
+          5.0,
+          2.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "case": "B06_prior",
+    "before": [
+      {
+        "mode": "A",
+        "diameter": 34.0,
+        "depth": 24.0,
+        "dx": 0.0,
+        "rings": []
+      },
+      {
+        "mode": "A",
+        "diameter": 32.0,
+        "depth": 24.0,
+        "dx": 0.0,
+        "rings": []
+      }
+    ],
+    "checks": [
+      [
+        true,
+        false,
+        false,
+        true
+      ],
+      [
+        true,
+        true,
+        true,
+        true
+      ]
+    ],
+    "actions": [],
+    "after": [
+      {
+        "mode": "A",
+        "diameter": 34.0,
+        "depth": 24.0,
+        "dx": 0.0,
+        "rings": []
+      },
+      {
+        "mode": "A",
+        "diameter": 32.0,
+        "depth": 24.0,
+        "dx": 0.0,
+        "rings": []
+      }
+    ]
+  }
+]

@@ -1,0 +1,1 @@
+{"route": "S4", "edited_op": 3, "old_mm": 40.0, "new_mm": 36.0, "strategies": ["face", "contour3d", "flat", "drill"], "flags_after_edit": [true, true, false, true], "flags_after_regeneration": [true, true, true, true], "seconds": 35.7, "posted": true}

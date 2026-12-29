@@ -1,0 +1,26 @@
+{
+  "Matched_control": [
+    "DiameterCompatible"
+  ],
+  "Missing_value_control": [],
+  "T4_Bore_01": [
+    "ReferForReview",
+    "Undersized"
+  ],
+  "T4_Bore_02": [
+    "ReferForReview",
+    "Undersized"
+  ],
+  "T4_Bore_03": [
+    "ReferForReview",
+    "Undersized"
+  ],
+  "T4_Bore_04": [
+    "ReferForReview",
+    "Undersized"
+  ],
+  "T4_Bore_05": [
+    "ReferForReview",
+    "Undersized"
+  ]
+}

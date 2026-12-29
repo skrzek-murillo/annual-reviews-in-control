@@ -1,0 +1,5 @@
+route,original_s,repaired_s,excess_cm3,bore_columns_cm3,elsewhere_cm3,band_max_pct,rapid_through_stock_cm3
+S1,5145,8060,140.8,0.009,140.79,0.007,0.0
+S2,5684,11981,96.32,0.009,96.31,0.007,0.0
+S3,10395,16329,67.96,0.009,67.95,0.007,0.0
+S4,4368,12254,68.11,0.009,68.1,0.007,0.0
